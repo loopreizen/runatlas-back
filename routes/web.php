@@ -167,7 +167,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('bhr-home');
 });
 
 Route::get('bookingmade', function(){
