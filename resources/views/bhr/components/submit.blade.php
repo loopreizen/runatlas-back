@@ -1,0 +1,1 @@
+<button type="submit" class="button {{ $class ?? "" }}">@if (isset($icon))<i class="fa fa-{{ $icon }}"></i> @endif{{ $value ?? __('save') }}</button>

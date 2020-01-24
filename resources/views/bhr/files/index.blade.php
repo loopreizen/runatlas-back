@@ -1,0 +1,59 @@
+@extends('bhr.layouts.tableview')
+
+@section('breadcrumbs')
+	{{ Breadcrumbs::render('bhr-files-home', $lib)}}
+@endsection
+
+@section('title')
+	Library for {{ $lib->of->name }} 
+	<i class="icon gib-bin" style="height: 1.25rem; width: 1.25rem;"></i> 
+	<i class="icon gib-envelope" style="color: #999; height: 1.5rem; width: 1.5rem;"></i>
+@endsection
+
+@section('table')
+
+	@bhrtable
+		@slot('thead')
+		<th>Name</th>
+		<th>Category</th>
+		<th>Path</th>
+		<th>Uploaded on</th>
+		<th><a href="{{ route('bhr-files-create', [$lib->uuid]) }}" class="text success">@icon('b-square-empty-upload') {{ __('upload') }}</a></th>
+		@endslot
+
+		@if (isset($files) && $files->count() >= 0)
+			@foreach ($files as $file)
+				<tr>
+					<td>
+						<h6 class="dashboard-table-text">{{ $file->name }}</h6>
+						<span class="dashboard-table-timestamp">{{ __('added on') }}: {{ $file->created_at->formatLocalized('%d-%m-%Y') }}</span>
+					</td>
+					<td>
+						<h6 class="dashboard-table-text">{{ $file->category }}</h6>
+						<span class="dashboard-table-timestamp">{{ __('file type') }}: {{ $file->mime_type }}</span>
+					</td>
+					<td>
+						<h6 class="dashboard-table-text">{{ $file->path }}</h6>
+						<span class="dashboard-table-timestamp">{{ __('file size') }}: {{ number_format(($file->size/1024), 2) }} KB</span>
+					</td>
+					<td>{{ $file->created_at->format('d-m-y') }}</td>
+					<td width="250px">
+						<div class="button-group tiny no-gap">
+								<a href="{{ route('bhr-files-show', [$lib->uuid, $file->uuid]) }}" class="button clear">{{ ucfirst(__('view')) }}</a>
+							<a href="{{ route('bhr-files-edit', [$lib->uuid, $file->uuid]) }}" class="button clear warning">{{ ucfirst(__('edit')) }}</a>
+						</div>
+					</td>
+				</tr>
+			@endforeach
+		@else
+			<tr>
+				<td colspan="6">
+					<center style="color: lightgray;">
+					{{ ucfirst(__('it seems like there are no records yet')) }}. {{ ucfirst(__('be te first one to create one')) }}!<br>
+					<a href="{{ route('bhr-files-create', [$lib->uuid]) }}" class="text success">@icon('b-plus') {{ __('create') }}</a>
+					</center>
+				</td>
+			</tr>
+		@endif
+	@endbhrtable
+@endsection

@@ -1,0 +1,194 @@
+<?php
+
+namespace App;
+
+use App\Scopes\Site\HasBibAndHotelScope;
+use App\Scopes\Site\PublishedScope;
+use App\Scopes\Site\WebProfileScope;
+use Carbon\Carbon;
+use Collective\Html\Eloquent\FormAccessible;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Searchable\SearchResult;
+use Spatie\Searchable\Searchable;
+
+class Arrangement extends Model implements Searchable
+{
+	use FormAccessible;
+	use SoftDeletes;
+
+    /**
+     * The "booting" method of the model.
+     *
+     * @return void
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        // static::addGlobalScope(new WebProfileScope);
+        // static::addGlobalScope(new HasBibAndHotelScope);
+        // static::addGlobalScope(new PublishedScope);
+    }
+
+	public $incrementing = false;
+
+	protected $primaryKey = 'uuid';
+	protected $dates = ['deleted_at', 'created_at', 'updated_at', 'departure_date', 'homecoming_date', 'bookable_from_date', 'bookable_till_date'];
+	protected $casts = [
+		'day_by_day' => 'object',
+	];
+	protected $appends = ['departure_date_raw'];
+
+	/**
+	 * Relations
+	 */
+	public function webprofile()
+	{
+		return $this->belongsTo('App\WebProfile');
+	}
+
+	public function destination()
+	{
+		return $this->belongsTo('App\Destination');
+	}
+
+	public function siblings()
+	{
+		return $this->hasMany('App\Arrangement', 'destination_uuid', 'destination_uuid');
+	}
+
+	public function airports()
+	{
+		return $this->belongsToMany('App\Airport', 'arrangement_airport')
+					->using('App\ArrangementAirport')
+					->as('package')
+					->withPivot('organizer','price','transfer_price','base_haven','foreign_haven','departure_from_date','departure_till_date','homecoming_from_date','homecoming_till_date','description','transfer_included','transfer_optional')
+					->withTimestamps()
+					->orderBy('name');
+	}
+
+	public function hotels()
+	{
+		return $this->belongsToMany('App\Hotel')
+					->using('App\ArrangementHotel')
+					->as('package')
+					->withPivot('price', 'sold_out', 'on_request', 'single_room_fee')
+					->withTimestamps()
+					->orderBy('name');
+	}
+
+	public function distances()
+	{
+		return $this->belongsToMany('App\Distance')
+					->using('App\ArrangementDistance')
+					->as('package')
+					->withPivot('name','cleanname','price','event_date','deadline','intro','including','excluding','pasta','expo','course','geo_start','geo_finish','geo_expo','images','url_slug')
+					->withTimestamps()
+					->orderBy('length', 'DESC');
+	}
+
+	/**
+	 * Mutators
+	 */
+
+	// Mutators here..
+
+	/**
+	 * Accessors
+	 */
+	public function getDepartureDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y');
+	}
+
+	# Custom departure date raw attribute for faster access
+	public function getDepartureDateRawAttribute($value)
+	{
+		return $this->attributes['departure_date_raw'] = Carbon::parse($this->departure_date)->format('Y-m-d');
+	}
+
+	public function getHomecomingDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y');
+	}
+
+	public function getBookableFromDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y');
+	}
+
+	public function getBookableTillDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y');
+	}
+
+	/**
+	 * Form Accessors
+	 */
+	public function formDepartureDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	public function formHomecomingDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	public function formBookableFromDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	public function formBookableTillDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	/**
+     * Scopes
+     */
+   	public function scopeOnline($query)
+   	{
+   		return $query->where('offline', false);
+   	}
+
+   	public function scopeOffline($query)
+   	{
+   		return $query->where('offline', true);
+   	}
+
+   	public function scopePublished($query)
+   	{
+   		return $query->where('concept', false);
+   	}
+
+   	public function scopeConcept($query)
+   	{
+   		return $query->where('concept', false);
+   	}
+
+   	public function scopeActive($query)
+   	{
+   		return $query->where('concept', false)->where('offline', false);
+   	}
+
+   	public function scopeWithRaces($query)
+   	{
+   		return $query->has('distances')->get();
+   	}
+
+   	public function scopeDeparture($query, $departure_date)
+   	{
+   		return $query->where('departure_date', $departure_date)->get();
+   	}
+
+   /**
+    * Searchable 
+    */
+	public function getSearchResult(): SearchResult
+	{
+		// $url = route('bhr-destinations-show', [$this->webprofile_uuid, $this->uuid]);
+		// return new SearchResult($this, $this->webprofile->name." > ".$this->name, $url);
+	}
+
+}

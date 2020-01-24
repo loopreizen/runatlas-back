@@ -1,0 +1,133 @@
+<?php
+
+namespace App\Http\Controllers\Bhr;
+
+use App\Destination;
+use App\Http\Controllers\Controller;
+use App\Http\Traits\Bhr\LibraryTrait;
+use App\Repositories\Bhr\WebProfileRepository;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Ramsey\Uuid\Uuid;
+
+class DestinationController extends Controller
+{
+    use LibraryTrait;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index($wp)
+    {
+        $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get();
+        return view('bhr.destinations.index', compact('wp', 'destinations'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create($wp)
+    {
+        return view('bhr.destinations.form', compact('wp'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request, $wp)
+    {
+        $d = new Destination();
+
+        $d->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->name.$wp->uuid)->toString();
+        $d->webprofile_uuid = $wp->uuid;
+        $d->name = $request->name;
+        $d->country = ucfirst($request->country);
+        $d->country_isocode = strtoupper($request->country_isocode);
+        $d->description = $request->description;
+        $d->cleanname = Str::slug($request->name);
+        $saved = $d->save();
+
+        if ($saved){
+            if ($lib = $this->createLibrary('App\Destination', $d->name, $d->uuid)){
+                $d->library_uuid = $lib;
+                $d->save();
+            }
+        }
+
+        return redirect()->route('bhr-destinations-home', $wp->uuid)->with('success', ucfirst(__('destination saved').'!'));
+
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($wp, Destination $destination)
+    {
+        return view('bhr.destinations.show', compact('wp', 'destination'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($wp, Destination $destination)
+    {
+        $selection[] = 'Select an image..';
+        foreach ($destination->files as $file) {
+            $selection[$file->path] = $file->description;
+        }
+        return view('bhr.destinations.form', compact('wp', 'destination', 'selection'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update($wp, Request $request, Destination $destination)
+    {
+        $d = $destination;
+
+        $d->name = $request->name;
+        $d->cleanname = Str::slug($request->name);
+        $d->country = ucfirst($request->country);
+        $d->country_isocode = strtoupper($request->country_isocode);
+        $d->description = $request->description;
+        $d->images = $request->images;
+        $saved = $d->save();
+
+        if (is_null($d->library_uuid)){
+            if ($lib = $this->createLibrary('App\Destination', $d->name, $d->uuid)){
+                $d->library_uuid = $lib;
+                $d->save();
+            }
+        }
+
+        return redirect()->route('bhr-destinations-home', $wp->uuid)->with('success', ucfirst(__('destination saved').'!'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

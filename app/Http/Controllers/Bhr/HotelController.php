@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Http\Controllers\Bhr;
+
+use App\Hotel;
+use App\Http\Controllers\Controller;
+use App\Http\Traits\Bhr\FormatGeo;
+use App\Http\Traits\Bhr\LibraryTrait;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Ramsey\Uuid\Uuid;
+
+class HotelController extends Controller
+{
+    use FormatGeo;
+    use LibraryTrait;
+
+    public function index($d)
+    {
+        $hotels = Hotel::where('destination_uuid', $d->uuid)->orderBy('created_at')->get();
+    	return view('bhr.hotels.index', compact('d', 'hotels'));
+    }
+
+    public function show($d, Hotel $hotel)
+    {
+    	return view('bhr.hotels.show', compact('d','hotel'));
+    }
+
+    public function create($d)
+    {
+    	return view('bhr.hotels.form', compact('d'));
+    }
+
+    public function store($d, Request $request)
+    {
+        $h = new Hotel();
+
+        $h->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->name.$d->uuid)->toString();
+        $h->destination_uuid = $d->uuid;
+        $h->name = $request->name;
+        $h->cleanname = Str::slug($request->name);
+        $h->stars = $request->stars;
+        $h->offline = $request->offline === 'on' ? true : false ;
+        $h->concept = $request->concept === 'on' ? true : false ;
+        $h->allotment = $request->allotment === 'on' ? true : false ;
+        $h->geo = $this->formatGeo($request->address);
+        $h->description = $request->description;
+        $h->including = $request->including;
+        $h->excluding = $request->excluding;
+
+        $saved = $h->save();
+
+        if ($saved){
+            if ($lib = $this->createLibrary(Hotel::class, $h->name, $h->uuid)){
+                $h->library_uuid = $lib;
+                $h->save();
+            }
+        }
+
+        return redirect()->route('bhr-hotels-home', $d->uuid)->with('success', ucfirst(__('hotel saved').'!'));
+
+    }
+
+    public function edit($d, Hotel $hotel)
+    {
+        return view('bhr.hotels.form', compact('d', 'hotel'));
+    }
+
+    public function update($d, Request $request, Hotel $hotel)
+    {
+        $hotel->name = $request->name;
+        $hotel->cleanname = Str::slug($request->name);
+        $hotel->stars = $request->stars;
+        $hotel->offline = $request->offline === 'on' ? true : false ;
+        $hotel->concept = $request->concept === 'on' ? true : false ;
+        $hotel->allotment = $request->allotment === 'on' ? true : false ;
+        $hotel->geo = $this->formatGeo($request->address);
+        $hotel->description = $request->description;
+        $hotel->including = $request->including;
+        $hotel->excluding = $request->excluding;
+
+        $saved = $hotel->save();
+
+        if (is_null($hotel->library_uuid)){
+            if($lib = $this->createLibrary(Hotel::class, $hotel->name, $hotel->uuid)){
+                $hotel->library_uuid = $lib;
+                $hotel->save();
+            }
+        }
+
+        return redirect()->route('bhr-hotels-home', $d->uuid)->with('success', ucfirst(__('hotel saved').'!'));
+    }
+
+    public function destroy($d, Hotel $hotel)
+    {
+        //
+    }
+}

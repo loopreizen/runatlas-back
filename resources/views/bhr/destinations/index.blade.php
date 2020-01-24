@@ -1,0 +1,62 @@
+@extends('bhr.layouts.tableview')
+
+@section('title')
+	{{ $wp->name ?? '' }} Destinations
+@endsection
+
+@section('breadcrumbs')
+{{ Breadcrumbs::render('bhr-destinations-home', $wp) }}
+@endsection
+
+@section('table')
+	
+	@bhrtable
+		@slot('thead')
+		<th>Name</th>
+		<th>Hotels</th>
+		<th>Arrangements</th>
+		<th><a href="{{ route('bhr-destinations-create', [$wp->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('create')) }}</a></th>
+		@endslot
+
+		@if (isset($destinations) && $destinations->count() >= 0)
+			@foreach ($destinations as $d)
+			<tr onclick="window.location.href='{{ route('bhr-destinations-show', [$wp->uuid, $d->uuid]) }}'" style="cursor: pointer;">
+				<td>
+
+					<h6 class="dashboard-table-text">{{ $d->name }}</h6>
+					<span class="dashboard-table-timestamp">
+						<span class="flag-css fc-alpha3-{{ strtolower($d->country_isocode) }}"></span> {{ $d->country_isocode }} - {{ $d->country }}
+						{{-- {{ __('active since') }}: {{ $d->created_at->formatLocalized('%d-%m-%Y') }} --}}</span>
+				</td>
+				<td>{{ $d->hotels()->count() }}</td>
+				<td>{{ $d->arrangements()->count() }}</td>
+				<td style="width: 500px;">
+					<div class="small button-group no-gaps">
+						<a href="{{ route('bhr-destinations-show', [$wp->uuid, $d->uuid]) }}" class="button clear">@icon('b-eye') {{ __('view') }}</a>
+						@if (!is_null($d->library_uuid))
+						<a href="{{ route('bhr-files-home', [$d->library_uuid]) }}" class="button clear">@icon('b-folder') {{ ucfirst(__('files')) }}</a>
+						@endif
+						<a href="{{ route('bhr-hotels-home', [$d->uuid]) }}" class="button clear">@icon('b-building') {{ ucfirst(__('hotels')) }}</a>
+						<a href="{{ route('bhr-arrangements-home', [$wp->uuid, 'd' => $d->uuid]) }}" class="button clear">@icon('b-file') {{ ucfirst(__('arrangements')) }}</a>
+						<a href="{{ route('bhr-destinations-edit', [$wp->uuid, $d->uuid]) }}" class="button clear warning">@icon('b-pencil') {{ __('edit') }}</a>
+						<a class="button clear alert">@icon('b-bin') {{ __('delete') }}</a>
+						<form method="POST" action="{{ route('bhr-destinations-destroy', [$wp->uuid, $d->uuid]) }}">
+							<input type="hidden" name="wpdestroy_id" value="soft-deleted">
+						</form>
+					</div>
+				</td>
+			</tr>
+			@endforeach
+		@else
+			<tr>
+				<td colspan="6">
+					<center style="color: lightgray;">
+					{{ ucfirst(__('it seems like there are no records yet')) }}. {{ ucfirst(__('be te first one to create one')) }}!<br>
+					<a href="{{ route('bhr-destinations-create', [$wp->uuid]) }}" class="text success">@icon(b-add) {{ __('create') }}</a>
+					</center>
+				</td>
+			</tr>
+		@endif
+	@endbhrtable
+
+@endsection

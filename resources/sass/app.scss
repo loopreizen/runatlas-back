@@ -1,0 +1,46 @@
+//Typekit Font
+@import url("https://use.typekit.net/wzq8xas.css");
+
+//settings
+@import "settings";
+
+//zurb foundation
+@import "node_modules/foundation-sites/scss/foundation";
+
+//inlcude everything for the flex grid
+@include foundation-everything(true);
+
+//font awesome
+// @import "node_modules/font-awesome/scss/font-awesome.scss";
+
+// Required Core Stylesheet Glide JS
+@import "node_modules/@glidejs/glide/src/assets/sass/glide.core";
+
+// Required Core Stylesheet Glide JS
+@import "node_modules/@glidejs/glide/src/assets/sass/glide.theme";
+
+//zurb foundation
+// @import "node_modules/flag-css/sass/flag-css";
+
+@import 'node_modules/motion-ui/motion-ui';
+@include motion-ui-transitions;
+@include motion-ui-animations;
+
+//slick
+@import "slick";
+
+//slick theme
+@import "slick-theme";
+
+//Quill theme
+@import "~quill/dist/quill.core.css";
+@import "~quill/dist/quill.snow.css";
+
+//glyphicons
+@import "glyphicons";
+
+//building blocks
+@import "building_blocks";
+
+//custom sass
+@import "custom";

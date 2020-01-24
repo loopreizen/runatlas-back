@@ -1,0 +1,1 @@
+{{ Form::checkbox($name, $value, null, $attributes) }}	<label for="{{ $name }}">{{ ucfirst(__($label)) ?? 'label' }}</label>

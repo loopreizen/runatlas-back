@@ -1,0 +1,1 @@
+<svg class="icon"><use href="{{ asset('images/icons/icons.svg#'.$slot) }}" xlink:href="{{ asset('images/icons/icons.svg#'.$slot) }}" /></svg>
