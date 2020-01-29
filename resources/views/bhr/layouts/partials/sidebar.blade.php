@@ -1,11 +1,11 @@
 <ul class="vertical menu accordion-menu" data-accordion-menu>
   <li class="menu-text">Tools</li>
-  <li><a href="{{ route('bhr-webprofiles-home') }}">
+  <li class="section-end"><a href="{{ route('bhr-webprofiles-home') }}">
     @icon('b-book-library') <span class="app-dashboard-sidebar-text">Web Profiles</span>
   </a></li>
-  <li class="section-end"><a href="#copy-center">
+{{--   <li class="section-end"><a href="#copy-center">
     @icon('b-copy-duplicate') <span class="app-dashboard-sidebar-text">Copy Center</span>
-  </a></li>
+  </a></li> --}}
   <li class="menu-text">Projects</li>
   @foreach ($webprofiles as $wp)
     @switch($wp->type)
@@ -33,7 +33,7 @@
             @break
     
         @case('sub_domain')
-          <li>
+{{--           <li>
             <a href="#"><strong>-</strong> <span class="app-dashboard-sidebar-text">{{ $wp->name }}</span></a>
             <ul class="menu vertical nested">
               <li><a href="#">@icon('b-building') <span class="app-dashboard-sidebar-text">Hotels</span></a></li>
@@ -52,7 +52,7 @@
                 </ul>
               </li>
             </ul>
-          </li>
+          </li> --}}
         @default
 
     @endswitch

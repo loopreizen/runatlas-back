@@ -15,6 +15,7 @@
 			<h2 class="subheader">De nieuwe backoffice van Loopreizen</h2>
 		</div>
 		<div class="large-3 xlarge-6 cell">
+{{-- 
 			<fieldset class="fieldset">
 				<legend>Onderdelen die nog geinstalleerd moeten worden</legend>
 				<ul>
@@ -22,6 +23,7 @@
 					<li>Globale zoek functie</li>
 				</ul>
 			</fieldset>
+--}}
 		</div>
 	</div>
 
