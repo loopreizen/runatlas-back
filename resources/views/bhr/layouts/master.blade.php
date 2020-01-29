@@ -22,6 +22,7 @@
 </head>
 
 <body>
+  <header id="app_head"></header>
   <main id="app">
     <div class="app-dashboard shrink-medium">
       <div class="grid-x grid-padding-x app-dashboard-top-nav-bar">
@@ -70,6 +71,7 @@
     @include('bhr.layouts.partials.notify')
     
   </main>
+  <footer id="app_feet"></footer>
   <script type="text/javascript" src="{{ asset('js/app.js') }}"></script>
   <script type="text/javascript">
     function msieversion() {

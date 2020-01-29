@@ -271,3 +271,28 @@
         $trail->parent('bhr-distances-show', $distance);
         $trail->push(ucfirst(__('edit')), route('bhr-distances-edit', [$distance->webprofile->uuid, $distance->uuid]));
     });
+
+  /**
+    | -------------------------------------------------------------------------
+    | Distances
+    | -------------------------------------------------------------------------
+    */
+    Breadcrumbs::for('bhr-pages-home', function($trail, $webprofile){
+        $trail->parent('bhr-webprofile-show', $webprofile);
+        $trail->push(Str::title(__('pages')), route('bhr-pages-home', $webprofile->uuid));
+    });
+
+    Breadcrumbs::for('bhr-pages-create', function($trail, $webprofile){
+        $trail->parent('bhr-pages-home', $webprofile);
+        $trail->push(ucfirst(__('create')), route('bhr-pages-create', $webprofile->uuid));
+    });
+
+    Breadcrumbs::for('bhr-pages-show', function($trail, $page){
+        $trail->parent('bhr-pages-home', $page->webprofile);
+        $trail->push(Str::title($page->name), route('bhr-pages-show', [$page->webprofile->uuid, $page->uuid]));
+    });
+
+    Breadcrumbs::for('bhr-pages-edit', function($trail, $page){
+        $trail->parent('bhr-pages-show', $page);
+        $trail->push(ucfirst(__('edit')), route('bhr-pages-edit', [$page->webprofile->uuid, $page->uuid]));
+    });

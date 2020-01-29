@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateContentsTable extends Migration
+class CreatePagesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateContentsTable extends Migration
      */
     public function up()
     {
-        Schema::create('contents', function (Blueprint $table) {
+        Schema::create('pages', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->uuid('webprofile_uuid');
             $table->string('name');
@@ -21,8 +21,8 @@ class CreateContentsTable extends Migration
             $table->string('url_slug');
             $table->string('type')->nullable();
             $table->longText('content')->nullable();
-            $table->boolean('concept')->default(1);
-            $table->boolean('offline')->default(0);
+            $table->boolean('concept')->default(1)->nullable();
+            $table->boolean('offline')->default(0)->nullable();
             $table->softDeletes();
             $table->timestamps();
         });
@@ -35,6 +35,6 @@ class CreateContentsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('contents');
+        Schema::dropIfExists('pages');
     }
 }

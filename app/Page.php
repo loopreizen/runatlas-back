@@ -2,7 +2,13 @@
 
 namespace App;
 
-class Content extends Model
+use Carbon\Carbon;
+use Collective\Html\Eloquent\FormAccessible;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Searchable\SearchResult;
+use Spatie\Searchable\Searchable;
+
+class Page extends Model
 {
 	use FormAccessible;
 	use SoftDeletes;

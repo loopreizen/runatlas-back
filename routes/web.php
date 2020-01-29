@@ -53,6 +53,12 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::delete('/destroy/{airport}', 'AirportController@destroy')->name('destroy');
 			Route::get('/show/{airport}', 'AirportController@show')->name('show');
 		});
+
+		Route::prefix('pages')->name('pages-')->group(function($wp){
+			Route::get('/', 'PageController@index')->name('home');
+			Route::get('/create', 'PageController@create')->name('create');
+			Route::post('/store', 'PageController@store')->name('store');
+		});
 	
 		Route::prefix('distances')->name('distances-')->group(function($wp){
 			Route::get('/', 'DistanceController@index')->name('home');
