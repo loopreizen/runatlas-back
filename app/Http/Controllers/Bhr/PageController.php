@@ -11,7 +11,8 @@ class PageController extends Controller
 {
     public function index($wp)
     {
-    	return view('bhr.pages.index', compact('wp'));
+        $pages = Page::all();
+    	return view('bhr.pages.index', compact('wp', 'pages'));
     }
 
     public function show($wp, Page $page)
