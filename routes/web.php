@@ -57,7 +57,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::prefix('pages')->name('pages-')->group(function($wp){
 			Route::get('/', 'PageController@index')->name('home');
 			Route::get('/create', 'PageController@create')->name('create');
+			Route::get('/edit/{page}', 'PageController@edit')->name('edit');
+			Route::put('/update/{page}', 'PageController@update')->name('update');
 			Route::post('/store', 'PageController@store')->name('store');
+			Route::delete('/destroy/{page}', 'PageController@destroy')->name('destroy');
+			Route::get('/show/{page}', 'PageController@show')->name('show');
 		});
 	
 		Route::prefix('distances')->name('distances-')->group(function($wp){

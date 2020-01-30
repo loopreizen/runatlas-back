@@ -5,7 +5,6 @@
  */
 
 require('./bootstrap');
-require('./quill');
 
 window.Vue = require('vue');
 window.Quill = require('quill');

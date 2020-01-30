@@ -21,7 +21,7 @@
 		<div class="auto cell">
 			<fieldset class="fieldset">
 				@isset ($page)
-				{!! Form::model($page, ['route' => ['bhr-pages-update', $wp->uuid, $page->uuid], 'method' => 'PUT']) !!}
+				{!! Form::model($page, ['route' => ['bhr-pages-update', $wp->uuid, $page->id], 'method' => 'PUT']) !!}
 				@else
 				{!! Form::open(['route' => ['bhr-pages-store', $wp->uuid], 'method' => 'POST']) !!}
 				@endisset

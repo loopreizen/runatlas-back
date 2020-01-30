@@ -289,10 +289,10 @@
 
     Breadcrumbs::for('bhr-pages-show', function($trail, $page){
         $trail->parent('bhr-pages-home', $page->webprofile);
-        $trail->push(Str::title($page->name), route('bhr-pages-show', [$page->webprofile->uuid, $page->uuid]));
+        $trail->push(Str::title($page->name), route('bhr-pages-show', [$page->webprofile->uuid, $page->id]));
     });
 
     Breadcrumbs::for('bhr-pages-edit', function($trail, $page){
         $trail->parent('bhr-pages-show', $page);
-        $trail->push(ucfirst(__('edit')), route('bhr-pages-edit', [$page->webprofile->uuid, $page->uuid]));
+        $trail->push(ucfirst(__('edit')), route('bhr-pages-edit', [$page->webprofile->uuid, $page->id]));
     });

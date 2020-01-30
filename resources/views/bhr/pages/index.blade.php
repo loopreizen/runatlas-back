@@ -34,8 +34,8 @@
 		@endforeach
 		@else
 		<tr>
-			<td colspan="4">
-				{{ \Str::title('no pages found for :name at this moment', ['name' => $wp->name]) }}
+			<td colspan="4" class="text-center">
+				{{ \Str::title(__('no pages found for :name', ['name' => $wp->name])) }}
 			</td>
 		</tr>
 		@endif

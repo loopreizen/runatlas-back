@@ -30,5 +30,6 @@
     "vue": "^2.5.17",
     "vue-template-compiler": "^2.6.10",
     "what-input": "4.1.0"
-  }
+  },
+  "dependencies": {}
 }
