@@ -39,8 +39,10 @@
 						{!! Form::label('type', ucfirst(__('type'))) !!}
 						{!! Form::select('type', [
 							null => ucfirst(__('choose the page type')).'...', 
+							'about' => ucfirst(__('about')),
 							'content' => ucfirst(__('content')),
 							'legal' => ucfirst(__('legal')), 
+							'service' => ucfirst(__('service')), 
 							'miscellaneous' => ucfirst(__('miscellaneous')),
 						]) !!}
 					</div>
