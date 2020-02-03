@@ -54,6 +54,16 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/show/{airport}', 'AirportController@show')->name('show');
 		});
 
+		Route::prefix('contacts')->name('contacts-')->group(function($wp){
+			Route::get('/', 'ContactController@index')->name('home');
+			Route::get('/create', 'ContactController@create')->name('create');
+			Route::get('/edit/{page}', 'ContactController@edit')->name('edit');
+			Route::put('/update/{page}', 'ContactController@update')->name('update');
+			Route::post('/store', 'ContactController@store')->name('store');
+			Route::delete('/destroy/{page}', 'ContactController@destroy')->name('destroy');
+			Route::get('/show/{page}', 'ContactController@show')->name('show');
+		});
+
 		Route::prefix('pages')->name('pages-')->group(function($wp){
 			Route::get('/', 'PageController@index')->name('home');
 			Route::get('/create', 'PageController@create')->name('create');
