@@ -51,8 +51,8 @@
 				{!! Form::inputWithIcon('text', 'address', 'Address', true, 'b-map-marker') !!}
 				
 				{!! Form::quill('description', null, $hotel->description ?? null) !!}
-				{!! Form::quill('including', null, $hotel->including ?? null) !!}
-				{!! Form::quill('excluding', null, $hotel->excluding ?? null) !!}
+{{-- 				{!! Form::quill('including', null, $hotel->including ?? null) !!}
+				{!! Form::quill('excluding', null, $hotel->excluding ?? null) !!} --}}
 
 				<div class="small button-group no-gap">
 					<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
@@ -111,20 +111,20 @@
 	};
 
 	var description_quill = new Quill('#description_quill', options);
-	var including_quill = new Quill('#including_quill', options);
-	var excluding_quill = new Quill('#excluding_quill', options);
+	// var including_quill = new Quill('#including_quill', options);
+	// var excluding_quill = new Quill('#excluding_quill', options);
 
 	var form = document.querySelector('form');
 	form.onsubmit = function() {
 		
 	  // Populate hidden form on submit
 	  var description = document.querySelector('input[name=description]');
-	  var including = document.querySelector('input[name=including]');
-	  var excluding = document.querySelector('input[name=excluding]');
+	  // var including = document.querySelector('input[name=including]');
+	  // var excluding = document.querySelector('input[name=excluding]');
 
 	  description.value = description_quill.root.innerHTML;
-	  including.value = including_quill.root.innerHTML;
-	  excluding.value = excluding_quill.root.innerHTML;
+	  // including.value = including_quill.root.innerHTML;
+	  // excluding.value = excluding_quill.root.innerHTML;
 	};
 
     var quill = new Quill('#editor', {
