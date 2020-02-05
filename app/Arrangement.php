@@ -71,7 +71,7 @@ class Arrangement extends Model implements Searchable
 		return $this->belongsToMany('App\Hotel')
 					->using('App\ArrangementHotel')
 					->as('package')
-					->withPivot('price', 'sold_out', 'on_request', 'single_room_fee')
+					->withPivot('price', 'sold_out', 'on_request', 'single_room_fee', 'profit')
 					->withTimestamps()
 					->orderBy('name');
 	}

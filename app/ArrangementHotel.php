@@ -48,6 +48,11 @@ class ArrangementHotel extends Pivot
 		return '€ '.number_format($this->single_room_fee, 2, ',', '');
 	}
 
+	public function getPrettyProfitAttribute()
+	{
+		return '€ '.number_format($this->profit, 2, ',', '');
+	}
+
 	/**
 	 * Form Accessors
 	 */

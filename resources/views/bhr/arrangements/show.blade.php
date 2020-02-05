@@ -78,7 +78,8 @@
 			@slot('thead')
 			<th>{{ ucfirst(__('name')) }}</th>
 			<th>{{ ucfirst(__('price package')) }}</th>
-			<th>{{ ucfirst(__('single room fee')) }}</th>
+			{{-- <th>{{ ucfirst(__('single room fee')) }}</th> --}}
+			<th>{{ ucfirst(__('profit')) }}</th>
 			<th><a href="{{ route('bhr-arrangements-hotels-add', [$wp->uuid, $arrangement->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th>
 			@endslot
 			
@@ -87,7 +88,8 @@
 				<tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}">
 					<td>{{ $hotel->name }}</td>
 					<td>{{ $hotel->package->pretty_price }}</td>
-					<td>{{ $hotel->package->pretty_single_room_fee }}</td>
+					{{-- <td>{{ $hotel->package->pretty_single_room_fee }}</td> --}}
+					<td>{{ $hotel->package->pretty_profit }}</td>
 					<td>
 						<div class="button-group">
 							<a href="{{ route('bhr-arrangements-hotels-edit', [$wp->uuid, $arrangement->uuid, $hotel->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
