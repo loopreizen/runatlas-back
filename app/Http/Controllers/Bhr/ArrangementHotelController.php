@@ -31,6 +31,7 @@ class ArrangementHotelController extends Controller
             'on_request' => $request->on_request === 'on' ? true : false,
             'price' => $request->price,
             'single_room_fee' => $request->single_room_fee,
+            'profit' => $request->profit,
             'description' => $request->description,
         ];
 
@@ -53,6 +54,7 @@ class ArrangementHotelController extends Controller
             'on_request' => $request->on_request === 'on' ? true : false,
             'price' => $request->price,
             'single_room_fee' => $request->single_room_fee,
+            'profit' => $request->profit,
             'description' => $request->description,
         ];
 

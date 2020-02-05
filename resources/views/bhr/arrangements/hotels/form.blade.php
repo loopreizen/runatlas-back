@@ -55,6 +55,9 @@
 				<div class="auto cell">
 					{!! Form::inputWithIcon('number', 'single_room_fee', 'Single room fee', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
 				</div>
+				<div class="auto cell">
+					{!! Form::inputWithIcon('number', 'profit', 'Profit over arrangement', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
+				</div>
 			</div>
 
 			{!! Form::quill('description', null, $package->description ?? null) !!}
