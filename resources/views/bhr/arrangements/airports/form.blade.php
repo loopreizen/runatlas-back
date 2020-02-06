@@ -59,7 +59,7 @@
 
 			<div class="grid-x grid-padding-x">
 				<div class="auto cell">
-					{!! Form::inputWithIcon('number', 'transfer_price', 'package transfer price', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
+					{!! Form::inputWithIcon('number', 'transfer_price', 'package transfer price', false, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
 				</div>
 				<div class="auto cell">
 					<h5>{{ ucfirst(__('transfer')) }}</h5>
