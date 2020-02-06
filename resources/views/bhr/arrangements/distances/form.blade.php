@@ -44,6 +44,7 @@
 						{!! Form::zfCheckbox('concept', 'Concept') !!}
 						{!! Form::zfCheckbox('sold_out', 'Sold Out') !!} <br>
 						{!! Form::zfCheckbox('allotment', 'Allotment') !!}
+						{!! Form::zfCheckbox('spotlight', 'Spotlight') !!}
 					</div>
 				</div>
 
