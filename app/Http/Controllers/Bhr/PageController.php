@@ -31,7 +31,7 @@ class PageController extends Controller
         $page->webprofile_uuid = $wp->uuid;
         $page->name = $request->name;
         $page->cleanname = \Str::slug($request->name);
-        $page->url_slug = \Str::slug("{$request->type} {$request->name}");
+        $page->url_slug = \Str::slug($request->type)."/".\Str::slug($request->name);
         $page->type = $request->type;
         $page->content = $request->content;
         $page->concept = checkbox($request->concept);
