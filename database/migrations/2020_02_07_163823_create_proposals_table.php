@@ -27,6 +27,7 @@ class CreateProposalsTable extends Migration
             $table->json('bibs')->nullable();
             $table->date('departure_date')->nullable();
             $table->date('homecoming_date')->nullable();
+            $table->string('travel_type')->nullable();
             $table->string('subject')->nullable();
             $table->text('message')->nullable();
             $table->timestamps();
