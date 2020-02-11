@@ -34,7 +34,7 @@ class ArrangementDistanceController extends Controller
         /* Creating the URL slug */
         $distance = Distance::find($request->distance_uuid)->cleanname;
         $destination_name = $arrangement->destination->name;
-        $url_slug = Str::slug($destination_name.' '.$distance);
+        $url_slug = Str::slug($distance.' '.$destination_name);
 
     	$package = [
     		'name' => $request->name,
@@ -78,7 +78,7 @@ class ArrangementDistanceController extends Controller
     {
         /* Creating the URL slug */
         $destination_name = $arrangement->destination->name;
-        $url_slug = Str::slug($destination_name.' '.$distance->cleanname);
+        $url_slug = Str::slug($distance->cleanname.' '.$destination_name);
 
         $package = [
             'name' => $request->name,
