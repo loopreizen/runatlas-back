@@ -101,7 +101,7 @@
 
     Breadcrumbs::for('bhr-arrangements-show', function($trail, $arrangement){
         $trail->parent('bhr-arrangements-destination-home', $arrangement->webprofile, $arrangement->destination);
-        $trail->push(Str::title("{$arrangement->type} {$arrangement->departure_date}"), route('bhr-arrangements-show', [$arrangement->webprofile->uuid, $arrangement->uuid]));
+        $trail->push(Str::title("{$arrangement->departure_date}"), route('bhr-arrangements-show', [$arrangement->webprofile->uuid, $arrangement->uuid]));
     });
 
     Breadcrumbs::for('bhr-arrangements-edit', function($trail, $arrangement){

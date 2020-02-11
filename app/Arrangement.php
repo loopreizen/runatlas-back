@@ -51,6 +51,16 @@ class Arrangement extends Model implements Searchable
 		return $this->belongsTo('App\Destination');
 	}
 
+	public function library()
+	{
+		return $this->hasOne('App\Library', 'key');
+	}
+
+	public function files()
+	{
+		return $this->hasManyThrough('App\File', 'App\Library', 'key');
+	}
+
 	public function siblings()
 	{
 		return $this->hasMany('App\Arrangement', 'destination_uuid', 'destination_uuid');

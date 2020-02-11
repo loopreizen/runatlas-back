@@ -77,6 +77,13 @@ class FileController extends Controller
                                 });
                         break;
 
+                    case 'slide':
+                        $img = Image::make($request->file)
+                                    ->fit(770, 385, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
                     default:
                         $img = Image::make($request->file);
                         break;

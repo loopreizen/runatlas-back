@@ -10,6 +10,7 @@
 	<a href="{{ route('bhr-arrangements-home', [$wp->uuid, $arrangement->destination->uuid]) }}" class="button clear">@icon('b-arrow-left') {{ __('isolated home') }}</a>
 	<a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}" class="button">@icon('b-map') {{ __('view destination') }}</a>
 	<a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}" class="button">@icon('b-calendar') {{ __('day by day') }}</a>
+	<a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
 	<a href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
 </div>
 @endsection

@@ -44,11 +44,14 @@
 					<div class="auto cell">
 						{!! Form::label('optimized_for', ucfirst(__('optimized for (img only)'))) !!}
 						{!! Form::select('optimized_for', [
-							null => ucfirst(__('what is the file used for')).'...', "Chose one" => [
-								'slider' => ucfirst(__('slider')),
-								'header' => ucfirst(__('header')),
-								'display' => ucfirst(__('display')),
-								'teaser' => ucfirst(__('teaser')),
+							null => ucfirst(__('what is the file used for')).'...', "Destination" => [
+								'slider' => ucfirst(__('destination slider')),
+								'header' => ucfirst(__('destination header')),
+								'display' => ucfirst(__('destination display')),
+								'teaser' => ucfirst(__('destination teaser')),
+							],
+							null => ucfirst(__('what is the file used for')).'...', "Arrangement" => [
+								'slide' => ucfirst(__('arrangement slide')),
 							],
 						]) !!}
 					</div>
