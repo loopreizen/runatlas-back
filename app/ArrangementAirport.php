@@ -2,10 +2,14 @@
 
 namespace App;
 
+use Carbon\Carbon;
+use Collective\Html\Eloquent\FormAccessible;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class ArrangementAirport extends Pivot
 {
+	use FormAccessible;
+
     public $incrementing = true;
 
 	protected $dates = ['created_at', 'updated_at'];
@@ -47,6 +51,29 @@ class ArrangementAirport extends Pivot
 	public function getPrettyTransferPriceAttribute()
 	{
 		return "€ ".number_format($this->transfer_price, 2, ',', '');
+	}
+
+	/**
+	 * Form Accessors
+	 */
+	public function getDepartureFromDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d\\TH:i');
+	}
+
+	public function getDepartureTillDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d\\TH:i');
+	}
+
+	public function getHomecomingFromDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d\\TH:i');
+	}
+
+	public function getHomecomingTillDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d\\TH:i');
 	}
 
 	/**
