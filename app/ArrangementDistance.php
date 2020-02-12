@@ -38,6 +38,16 @@ class ArrangementDistance extends Pivot implements Searchable
 		return $this->belongsTo('App\Arrangement');
 	}
 
+	public function library()
+	{
+		return $this->hasOne('App\Library', 'key');
+	}
+
+	public function files()
+	{
+		return $this->hasManyThrough('App\File', 'App\Library', 'key');
+	}
+
 	public function siblings()
 	{
 		return $this->hasMany('App\ArrangementDistance', 'arrangement_uuid', 'arrangement_uuid');

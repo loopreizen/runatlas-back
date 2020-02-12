@@ -25,13 +25,13 @@
 @endsection
 
 @section('form')
+@isset($arrangement)
+{!! Form::model($arrangement, ['route' => ['bhr-arrangements-update', $wp->uuid, $arrangement->uuid], 'method' => 'PUT']) !!}
+@else
+{!! Form::open(['route' => ['bhr-arrangements-store', $wp->uuid], 'method' => 'POST']) !!}
+@endisset
 	<div class="grid-x grid-padding-x">
 		<div class="large-6 cell">
-			@isset($arrangement)
-			{!! Form::model($arrangement, ['route' => ['bhr-arrangements-update', $wp->uuid, $arrangement->uuid], 'method' => 'PUT']) !!}
-			@else
-			{!! Form::open(['route' => ['bhr-arrangements-store', $wp->uuid], 'method' => 'POST']) !!}
-			@endisset
 			<fieldset class="fieldset">
 				<legend>Base info</legend>
 
@@ -81,8 +81,21 @@
 					{!! Form::button(__('save'), ['type' => 'submit', 'class' => 'button']) !!}
 				</div>
 			</fieldset>
-			{!! Form::close() !!}
+			
 		</div>
-	</div>
+		<div class="large-6 cell">
+			@isset ($arrangement)
+			<fieldset class="fieldset">
+				<legend>Images</legend>
 
+				<label>@icon('b-picture') {{ ucfirst(__('display')) }}
+				{!! Form::select('images[display]', $selection, $arrangement->images->display ?? null) !!}
+				</label>
+			
+			</fieldset>
+			@endisset			
+		</div>
+
+	</div>
+{!! Form::close() !!}
 @endsection

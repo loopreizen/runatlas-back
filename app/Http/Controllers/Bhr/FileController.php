@@ -84,6 +84,13 @@ class FileController extends Controller
                                 });
                         break;
 
+                    case 'hotel':
+                        $img = Image::make($request->file)
+                                    ->fit(500, 500, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
                     default:
                         $img = Image::make($request->file);
                         break;

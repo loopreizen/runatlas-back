@@ -33,9 +33,14 @@ function icon($icon){
     return '<svg class="gi" fill="none" stroke="none"><use href="'.asset("images/icons/{$pack}#{$i}").'" xlink:href="'.asset("images/icons/{$pack}#{$i}").'" /></svg>';
 }
 
-function get_last($delimiter, $string)
+function get_last_lower($delimiter, $string)
 {
     return strtolower(collect(explode($delimiter, $string))->last());
+}
+
+function get_last($delimiter, $string)
+{
+    return collect(explode($delimiter, $string))->last();
 }
 
 function get_first($delimiter, $string)

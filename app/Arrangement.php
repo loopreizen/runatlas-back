@@ -35,6 +35,7 @@ class Arrangement extends Model implements Searchable
 	protected $dates = ['deleted_at', 'created_at', 'updated_at', 'departure_date', 'homecoming_date', 'bookable_from_date', 'bookable_till_date'];
 	protected $casts = [
 		'day_by_day' => 'object',
+		'images' => 'object',
 	];
 	protected $appends = ['departure_date_raw'];
 
@@ -91,7 +92,7 @@ class Arrangement extends Model implements Searchable
 		return $this->belongsToMany('App\Distance')
 					->using('App\ArrangementDistance')
 					->as('package')
-					->withPivot('name','cleanname','price','event_date','deadline','intro','including','excluding','pasta','expo','course','geo_start','geo_finish','geo_expo','images','url_slug')
+					->withPivot('name','cleanname','price','library_uuid','event_date','deadline','intro','including','excluding','pasta','expo','course','geo_start','geo_finish','geo_expo','images','url_slug')
 					->withTimestamps()
 					->orderBy('length', 'DESC');
 	}

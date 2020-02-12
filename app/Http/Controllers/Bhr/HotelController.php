@@ -63,7 +63,13 @@ class HotelController extends Controller
 
     public function edit($d, Hotel $hotel)
     {
-        return view('bhr.hotels.form', compact('d', 'hotel'));
+        $selection[] = 'Select an image..';
+        foreach ($hotel->files as $file) {
+            if ($file->category === 'img') {
+                $selection[$file->path] = $file->description;
+            }
+        }
+        return view('bhr.hotels.form', compact('d', 'hotel', 'selection'));
     }
 
     public function update($d, Request $request, Hotel $hotel)
@@ -75,6 +81,7 @@ class HotelController extends Controller
         $hotel->concept = $request->concept === 'on' ? true : false ;
         $hotel->allotment = $request->allotment === 'on' ? true : false ;
         $hotel->geo = $this->formatGeo($request->address);
+        $hotel->images = $request->images;
         $hotel->description = $request->description;
         // $hotel->including = $request->including;
         // $hotel->excluding = $request->excluding;

@@ -1,13 +1,5 @@
 @extends('bhr.layouts.formview')
 
-@section('title')
-	@isset ($package)
-	{{ ucfirst(__('edit distance in :destination :type on :ddate', ['destination' => $arrangement->destination->name, 'type' => $arrangement->type, 'ddate' => $arrangement->departure_date])) }}
-	@else
-	{{ ucfirst(__('add an distance to :destination :type on :ddate', ['destination' => $arrangement->destination->name, 'type' => $arrangement->type, 'ddate' => $arrangement->departure_date])) }}
-	@endisset
-@endsection
-
 @section('breadcrumbs')
 	@isset ($package)
 		{{ Breadcrumbs::render('bhr-arrangements-distance-edit', $arrangement) }}
@@ -15,6 +7,14 @@
 		{{ Breadcrumbs::render('bhr-arrangements-distance-add', $arrangement) }}
 	@endisset
 	
+@endsection
+
+@section('title')
+	@isset ($package)
+	{{ ucfirst(__('edit distance in :destination on :ddate', ['destination' => $arrangement->destination->name, 'ddate' => $arrangement->departure_date])) }}
+	@else
+	{{ ucfirst(__('add an distance to :destination on :ddate', ['destination' => $arrangement->destination->name, 'ddate' => $arrangement->departure_date])) }}
+	@endisset
 @endsection
 
 @section('form')

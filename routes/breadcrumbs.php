@@ -201,7 +201,7 @@
     */
 
     Breadcrumbs::for('bhr-files-home', function($trail, $library){
-        $model = get_last('\\', $library->model);
+        $model = \Str::kebab(get_last('\\', $library->model));
         
         $trail->parent('bhr-'.\Str::plural($model).'-show', $library->of);
         $trail->push(ucfirst(__('files')), route('bhr-files-home', $library->uuid));

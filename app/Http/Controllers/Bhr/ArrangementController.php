@@ -76,7 +76,11 @@ class ArrangementController extends Controller
             $des_selection[$des->uuid] = $des->name;
         }
 
-        return view('bhr.arrangements.form', compact('wp', 'des_selection', 'arrangement', 'd'));
+        $selection[] = 'Select an image..';
+        foreach ($arrangement->files as $file) {
+            $selection[$file->path] = $file->description;
+        }
+        return view('bhr.arrangements.form', compact('wp', 'des_selection', 'arrangement', 'selection', 'd'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)
@@ -91,6 +95,7 @@ class ArrangementController extends Controller
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->images = $request->images;
 
         $saved = $arrangement->save();
 

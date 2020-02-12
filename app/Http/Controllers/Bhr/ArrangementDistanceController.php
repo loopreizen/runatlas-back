@@ -7,6 +7,7 @@ use App\ArrangementDistance;
 use App\Distance;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\Bhr\FormatGeo;
+use App\Http\Traits\Bhr\LibraryTrait;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -14,6 +15,7 @@ use Illuminate\Support\Str;
 class ArrangementDistanceController extends Controller
 {
     use FormatGeo;
+    use LibraryTrait;
 
     public function add($wp, Arrangement $arrangement)
     {
@@ -63,7 +65,15 @@ class ArrangementDistanceController extends Controller
             'geo_finish' => $this->formatGeo($request->finish_address),
     	];
 
-        $arrangement->distances()->attach($request->distance_uuid, $package);
+        $saved = $arrangement->distances()->attach($request->distance_uuid, $package);
+        # Create libray
+        $ad = ArrangementDistance::where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $request->distance_uuid)->first();
+        if(is_null($ad->library_uuid)){
+            $lib = $this->createLibrary(ArrangementDistance::class, $package['cleanname'].$package['event_date'], $request->distance_uuid);
+            $ad->library_uuid = $lib;
+            $ad->save();
+        }
+
         return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('success', ucfirst(__('distance has been successfuly attached')));
 
     }
@@ -107,7 +117,17 @@ class ArrangementDistanceController extends Controller
             'geo_finish' => $this->formatGeo($request->finish_address),
         ];
 
-        $arrangement->distances()->updateExistingPivot($distance->uuid, $package);
+        $saved = $arrangement->distances()->updateExistingPivot($distance->uuid, $package);
+
+        # Create libray
+        if ($saved){
+            $ad = ArrangementDistance::where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $distance->uuid)->first();
+            if(is_null($ad->library_uuid)){
+                $lib = $this->createLibrary(ArrangementDistance::class, $package['cleanname'].$package['event_date'], $distance->uuid);
+                $ad->library_uuid = $lib;
+                $ad->save();
+            }
+        }
         return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('success', ucfirst(__('distance has been successfuly updated')));
     }
 

@@ -25,14 +25,14 @@
 @endpush
 
 @section('form')
+@isset ($hotel)
+{!! Form::model($hotel, ['route' => ['bhr-hotels-update', $d->uuid, $hotel->uuid], 'method' => 'PUT']) !!}
+@else
+{!! Form::open(['route' => ['bhr-hotels-store', $d->uuid], 'method' => 'POST']) !!}
+@endisset
 	<div class="grid-x grid-padding-x">
 		<div class="large-9 xlarge-6 cell">
 			<fieldset class="fieldset">	
-				@isset ($hotel)
-				{!! Form::model($hotel, ['route' => ['bhr-hotels-update', $d->uuid, $hotel->uuid], 'method' => 'PUT']) !!}
-				@else
-				{!! Form::open(['route' => ['bhr-hotels-store', $d->uuid], 'method' => 'POST']) !!}
-				@endisset
 
 				{!! Form::inputWithIcon('text', 'name', 'Name', true, 'b-building') !!}
 
@@ -59,11 +59,33 @@
 					{!! Form::button('<i class="fa fa-save"></i> '.__('save'), ['type' => 'submit', 'class' => 'button']) !!}
 				</div>
 
-				{!! Form::close() !!}
+				
 			</fieldset>
 		</div>
 		<div class="large-3 xlarge-6 cell">
 			@isset ($hotel)
+			<fieldset class="fieldset">
+				<legend>{{ ucfirst(__('images')) }}</legend>
+
+				<div class="grid-x grid-padding-x  ">
+					<div class="auto cell">
+						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
+						{!! Form::select('images[front]', $selection, $arrangement->images->display ?? null) !!}
+						</label>						
+					</div>
+					<div class="auto cell">
+						<label>@icon('b-picture') {{ ucfirst(__('beds')) }}
+						{!! Form::select('images[beds]', $selection, $arrangement->images->display ?? null) !!}
+						</label>
+					</div>
+					<div class="auto cell">
+						<label>@icon('b-picture') {{ ucfirst(__('other')) }}
+						{!! Form::select('images[other]', $selection, $arrangement->images->display ?? null) !!}
+						</label>
+					</div>
+				</div>
+			</fieldset>
+
 			<fieldset class="fieldset">
 				<legend>{{ ucfirst(__('files')) }}</legend>
 				<p class="subheader">Uploading a new file will open up a new window. after uploading, refresh the page to see the uploaded files</p>
@@ -84,6 +106,7 @@
 			@endisset
 		</div>
 	</div>
+	{!! Form::close() !!}
 @endsection
 
 @push('scripts')
