@@ -129,6 +129,15 @@ function get_insurance_price($type, $value)
     }
 }
 
+function lib_model($model){
+    $pieces = explode('-', \Str::kebab(get_last('\\', $model)));
+    for ($i=0; $i < count($pieces); $i++) { 
+        $pieces[$i] = \Str::plural($pieces[$i]);
+    }
+        
+    return implode('-', $pieces);
+}
+
 /**
  * Calculate and return the VAT included price
  * @param double $price the price where the VAT will be calculated over

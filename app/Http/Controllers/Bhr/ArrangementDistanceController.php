@@ -69,7 +69,7 @@ class ArrangementDistanceController extends Controller
         # Create libray
         $ad = ArrangementDistance::where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $request->distance_uuid)->first();
         if(is_null($ad->library_uuid)){
-            $lib = $this->createLibrary(ArrangementDistance::class, $package['cleanname'].$package['event_date'], $request->distance_uuid);
+            $lib = $this->createLibrary(ArrangementDistance::class, $package['cleanname'].$package['event_date'], $ad->id);
             $ad->library_uuid = $lib;
             $ad->save();
         }
@@ -123,7 +123,7 @@ class ArrangementDistanceController extends Controller
         if ($saved){
             $ad = ArrangementDistance::where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $distance->uuid)->first();
             if(is_null($ad->library_uuid)){
-                $lib = $this->createLibrary(ArrangementDistance::class, $package['cleanname'].$package['event_date'], $distance->uuid);
+                $lib = $this->createLibrary(ArrangementDistance::class, $package['cleanname'].$package['event_date'], $ad->id);
                 $ad->library_uuid = $lib;
                 $ad->save();
             }
@@ -135,5 +135,27 @@ class ArrangementDistanceController extends Controller
     {
         $arrangement->distances()->detach($distance->uuid);
         return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('info', ucfirst(__('distance has been successfuly detached')));
+    }
+
+    public function images($wp, Arrangement $arrangement, Distance $distance)
+    {
+        $package = ArrangementDistance::where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $distance->uuid)->first();
+
+        $selection[] = 'Select an image..';
+        foreach ($package->files as $file) {
+            $selection[$file->path] = $file->description;
+        }
+
+        return view('bhr.arrangements.distances.images', compact('arrangement','package','distance','selection'));
+    }
+
+    public function updateImages($wp, Arrangement $arrangement, Request $request, Distance $distance)
+    {
+        $package = [
+            'images' => $request->images
+        ];
+
+        $saved = $arrangement->distances()->updateExistingPivot($distance->uuid, $package);
+        return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('success', ucfirst('Images are saved'));
     }
 }

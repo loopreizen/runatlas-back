@@ -55,7 +55,14 @@ class FileController extends Controller
                                     $contraint->aspectRatio();
                                 });
                         break;
-                    
+
+                    case 'slide':
+                        $img = Image::make($request->file)
+                                    ->fit(770, 385, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
                     case 'header':
                         $img = Image::make($request->file)
                                     ->fit(1920, 500, function($contraint){
@@ -65,7 +72,7 @@ class FileController extends Controller
 
                     case 'display':
                         $img = Image::make($request->file)
-                                    ->fit(420, 250, function($contraint){
+                                    ->fit(460, 250, function($contraint){
                                     $contraint->aspectRatio();
                                 });
                         break;
@@ -77,14 +84,14 @@ class FileController extends Controller
                                 });
                         break;
 
-                    case 'slide':
+                    case 'hotel':
                         $img = Image::make($request->file)
-                                    ->fit(770, 385, function($contraint){
+                                    ->fit(500, 500, function($contraint){
                                     $contraint->aspectRatio();
                                 });
                         break;
 
-                    case 'hotel':
+                    case 'square':
                         $img = Image::make($request->file)
                                     ->fit(500, 500, function($contraint){
                                     $contraint->aspectRatio();

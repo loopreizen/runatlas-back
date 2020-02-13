@@ -2,9 +2,9 @@
 
 @section('breadcrumbs')
 	@isset ($package)
-		{{ Breadcrumbs::render('bhr-arrangements-distance-edit', $arrangement) }}
+		{{ Breadcrumbs::render('bhr-arrangements-distances-edit', $arrangement) }}
 	@else
-		{{ Breadcrumbs::render('bhr-arrangements-distance-add', $arrangement) }}
+		{{ Breadcrumbs::render('bhr-arrangements-distances-add', $arrangement) }}
 	@endisset
 	
 @endsection
@@ -19,6 +19,7 @@
 
 @section('form')
 	@isset ($package)
+	<a class="button" style="margin-bottom: 0px;" href="{{ route('bhr-arrangements-distances-images', [$arrangement->webprofile_uuid, $arrangement->uuid, $distance->uuid]) }}">@icon('b-picture') images</a>
 	{!! Form::model($package, ['route' => ['bhr-arrangements-distances-update', $arrangement->webprofile_uuid, $arrangement->uuid, $distance->uuid], 'method' => 'PUT']) !!}
 	@else
 	{!! Form::open(['route' => ['bhr-arrangements-distances-store', $arrangement->webprofile_uuid, $arrangement->uuid], 'method' => 'POST']) !!}

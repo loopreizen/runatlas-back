@@ -134,19 +134,24 @@
     | Arrangements Children (Distance)
     | -------------------------------------------------------------------------
     */
-    Breadcrumbs::for('bhr-arrangements-distance-home', function($trail, $arrangement){
+    Breadcrumbs::for('bhr-arrangements-distances-home', function($trail, $arrangement){
         $trail->parent('bhr-arrangements-show', $arrangement);
         $trail->push(ucfirst('distance'));
     });
 
-    Breadcrumbs::for('bhr-arrangements-distance-add', function($trail, $arrangement){
-        $trail->parent('bhr-arrangements-distance-home', $arrangement);
+    Breadcrumbs::for('bhr-arrangements-distances-add', function($trail, $arrangement){
+        $trail->parent('bhr-arrangements-distances-home', $arrangement);
         $trail->push(ucfirst('add'));
     });
 
-    Breadcrumbs::for('bhr-arrangements-distance-edit', function($trail, $arrangement){
-        $trail->parent('bhr-arrangements-distance-home', $arrangement);
+    Breadcrumbs::for('bhr-arrangements-distances-edit', function($trail, $arrangement){
+        $trail->parent('bhr-arrangements-distances-home', $arrangement);
         $trail->push(ucfirst('edit'));
+    });
+
+    Breadcrumbs::for('bhr-arrangements-distances-show', function ($trail, $arrangement) {
+        $trail->parent('bhr-arrangements-distances-home', $arrangement->arrangement);
+        $trail->push(Str::title("{$arrangement->name}"), route('bhr-arrangements-distances-edit', [$arrangement->arrangement->webprofile->uuid, $arrangement->arrangement->uuid, $arrangement->distance->uuid]));
     });
 
   /**
@@ -201,8 +206,8 @@
     */
 
     Breadcrumbs::for('bhr-files-home', function($trail, $library){
-        $model = \Str::kebab(get_last('\\', $library->model));
-        
+        $model = lib_model($library->model);
+
         $trail->parent('bhr-'.\Str::plural($model).'-show', $library->of);
         $trail->push(ucfirst(__('files')), route('bhr-files-home', $library->uuid));
     });

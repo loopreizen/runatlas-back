@@ -110,8 +110,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::prefix('{a}/distances')->name('distances-')->group(function($a){
 				Route::get('/add', 'ArrangementDistanceController@add')->name('add');
 				Route::get('/edit/{distance}', 'ArrangementDistanceController@edit')->name('edit');
+				Route::get('/show/{distance}', function(){return "show";})->name('show');
+				Route::get('/images/{distance}', 'ArrangementDistanceController@images')->name('images');
 				Route::post('/store', 'ArrangementDistanceController@store')->name('store');
 				Route::put('/update/{distance}', 'ArrangementDistanceController@update')->name('update');
+				Route::put('/images-update/{distance}', 'ArrangementDistanceController@updateImages')->name('update-images');
 				Route::get('/remove/{distance}', 'ArrangementDistanceController@remove')->name('remove');
 			});
 

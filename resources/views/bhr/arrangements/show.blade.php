@@ -130,6 +130,7 @@
 								<a href="{{ route('bhr-arrangements-distances-edit', [$wp->uuid, $arrangement->uuid, $distance->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
 								<a href="{{ route('bhr-arrangements-distances-remove', [$wp->uuid, $arrangement->uuid, $distance->uuid]) }}" class="button clear alert">@icon('b-bin')</a>
 								@if (!is_null($distance->package->library_uuid))
+								{{-- @dd($distance->package->library_uuid) --}}
 								<a href="{{ route('bhr-files-home', [$distance->package->library_uuid]) }}" class="button clear">@icon('b-picture')</a>
 								@endif
 							</div>

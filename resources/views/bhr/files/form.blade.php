@@ -56,6 +56,10 @@
 							null => ucfirst(__('what is the file used for')).'...', "Hotel" => [
 								'hotel' => ucfirst(__('hotel image')),
 							],
+							null => ucfirst(__('what is the file used for')).'...', "Distance" => [
+								'display' => ucfirst(__('card image')),
+								'square' => ucfirst(__('front image')),
+							],
 						]) !!}
 					</div>
 				</div>
