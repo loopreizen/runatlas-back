@@ -28,6 +28,7 @@
 
 Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->group(function(){
 	Route::get('/', 'HomeController@index')->name('home');
+	Route::get('/dump', 'HomeController@dump')->name('dump');
 	Route::get('/test', 'HomeController@show')->name('test');
 	Route::put('/test/edit', 'HomeController@edit')->name('edit');
 

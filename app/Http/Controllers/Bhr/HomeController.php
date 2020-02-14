@@ -41,4 +41,10 @@ class HomeController extends Controller
     	return redirect()->route('bhr-test')->with('success', "Aangepast!");
     }
 
+    public function dump()
+    {
+        $dump = \App\ArrangementDistance::where('concept', false)->where('offline', false)->orderBy('name')->get();
+        return view('bhr.home.dump', compact('dump'));
+    }
+
 }
