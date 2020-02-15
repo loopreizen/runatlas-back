@@ -13,6 +13,7 @@
 	@bhrtable
 		@slot('thead')
 		<th>Name</th>
+		<th>Statuses</th>
 		<th>Hotels</th>
 		<th>Arrangements</th>
 		<th><a href="{{ route('bhr-destinations-create', [$wp->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('create')) }}</a></th>
@@ -27,6 +28,14 @@
 					<span class="dashboard-table-timestamp">
 						<span class="flag-css fc-alpha3-{{ strtolower($d->country_isocode) }}"></span> {{ $d->country_isocode }} - {{ $d->country }}
 						{{-- {{ __('active since') }}: {{ $d->created_at->formatLocalized('%d-%m-%Y') }} --}}</span>
+				</td>
+				<td>
+					@if ($d->concept)
+						<div class="label">concept</div>
+					@endif
+					@if ($d->offline)
+						<div class="label alert">offline</div>
+					@endif
 				</td>
 				<td>{{ $d->hotels()->count() }}</td>
 				<td>{{ $d->arrangements()->count() }}</td>

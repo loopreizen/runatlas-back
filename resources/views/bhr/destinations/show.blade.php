@@ -13,7 +13,7 @@
 	<a href="{{ route('bhr-destinations-home', $wp->uuid) }}" class="button clear">@icon('b-arrow-left') {{ __('home') }}</a>
 	<a href="{{ route('bhr-arrangements-home', [$wp->uuid, $destination->uuid]) }}" class="button">@icon('b-file') {{ __('arrangements') }}</a>
 	<a href="{{ route('bhr-files-home', $destination->library_uuid) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
-	<a href="{{ route('bhr-destinations-edit', [$wp->uuid, $destination->uuid]) }}" class="button">@icon('b-pencil') {{ __('edit') }}</a>
+	<a href="{{ route('bhr-destinations-edit', [$wp->uuid, $destination->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
 </div>
 @endsection
 

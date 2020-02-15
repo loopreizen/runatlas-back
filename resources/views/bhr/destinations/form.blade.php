@@ -26,7 +26,18 @@
 		<div class="large-9 xlarge-6 cell">
 			<fieldset class="fieldset">	
 
-				{!! Form::zfInput('text', 'name', 'Name', true) !!}
+				<div class="grid-x grid-padding-x">
+					<div class="large-8 cell">
+						{!! Form::zfInput('text', 'name', 'Name', true) !!}
+					</div>
+					<div class="large-4 cell">
+						<h5>{{ ucfirst(__('statuses')) }}</h5>
+						{!! Form::zfCheckbox('concept', 'concept') !!}
+						{!! Form::zfCheckbox('offline', 'offline') !!}
+					</div>
+				</div>
+				
+
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
 						{!! Form::zfInput('text', 'country', 'Country', true) !!}

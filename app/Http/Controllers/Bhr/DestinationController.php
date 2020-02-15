@@ -106,6 +106,8 @@ class DestinationController extends Controller
         $d->cleanname = Str::slug($request->name);
         $d->country = ucfirst($request->country);
         $d->country_isocode = strtoupper($request->country_isocode);
+        $d->concept = checkbox($request->concept);
+        $d->offline = checkbox($request->offline);
         $d->description = $request->description;
         $d->images = $request->images;
         $saved = $d->save();

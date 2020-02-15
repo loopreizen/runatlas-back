@@ -33,6 +33,8 @@ class Destination extends Model implements Searchable
 		'top_five' => 'object',
 		'categories' => 'object',
 		'images' => 'object',
+		'concept' => 'boolean',
+		'offline' => 'boolean',
 	];
 
 	public function getRouteKey()
