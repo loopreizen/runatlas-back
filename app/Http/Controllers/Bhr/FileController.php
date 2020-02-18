@@ -77,6 +77,13 @@ class FileController extends Controller
                                 });
                         break;
 
+                    case 'card_image':
+                        $img = Image::make($request->file)
+                                    ->fit(375, 405, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
                     case 'teaser':
                         $img = Image::make($request->file)
                                     ->fit(1080, 300, function($contraint){

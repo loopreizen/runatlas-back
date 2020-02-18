@@ -57,7 +57,7 @@
 								'hotel' => ucfirst(__('hotel image')),
 							],
 							null => ucfirst(__('what is the file used for')).'...', "Distance" => [
-								'display' => ucfirst(__('card image')),
+								'card_image' => ucfirst(__('card image')),
 								'square' => ucfirst(__('front image')),
 							],
 						]) !!}
