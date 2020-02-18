@@ -32,7 +32,7 @@ class FileController extends Controller
     public function store(Library $lib, Request $request)
     {
         $this->validate($request, [
-            'file' => 'max:2048',
+            'file' => 'max:5120',
         ]);
 
         $ext = $request->file->getClientOriginalExtension();
