@@ -13,11 +13,14 @@
           <li>
             <a href="#"><strong>{{ strtoupper(substr($wp->locale, -2)) }}</strong> <span class="app-dashboard-sidebar-text">{{ $wp->name }}</span></a>
             <ul class="menu vertical nested">
+              <li class="menu-text">{{ $wp->name }} Aanbod</li>
               <li><a href="{{ route('bhr-destinations-home', $wp->uuid) }}">@icon('b-picture') <span class="app-dashboard-sidebar-text">Destinations</span></a></li>
               <li><a href="{{ route('bhr-airports-home', $wp->uuid) }}">@icon('b-map-aerial') <span class="app-dashboard-sidebar-text">Airports</span></a></li>
               <li><a href="{{ route('bhr-distances-home', $wp->uuid) }}">@icon('b-ruler') <span class="app-dashboard-sidebar-text">Distances</span></a></li>
               <li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-file') <span class="app-dashboard-sidebar-text">Arrangements</span></a></li>
-              <li><a href="{{ route('bhr-contacts-home', $wp->uuid) }}">@icon('b-comments') <span class="app-dashboard-sidebar-text">Contacts</span></a></li>
+              <li class="menu-text">{{ $wp->name }} Inhoud</li>
+              {{-- <li><a href="{{ route('bhr-contacts-home', $wp->uuid) }}">@icon('b-comments') <span class="app-dashboard-sidebar-text">Contacts</span></a></li> --}}
+              <li><a href="{{ route('bhr-ambassadors-home', $wp->uuid) }}">@icon('b-user-family') <span class="app-dashboard-sidebar-text">Ambassadors</span></a></li>
               <li class="section-end"><a href="{{ route('bhr-pages-home', $wp->uuid) }}">@icon('b-text') <span class="app-dashboard-sidebar-text">Pages</span></a></li>
               {{-- <li><a href="#">@icon('b-envelope') <span class="app-dashboard-sidebar-text">Correspondence</span></a></li>
               <li><a href="#">
