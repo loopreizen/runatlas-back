@@ -50,6 +50,10 @@
 								'display' => ucfirst(__('destination display')),
 								'teaser' => ucfirst(__('destination teaser')),
 							],
+							null => ucfirst(__('what is the file used for')).'...', "Ambassador" => [
+								'header' => ucfirst(__('ambassador header')),
+								'square' => ucfirst(__('ambassador headshot')),
+							],
 							null => ucfirst(__('what is the file used for')).'...', "Arrangement" => [
 								'slide' => ucfirst(__('arrangement slide')),
 							],
