@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>
-	<title>RunAtlas</title>
+@env('production')
+  <title>RunAtlas - the backoffice</title>
+@else
+  <title>RunAtlas - {{ app()->environment() }}</title>
+@endenv
+	
 
   <meta name="author" content="Loopreizen.nl">
   <meta name="robots" content="noindex, nofollow">
