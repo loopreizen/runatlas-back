@@ -49,6 +49,21 @@ class FileController extends Controller
                 $img = Image::make($request->file);
 
                 switch ($request->optimized_for) {
+                    case 'header':
+                        $img = Image::make($request->file)
+                                    ->fit(1920, 500, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
+                    case 'teaser':
+                        $img = Image::make($request->file)
+                                    ->fit(1080, 300, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
+                    case 'slide':                    
                     case 'slider':
                         $img = Image::make($request->file)
                                     ->fit(770, 385, function($contraint){
@@ -56,16 +71,10 @@ class FileController extends Controller
                                 });
                         break;
 
-                    case 'slide':
+                    case 'hotel':
+                    case 'square':
                         $img = Image::make($request->file)
-                                    ->fit(770, 385, function($contraint){
-                                    $contraint->aspectRatio();
-                                });
-                        break;
-
-                    case 'header':
-                        $img = Image::make($request->file)
-                                    ->fit(1920, 500, function($contraint){
+                                    ->fit(500, 500, function($contraint){
                                     $contraint->aspectRatio();
                                 });
                         break;
@@ -80,27 +89,6 @@ class FileController extends Controller
                     case 'card_image':
                         $img = Image::make($request->file)
                                     ->fit(375, 405, function($contraint){
-                                    $contraint->aspectRatio();
-                                });
-                        break;
-
-                    case 'teaser':
-                        $img = Image::make($request->file)
-                                    ->fit(1080, 300, function($contraint){
-                                    $contraint->aspectRatio();
-                                });
-                        break;
-
-                    case 'hotel':
-                        $img = Image::make($request->file)
-                                    ->fit(500, 500, function($contraint){
-                                    $contraint->aspectRatio();
-                                });
-                        break;
-
-                    case 'square':
-                        $img = Image::make($request->file)
-                                    ->fit(500, 500, function($contraint){
                                     $contraint->aspectRatio();
                                 });
                         break;
