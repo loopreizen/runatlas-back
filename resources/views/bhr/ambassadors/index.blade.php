@@ -13,6 +13,7 @@
 		@slot('thead')
 			<th>Name</th>
 			<th>Short Bio</th>
+			<th>Statuses</th>
 			<th width="300"><a href="{{ route('bhr-ambassadors-create', [$wp->uuid]) }}" class="button success clear" style="margin-bottom: 0px;">@icon('b-plus') {{ __('new') }}</a></th>
 		@endslot
 
@@ -21,6 +22,10 @@
 			<tr>
 				<td>{{ $a->fullname }}</td>
 				<td>{!! \Str::limit($a->bio, 150) !!}</td>
+				<td>
+					<span class="label {{ $a->concept ? "" : "secondary" }}">conecpt</span>
+					<span class="label {{ $a->offline ? "alert" : "secondary" }}">offline</span>
+				</td>
 				<td>
 					<div class="button-group small clear" style="margin-bottom: 0px;">
 						<a href="{{ route('bhr-ambassadors-show', [$wp->uuid, $a->uuid]) }}" class="button clear">@icon('b-eye') view</a>

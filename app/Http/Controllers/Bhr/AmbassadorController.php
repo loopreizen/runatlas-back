@@ -52,6 +52,8 @@ class AmbassadorController extends Controller
         $ambassador->bio = $request->bio;
         $ambassador->page_content = $request->page_content;
         $ambassador->socials = $request->socials;
+        $ambassador->offline = checkbox($request->offline);
+        $ambassador->concept = checkbox($request->concept);
         $ambassador->position = 0;
 
         $saved = $ambassador->save();
@@ -111,6 +113,8 @@ class AmbassadorController extends Controller
         $ambassador->images = $request->images;
         $ambassador->page_content = $request->page_content;
         $ambassador->socials = $request->socials;
+        $ambassador->offline = checkbox($request->offline);
+        $ambassador->concept = checkbox($request->concept);
 
         $saved = $ambassador->save();
         if ($saved) {

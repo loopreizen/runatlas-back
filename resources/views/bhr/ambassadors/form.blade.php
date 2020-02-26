@@ -34,6 +34,11 @@
 					<div class="auto cell">
 						{!! Form::zfInput('text', 'last_name', 'last name', true, null) !!}
 					</div>
+					<div class="auto cell">
+						<h5>Statuses</h5>
+						{!! Form::zfCheckbox('offline', 'offline') !!}
+						{!! Form::zfCheckbox('concept', 'concept') !!}
+					</div>
 				</div>
 
 				{!! Form::quill('bio', null, $ambassador->bio ?? null) !!}
