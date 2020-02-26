@@ -18,6 +18,8 @@ class Ambassador extends Model
 	protected $casts = [
 		'images' => 'object',
 		'socials' => 'object',
+		'offline' => 'boolean',
+		'concept' => 'boolean',
 	];
 	protected $appends = ['departure_date_raw'];
 
@@ -64,5 +66,8 @@ class Ambassador extends Model
 	 * Scopes
 	 */
 
-	// Scopes here..
+	public function scopeActive($query)
+	{
+		return $query->where('concept', false)->where('offline', false);
+	}
 }
