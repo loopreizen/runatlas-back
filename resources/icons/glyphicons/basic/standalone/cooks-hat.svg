@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 23">
+  <title>cooks-hat</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="cooks-hat" d="M24,8.5c0,2.6-2.1,4.7-5,5.3V18H5V15c-2.8-.1-5-1.5-5-4S1.3,8,3.1,7.3A1.9,1.9,0,0,1,3,6.5,6.7,6.7,0,0,1,10,0a7.3,7.3,0,0,1,6,3.1h1.4C21,3,24,5.5,24,8.5ZM5,22a.9.9,0,0,0,1,1H18a.9.9,0,0,0,1-1V20H5Z"/>
+    </g>
+  </g>
+</svg>

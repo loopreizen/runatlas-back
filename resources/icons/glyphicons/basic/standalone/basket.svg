@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22">
+  <title>basket</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="basket" d="M8.3,6H4.7L8.3.7a1.4,1.4,0,0,1,2-.4,1.4,1.4,0,0,1,.4,2Zm7.4,0h3.6L15.7.7a1.4,1.4,0,0,0-2-.4,1.4,1.4,0,0,0-.4,2ZM24,9v2a.9.9,0,0,1-1,1H21.5l-.8,8.2a2,2,0,0,1-2,1.8H5.3a2,2,0,0,1-2-1.8L2.5,12H1a.9.9,0,0,1-1-1V9A.9.9,0,0,1,1,8H23A.9.9,0,0,1,24,9ZM8,17H6v2H8Zm0-5H6v2H8Zm5,5H11v2h2Zm0-5H11v2h2Zm5,5H16v2h2Zm0-5H16v2h2Z"/>
+    </g>
+  </g>
+</svg>

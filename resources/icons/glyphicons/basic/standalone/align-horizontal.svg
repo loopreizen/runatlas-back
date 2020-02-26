@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20">
+  <title>align-horizontal</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="align-horizontal" d="M23,9H22V6a.9.9,0,0,0-1-1H13a.9.9,0,0,0-1,1V9H10V1A.9.9,0,0,0,9,0H1A.9.9,0,0,0,0,1V19a.9.9,0,0,0,1,1H9a.9.9,0,0,0,1-1V11h2v3a.9.9,0,0,0,1,1h8a.9.9,0,0,0,1-1V11h1a.9.9,0,0,0,1-1A.9.9,0,0,0,23,9Zm-3,4H14V7h6Z"/>
+    </g>
+  </g>
+</svg>

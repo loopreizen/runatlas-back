@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24">
+  <title>hard-drive</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="hard-drive" d="M18,18H2a2,2,0,0,0-2,2v2a2,2,0,0,0,2,2H18a2,2,0,0,0,2-2V20A2,2,0,0,0,18,18Zm0,3.5a.5.5,0,0,1-.5.5h-2a.5.5,0,0,1-.5-.5v-1a.5.5,0,0,1,.5-.5h2a.5.5,0,0,1,.5.5ZM20,3V16.6a3.6,3.6,0,0,0-2-.6H2a3.6,3.6,0,0,0-2,.6V3A2.9,2.9,0,0,1,3,0H17A2.9,2.9,0,0,1,20,3Z"/>
+    </g>
+  </g>
+</svg>

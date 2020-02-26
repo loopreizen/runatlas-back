@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 22">
+  <title>brick-wall</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="brick-wall" d="M25,0H1A.9.9,0,0,0,0,1V21a.9.9,0,0,0,1,1H25a.9.9,0,0,0,1-1V1A.9.9,0,0,0,25,0ZM10,2h6V4H10Zm6,10H10V10h6Zm4,2v2H14V14Zm-8,0v2H6V14ZM6,8V6h6V8Zm8,0V6h6V8ZM2,2H8V4H2ZM2,6H4V8H2Zm0,4H8v2H2Zm0,4H4v2H2Zm6,6H2V18H8Zm8,0H10V18h6Zm8,0H18V18h6Zm0-4H22V14h2Zm0-4H18V10h6Zm0-4H22V6h2Zm0-4H18V2h6Z"/>
+    </g>
+  </g>
+</svg>

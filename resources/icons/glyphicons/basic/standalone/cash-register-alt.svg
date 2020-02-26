@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>cash-register-alt</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="cash-register-alt" d="M23.3,15.6l-1-2a1,1,0,0,0-.9-.6H14V11h5a.9.9,0,0,0,1-1V1a.9.9,0,0,0-1-1H5A.9.9,0,0,0,4,1v9a.9.9,0,0,0,1,1h5v2H2.6a1,1,0,0,0-.9.6l-1,2V16H23.4ZM6,9V2H18V9Zm17,9H1a.9.9,0,0,0-1,1v4a.9.9,0,0,0,1,1H23a.9.9,0,0,0,1-1V19A.9.9,0,0,0,23,18ZM13,21.5a.5.5,0,0,1-.5.5h-1a.5.5,0,0,1-.5-.5v-1a.5.5,0,0,1,.5-.5h1a.5.5,0,0,1,.5.5Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>circle-empty-alert</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="circle-empty-alert" d="M12,0A12,12,0,1,0,24,12,12,12,0,0,0,12,0Zm0,21a9,9,0,1,1,9-9A9,9,0,0,1,12,21Zm2-5v2a.9.9,0,0,1-1,1H11a.9.9,0,0,1-1-1V16a.9.9,0,0,1,1-1h2A.9.9,0,0,1,14,16ZM14,6V9l-.9,4.6a.7.7,0,0,1-.5.4H11.4a.7.7,0,0,1-.5-.4L10,9V6a.9.9,0,0,1,1-1h2A.9.9,0,0,1,14,6Z"/>
+    </g>
+  </g>
+</svg>

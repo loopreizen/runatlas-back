@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24">
+  <title>book-play</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="book-play" d="M4,19H20V1a.9.9,0,0,0-1-1H4A4,4,0,0,0,0,4V20a4,4,0,0,0,4,4H19a.9.9,0,0,0,1-1V21H4a1,1,0,0,1,0-2ZM7,6.4A.4.4,0,0,1,7.6,6l7.2,3.6a.5.5,0,0,1,0,.8L7.6,14a.4.4,0,0,1-.6-.4Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 24">
+  <title>glass-wine</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="glass-wine" d="M9,13.9V21l4.6,1.4a.5.5,0,0,1,.4.5v.6a.5.5,0,0,1-.5.5H1.5a.5.5,0,0,1-.5-.5v-.6a.5.5,0,0,1,.4-.5L6,21V13.9C2.6,13.4,0,10.6,0,6V1A.9.9,0,0,1,1,0H14a.9.9,0,0,1,1,1V6C15,10.6,12.4,13.4,9,13.9Z"/>
+    </g>
+  </g>
+</svg>

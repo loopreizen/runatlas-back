@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 16">
+  <title>phone-horizontal</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="phone-horizontal" d="M21.5,0H2.5A2.5,2.5,0,0,0,0,2.5v11A2.5,2.5,0,0,0,2.5,16h19A2.5,2.5,0,0,0,24,13.5V2.5A2.5,2.5,0,0,0,21.5,0ZM18,13H3V3H18Zm4-4.5a.5.5,0,0,1-.5.5h-1a.5.5,0,0,1-.5-.5v-1a.5.5,0,0,1,.5-.5h1a.5.5,0,0,1,.5.5Z"/>
+    </g>
+  </g>
+</svg>

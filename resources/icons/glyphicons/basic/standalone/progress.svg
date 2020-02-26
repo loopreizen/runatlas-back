@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22">
+  <title>progress</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="progress" d="M23,0H1A.9.9,0,0,0,0,1V5A.9.9,0,0,0,1,6H23a.9.9,0,0,0,1-1V1A.9.9,0,0,0,23,0ZM22,4H15V2h7Zm1,4H1A.9.9,0,0,0,0,9v4a.9.9,0,0,0,1,1H23a.9.9,0,0,0,1-1V9A.9.9,0,0,0,23,8Zm-1,4H11V10H22Zm1,4H1a.9.9,0,0,0-1,1v4a.9.9,0,0,0,1,1H23a.9.9,0,0,0,1-1V17A.9.9,0,0,0,23,16Zm-1,4H19V18h3Z"/>
+    </g>
+  </g>
+</svg>

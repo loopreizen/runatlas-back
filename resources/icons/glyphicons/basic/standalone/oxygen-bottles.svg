@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 25">
+  <title>oxygen-bottles</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="oxygen-bottles" d="M0,12H10v7H0Zm12,7H22V12H12ZM18,5.1V3h1a.9.9,0,0,0,1-1V1a.9.9,0,0,0-1-1H15a.9.9,0,0,0-1,1V2a.9.9,0,0,0,1,1h1V5.1A5,5,0,0,0,12,10H22A5,5,0,0,0,18,5.1ZM6,5.1V3H7A.9.9,0,0,0,8,2V1A.9.9,0,0,0,7,0H3A.9.9,0,0,0,2,1V2A.9.9,0,0,0,3,3H4V5.1A5,5,0,0,0,0,10H10A5,5,0,0,0,6,5.1ZM12,24a.9.9,0,0,0,1,1h8a.9.9,0,0,0,1-1V21H12ZM0,24a.9.9,0,0,0,1,1H9a.9.9,0,0,0,1-1V21H0Z"/>
+    </g>
+  </g>
+</svg>

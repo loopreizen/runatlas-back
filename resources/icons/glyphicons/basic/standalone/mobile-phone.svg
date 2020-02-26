@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 24">
+  <title>mobile-phone</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="mobile-phone" d="M13.5,0H2.5A2.5,2.5,0,0,0,0,2.5v19A2.5,2.5,0,0,0,2.5,24h11A2.5,2.5,0,0,0,16,21.5V2.5A2.5,2.5,0,0,0,13.5,0ZM9,21.5a.5.5,0,0,1-.5.5h-1a.5.5,0,0,1-.5-.5v-1a.5.5,0,0,1,.5-.5h1a.5.5,0,0,1,.5.5ZM13,18H3V3H13Z"/>
+    </g>
+  </g>
+</svg>

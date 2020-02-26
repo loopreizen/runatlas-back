@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 21">
+  <title>paragraph-center</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="paragraph-center" d="M6,2V1A.9.9,0,0,1,7,0H17a.9.9,0,0,1,1,1V2a.9.9,0,0,1-1,1H7A.9.9,0,0,1,6,2ZM23,6H1A.9.9,0,0,0,0,7V8A.9.9,0,0,0,1,9H23a.9.9,0,0,0,1-1V7A.9.9,0,0,0,23,6Zm-4,9a.9.9,0,0,0,1-1V13a.9.9,0,0,0-1-1H5a.9.9,0,0,0-1,1v1a.9.9,0,0,0,1,1Zm4,3H1a.9.9,0,0,0-1,1v1a.9.9,0,0,0,1,1H23a.9.9,0,0,0,1-1V19A.9.9,0,0,0,23,18Z"/>
+    </g>
+  </g>
+</svg>

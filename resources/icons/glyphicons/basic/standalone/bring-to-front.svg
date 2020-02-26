@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>bring-to-front</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="bring-to-front" d="M4,3A.9.9,0,0,0,3,4v7H1a.9.9,0,0,1-1-1V1A.9.9,0,0,1,1,0h9a.9.9,0,0,1,1,1V3ZM23,13H21v7a.9.9,0,0,1-1,1H13v2a.9.9,0,0,0,1,1h9a.9.9,0,0,0,1-1V14A.9.9,0,0,0,23,13Zm-5.5,6H6.5A1.5,1.5,0,0,1,5,17.5V6.5A1.5,1.5,0,0,1,6.5,5h11A1.5,1.5,0,0,1,19,6.5v11A1.5,1.5,0,0,1,17.5,19ZM16,8H8v8h8Z"/>
+    </g>
+  </g>
+</svg>

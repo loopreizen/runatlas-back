@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 19">
+  <title>send-backward</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="send-backward" d="M10,11H1a.9.9,0,0,1-1-1V1A.9.9,0,0,1,1,0h9a.9.9,0,0,1,1,1v9A.9.9,0,0,1,10,11Zm7.5-6H13V8h3v8H8V13H5v4.5A1.5,1.5,0,0,0,6.5,19h11A1.5,1.5,0,0,0,19,17.5V6.5A1.5,1.5,0,0,0,17.5,5Z"/>
+    </g>
+  </g>
+</svg>

@@ -35,6 +35,16 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 	# Routes that need a webprofile
 	Route::prefix('/webp/{wp}')->group(function($wp){
 
+		Route::prefix('ambassadors')->name('ambassadors-')->group(function($wp){
+			Route::get('/', 'AmbassadorController@index')->name('home');
+			Route::get('/create', 'AmbassadorController@create')->name('create');
+			Route::get('/edit/{ambassador}', 'AmbassadorController@edit')->name('edit');
+			Route::put('/update/{ambassador}', 'AmbassadorController@update')->name('update');
+			Route::post('/store', 'AmbassadorController@store')->name('store');
+			Route::delete('/destroy/{ambassador}', 'AmbassadorController@destroy')->name('destroy');
+			Route::get('/show/{ambassador}', 'AmbassadorController@show')->name('show');
+		});
+
 		Route::prefix('destinations')->name('destinations-')->group(function($wp){
 			Route::get('/', 'DestinationController@index')->name('home');
 			Route::get('/create', 'DestinationController@create')->name('create');

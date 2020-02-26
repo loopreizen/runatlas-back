@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 27.6">
+  <title>multifunction-printer</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="multifunction-printer" d="M22,11.6H2a2,2,0,0,0-2,2v9a2,2,0,0,0,2,2H4v-4a1,1,0,0,1,1-1H19a1,1,0,0,1,1,1v4h2a2,2,0,0,0,2-2v-9A2,2,0,0,0,22,11.6Zm0,3.5a.5.5,0,0,1-.5.5h-2a.5.5,0,0,1-.5-.5v-1a.5.5,0,0,1,.5-.5h2a.5.5,0,0,1,.5.5ZM6,21.6H18v5a1,1,0,0,1-1,1H7a1,1,0,0,1-1-1ZM1.8,1.6l.4-1A1,1,0,0,1,3.5.1L23.1,7.8a1,1,0,0,1,.6,1.3l-.4,1a1,1,0,0,1-1.3.5L2.4,2.9A1,1,0,0,1,1.8,1.6Z"/>
+    </g>
+  </g>
+</svg>

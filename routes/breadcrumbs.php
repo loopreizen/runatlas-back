@@ -279,7 +279,7 @@
 
   /**
     | -------------------------------------------------------------------------
-    | Distances
+    | Pages
     | -------------------------------------------------------------------------
     */
     Breadcrumbs::for('bhr-pages-home', function($trail, $webprofile){
@@ -300,4 +300,29 @@
     Breadcrumbs::for('bhr-pages-edit', function($trail, $page){
         $trail->parent('bhr-pages-show', $page);
         $trail->push(ucfirst(__('edit')), route('bhr-pages-edit', [$page->webprofile->uuid, $page->id]));
+    });
+
+  /**
+    | -------------------------------------------------------------------------
+    | Ambassadors
+    | -------------------------------------------------------------------------
+    */
+    Breadcrumbs::for('bhr-ambassadors-home', function($trail, $webprofile){
+        $trail->parent('bhr-webprofile-show', $webprofile);
+        $trail->push(Str::title(__('ambassadors')), route('bhr-ambassadors-home', $webprofile->uuid));
+    });
+
+    Breadcrumbs::for('bhr-ambassadors-create', function($trail, $webprofile){
+        $trail->parent('bhr-ambassadors-home', $webprofile);
+        $trail->push(ucfirst(__('create')), route('bhr-ambassadors-create', $webprofile->uuid));
+    });
+
+    Breadcrumbs::for('bhr-ambassadors-show', function($trail, $ambassador){
+        $trail->parent('bhr-ambassadors-home', $ambassador->webprofile);
+        $trail->push(Str::title($ambassador->fullname), route('bhr-ambassadors-show', [$ambassador->webprofile->uuid, $ambassador->uuid]));
+    });
+
+    Breadcrumbs::for('bhr-ambassadors-edit', function($trail, $ambassador){
+        $trail->parent('bhr-ambassadors-show', $ambassador);
+        $trail->push(ucfirst(__('edit')), route('bhr-ambassadors-edit', [$ambassador->webprofile->uuid, $ambassador->uuid]));
     });

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 27">
+  <title>hand-pointing-up</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="hand-pointing-up" d="M14,23v4H3V23a.9.9,0,0,1,1-1h9A.9.9,0,0,1,14,23ZM13.7,9.5,7,7V1.5A1.5,1.5,0,0,0,5.5,0,1.5,1.5,0,0,0,4,1.5V13a.9.9,0,0,1-1,1,.9.9,0,0,1-1-1V10.2a.5.5,0,0,0-.9-.3l-.5.5A2,2,0,0,0,0,11.8v4.4a2,2,0,0,0,.6,1.4L3,20H13.5l1.2-2a2,2,0,0,0,.3-1.1V11.4A2.1,2.1,0,0,0,13.7,9.5Z"/>
+    </g>
+  </g>
+</svg>

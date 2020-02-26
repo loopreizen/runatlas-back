@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>vector-path</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="vector-path" d="M23,7a.9.9,0,0,0,1-1V1a.9.9,0,0,0-1-1H18a.9.9,0,0,0-1,1V2H7V1A.9.9,0,0,0,6,0H1A.9.9,0,0,0,0,1V6A.9.9,0,0,0,1,7H2V17H1a.9.9,0,0,0-1,1v5a.9.9,0,0,0,1,1H6a.9.9,0,0,0,1-1V22H17v1a.9.9,0,0,0,1,1h5a.9.9,0,0,0,1-1V18a.9.9,0,0,0-1-1H22V7ZM2,2H5V5H2ZM5,22H2V19H5Zm12-4v1H7V18a.9.9,0,0,0-1-1H5V7H6A.9.9,0,0,0,7,6V5H17V6a.9.9,0,0,0,1,1h1V17H18A.9.9,0,0,0,17,18Zm5,4H19V19h3ZM19,5V2h3V5Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>circle-up</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="circle-up" d="M12,0A12,12,0,1,0,24,12,12,12,0,0,0,12,0Zm4,13H14v4a.9.9,0,0,1-1,1H11a.9.9,0,0,1-1-1V13H8a1,1,0,0,1-.8-1.6l4-5.7a.9.9,0,0,1,1.6,0l4,5.7A1,1,0,0,1,16,13Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 25">
+  <title>envelope-empty</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="envelope-empty" d="M8,15,0,7,10.6.3A2,2,0,0,1,12,0a2,2,0,0,1,1.4.3L24,7l-8,8Zm0,2L0,25H24l-8-8Zm9.8-1L24,22.2V9.8ZM6.2,16,0,9.8V22.2Z"/>
+    </g>
+  </g>
+</svg>

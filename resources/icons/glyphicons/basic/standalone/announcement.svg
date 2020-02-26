@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22">
+  <title>announcement</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="announcement" d="M6.1,15.1l3,.9-1,5.2a.9.9,0,0,1-.9.8H5a.9.9,0,0,1-1-1V15H6.1ZM5.2,6H2A2,2,0,0,0,0,8v3a2,2,0,0,0,2,2H5.2l1.5.2L19,17V2L6.7,5.8ZM23,0H22a.9.9,0,0,0-1,1V18a.9.9,0,0,0,1,1h1a.9.9,0,0,0,1-1V1A.9.9,0,0,0,23,0Z"/>
+    </g>
+  </g>
+</svg>

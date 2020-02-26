@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 23">
+  <title>webcam</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="webcam" d="M9,0a9,9,0,1,0,9,9A9,9,0,0,0,9,0ZM9,14a4,4,0,1,1,4-4A4,4,0,0,1,9,14Zm2-4a2,2,0,0,1-4,0,.9.9,0,0,1,.1-.5A1.5,1.5,0,0,0,8.5,8.1H9A2,2,0,0,1,11,10Zm2,11v1a.9.9,0,0,1-1,1H6a.9.9,0,0,1-1-1V21a.9.9,0,0,1,1-1h6A.9.9,0,0,1,13,21Z"/>
+    </g>
+  </g>
+</svg>

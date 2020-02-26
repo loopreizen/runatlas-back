@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 20">
+  <title>bed-sleeping</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="bed-sleeping" d="M4,6A2,2,0,1,1,6,8,2,2,0,0,1,4,6Zm21,.7a2,2,0,0,0-1.6-2L14.6,3.1H12A2.9,2.9,0,0,0,9,6V8H25ZM26.5,10H3V.5A.5.5,0,0,0,2.5,0H.5A.5.5,0,0,0,0,.5v19a.5.5,0,0,0,.5.5h2a.5.5,0,0,0,.5-.5V16H24v3.5a.5.5,0,0,0,.5.5h2a.5.5,0,0,0,.5-.5v-9A.5.5,0,0,0,26.5,10Z"/>
+    </g>
+  </g>
+</svg>

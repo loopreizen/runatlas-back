@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22">
+  <title>film</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="film" d="M23,0H1A.9.9,0,0,0,0,1V21a.9.9,0,0,0,1,1H23a.9.9,0,0,0,1-1V1A.9.9,0,0,0,23,0ZM5,20H2V18H5Zm0-4H2V14H5Zm0-4H2V10H5ZM5,8H2V6H5ZM5,4H2V2H5ZM17,20H7V12H17Zm0-10H7V2H17Zm5,10H19V18h3Zm0-4H19V14h3Zm0-4H19V10h3Zm0-4H19V6h3Zm0-4H19V2h3Z"/>
+    </g>
+  </g>
+</svg>

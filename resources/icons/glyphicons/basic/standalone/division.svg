@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 22">
+  <title>division</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="division" d="M20,9v4a.9.9,0,0,1-1,1H1a.9.9,0,0,1-1-1V9A.9.9,0,0,1,1,8H19A.9.9,0,0,1,20,9Zm-9,7H9a2,2,0,0,0-2,2v2a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V18A2,2,0,0,0,11,16ZM9,6h2a2,2,0,0,0,2-2V2a2,2,0,0,0-2-2H9A2,2,0,0,0,7,2V4A2,2,0,0,0,9,6Z"/>
+    </g>
+  </g>
+</svg>

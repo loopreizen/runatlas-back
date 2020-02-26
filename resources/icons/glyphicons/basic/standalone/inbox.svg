@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 23">
+  <title>inbox</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="inbox" d="M21.5,0H2.5A2.5,2.5,0,0,0,0,2.5v18A2.5,2.5,0,0,0,2.5,23h19A2.5,2.5,0,0,0,24,20.5V2.5A2.5,2.5,0,0,0,21.5,0ZM21,13H16.9a.7.7,0,0,0-.5.4l-.8,4.2a.7.7,0,0,1-.5.4H8.9a.7.7,0,0,1-.5-.4l-.8-4.2a.7.7,0,0,0-.5-.4H3V3H21Z"/>
+    </g>
+  </g>
+</svg>

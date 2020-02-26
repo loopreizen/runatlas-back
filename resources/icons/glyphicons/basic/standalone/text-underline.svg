@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24">
+  <title>text-underline</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="text-underline" d="M20,22.5v1a.5.5,0,0,1-.5.5H.5a.5.5,0,0,1-.5-.5v-1A.5.5,0,0,1,.5,22h19A.5.5,0,0,1,20,22.5ZM2,5H3A.9.9,0,0,0,4,4V3H8V17H7a.9.9,0,0,0-1,1v1a.9.9,0,0,0,1,1h6a.9.9,0,0,0,1-1V18a.9.9,0,0,0-1-1H12V3h4V4a.9.9,0,0,0,1,1h1a.9.9,0,0,0,1-1V1a.9.9,0,0,0-1-1H2A.9.9,0,0,0,1,1V4A.9.9,0,0,0,2,5Z"/>
+    </g>
+  </g>
+</svg>

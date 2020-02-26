@@ -3,5 +3,10 @@
     "/css/app.css": "/css/app.css",
     "/js/glide.min.js": "/js/glide.min.js",
     "/js/slider.js": "/js/slider.js",
+    "/spritemap.js": "/spritemap.js",
+    "/images/icons/gib.svg": "/images/icons/gib.svg",
+    "/images/icons/rai.svg": "/images/icons/rai.svg",
+    "/images/icons/gih.svg": "/images/icons/gih.svg",
+    "/images/icons/gift.svg": "/images/icons/gift.svg",
     "/images/icons/icons.svg": "/images/icons/icons.svg"
 }

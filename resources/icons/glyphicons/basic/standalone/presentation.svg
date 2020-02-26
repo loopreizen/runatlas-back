@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 29">
+  <title>presentation</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="presentation" d="M15,26.5c0,1.4-2,2.5-4.5,2.5S6,27.9,6,26.5s1.3-2,3-2.3V19h3v5.2C13.7,24.5,15,25.4,15,26.5ZM19.2,6.8a1,1,0,0,0-1-.8H6V4A.9.9,0,0,1,7,3h.3A1.9,1.9,0,0,0,9,4h1a2,2,0,0,0,0-4H9A1.9,1.9,0,0,0,7.3,1H7A2.9,2.9,0,0,0,4,4V6H2.8a1,1,0,0,0-1,.8L0,15v1a.9.9,0,0,0,1,1H20a.9.9,0,0,0,1-1V15Z"/>
+    </g>
+  </g>
+</svg>

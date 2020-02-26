@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25.3 10.9">
+  <title>resize-horizontal</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="resize-horizontal" d="M11.7,3.9v3a1,1,0,0,1-1,1h-3v2a1.1,1.1,0,0,1-1.7.8L.4,6.2a.9.9,0,0,1,0-1.5L6,.2A1.1,1.1,0,0,1,7.7,1V2.9h3A1.1,1.1,0,0,1,11.7,3.9Zm13.2.8L19.3.2a1,1,0,0,0-1.6.8V2.9h-3a1,1,0,0,0-1,1v3a.9.9,0,0,0,1,1h3v2a1,1,0,0,0,1.6.8l5.6-4.5A.9.9,0,0,0,24.9,4.7Z"/>
+    </g>
+  </g>
+</svg>

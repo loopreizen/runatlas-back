@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>circle-right</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="circle-right" d="M12,0A12,12,0,1,0,24,12,12,12,0,0,0,12,0Zm6.3,12.8-5.7,4A1,1,0,0,1,11,16V14H7a.9.9,0,0,1-1-1V11a.9.9,0,0,1,1-1h4V8a1,1,0,0,1,1.6-.8l5.7,4A.9.9,0,0,1,18.3,12.8Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 25">
+  <title>monitor-vertical</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="monitor-vertical" d="M14.5,0H1.5A1.5,1.5,0,0,0,0,1.5v17A1.5,1.5,0,0,0,1.5,20h13A1.5,1.5,0,0,0,16,18.5V1.5A1.5,1.5,0,0,0,14.5,0ZM13,17H3V3H13Zm-1,6v1a.9.9,0,0,1-1,1H5a.9.9,0,0,1-1-1V23a.9.9,0,0,1,1-1h6A.9.9,0,0,1,12,23Z"/>
+    </g>
+  </g>
+</svg>

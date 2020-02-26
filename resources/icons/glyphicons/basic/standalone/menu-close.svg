@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+  <title>menu-close</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="menu-close" d="M19.8,17a.5.5,0,0,1,0,.7l-2.1,2.1a.5.5,0,0,1-.7,0l-7-7-7,7a.5.5,0,0,1-.7,0L.1,17.7a.9.9,0,0,1,0-.7l7.1-7L.1,3a.9.9,0,0,1,0-.7L2.3.1H3l7,7.1L17,.1h.7l2.1,2.2a.5.5,0,0,1,0,.7l-7,7Z"/>
+    </g>
+  </g>
+</svg>

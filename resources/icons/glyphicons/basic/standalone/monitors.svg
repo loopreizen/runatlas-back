@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 24">
+  <title>monitors</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="monitors" d="M18.5,7H1.5A1.5,1.5,0,0,0,0,8.5v12A1.5,1.5,0,0,0,1.5,22H7v1a.9.9,0,0,0,1,1h4a.9.9,0,0,0,1-1V22h5.5A1.5,1.5,0,0,0,20,20.5V8.5A1.5,1.5,0,0,0,18.5,7ZM17,19H3V10H17ZM26,1.5v12A1.5,1.5,0,0,1,24.5,15H22V12h1V3H9V5H6V1.5A1.5,1.5,0,0,1,7.5,0h17A1.5,1.5,0,0,1,26,1.5Z"/>
+    </g>
+  </g>
+</svg>

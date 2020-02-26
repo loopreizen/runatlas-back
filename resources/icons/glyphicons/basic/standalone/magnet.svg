@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 22">
+  <title>magnet</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="magnet" d="M13,6h5v7.5A8.5,8.5,0,0,1,9.5,22h-1A8.5,8.5,0,0,1,0,13.5V6H5v7.5A3.5,3.5,0,0,0,8.5,17h1A3.5,3.5,0,0,0,13,13.5ZM5,1A.9.9,0,0,0,4,0H1A.9.9,0,0,0,0,1V4H5ZM17,0H14a.9.9,0,0,0-1,1V4h5V1A.9.9,0,0,0,17,0Z"/>
+    </g>
+  </g>
+</svg>

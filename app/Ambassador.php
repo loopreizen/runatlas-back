@@ -2,14 +2,23 @@
 
 namespace App;
 
+use Collective\Html\Eloquent\FormAccessible;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 class Ambassador extends Model
 {
+
+	use FormAccessible;
+	use SoftDeletes;
 
 	public $incrementing = false;
 
 	protected $primaryKey = 'uuid';
 	protected $dates = ['deleted_at', 'created_at', 'updated_at'];
-	protected $casts = [];
+	protected $casts = [
+		'images' => 'object',
+		'socials' => 'object',
+	];
 	protected $appends = ['departure_date_raw'];
 
 	/**
@@ -17,7 +26,17 @@ class Ambassador extends Model
 	 */
 	public function webprofile()
 	{
-		return $this->belongsTo('App\Webprofile');
+		return $this->belongsTo('App\WebProfile');
+	}
+
+	public function library()
+	{
+		return $this->hasOne('App\Library', 'key');
+	}
+
+	public function files()
+	{
+		return $this->hasManyThrough('App\File', 'App\Library', 'key');
 	}
 
 	/**
@@ -30,7 +49,10 @@ class Ambassador extends Model
 	 * Accessors
 	 */
 
-	// Accessors here..
+	public function getFullNameAttribute()
+	{
+		return "{$this->first_name} {$this->last_name}";
+	}
 
 	/**
 	 * FormAccessors

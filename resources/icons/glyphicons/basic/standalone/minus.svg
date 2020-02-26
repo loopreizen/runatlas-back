@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 6">
+  <title>minus</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="minus" d="M20,1V5a.9.9,0,0,1-1,1H1A.9.9,0,0,1,0,5V1A.9.9,0,0,1,1,0H19A.9.9,0,0,1,20,1Z"/>
+    </g>
+  </g>
+</svg>

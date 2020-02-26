@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>barcode</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="barcode" d="M2,22H8v2H2ZM2,0H0V20H2ZM6,0H4V20H6Zm8,0H10V20h4ZM10,24h2V22H10Zm4,0h2V22H14Zm4,0h4V22H18ZM20,0V20h4V0ZM18,0H16V20h2Z"/>
+    </g>
+  </g>
+</svg>

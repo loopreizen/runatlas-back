@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 16">
+  <title>skip-to-start</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="skip-to-start" d="M27,1.5v13a.8.8,0,0,1-1.2.7L15.6,8.7a.8.8,0,0,1,0-1.4L25.8.8A.8.8,0,0,1,27,1.5ZM13.8.8,3.6,7.3a.8.8,0,0,0,0,1.4l10.2,6.5a.8.8,0,0,0,1.2-.7V1.5A.8.8,0,0,0,13.8.8ZM2,0H1A.9.9,0,0,0,0,1V15a.9.9,0,0,0,1,1H2a.9.9,0,0,0,1-1V1A.9.9,0,0,0,2,0Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 21">
+  <title>waste-pipe-end</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="waste-pipe-end" d="M16,1V15a.9.9,0,0,1-1,1H14a.9.9,0,0,1-1-1V1a.9.9,0,0,1,1-1h1A.9.9,0,0,1,16,1ZM10,2H0V14H10a.9.9,0,0,0,1-1V3A.9.9,0,0,0,10,2Zm8,9.8v2c1.5,1.9,1,2.9,1,4.2a3,3,0,0,0,6,0C25,16.5,22.8,12.8,18,11.8Z"/>
+    </g>
+  </g>
+</svg>

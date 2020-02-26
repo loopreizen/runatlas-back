@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24">
+  <title>text</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="text" d="M20,1V4a.9.9,0,0,1-1,1H18a.9.9,0,0,1-1-1V3H12V21h1a.9.9,0,0,1,1,1v1a.9.9,0,0,1-1,1H7a.9.9,0,0,1-1-1V22a.9.9,0,0,1,1-1H8V3H3V4A.9.9,0,0,1,2,5H1A.9.9,0,0,1,0,4V1A.9.9,0,0,1,1,0H19A.9.9,0,0,1,20,1Z"/>
+    </g>
+  </g>
+</svg>

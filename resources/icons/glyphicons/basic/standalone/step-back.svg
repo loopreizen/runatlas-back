@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.5 15.1">
+  <title>step-back</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="step-back" d="M23.5,12.6v1.5a1,1,0,0,1-1,1h-3a1.1,1.1,0,0,1-1-1V12.6A4.5,4.5,0,0,0,14,8.1H8.5v2.1A1,1,0,0,1,7,11L.4,6.4a1,1,0,0,1,0-1.6L7,.2A.9.9,0,0,1,8.5,1V3.1H14A9.4,9.4,0,0,1,23.5,12.6Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 16">
+  <title>battery-low</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="battery-low" d="M21.5,0H2.5A2.5,2.5,0,0,0,0,2.5v11A2.5,2.5,0,0,0,2.5,16h19A2.5,2.5,0,0,0,24,13.5V2.5A2.5,2.5,0,0,0,21.5,0ZM21,13H3V3H21Zm7-7v4a.9.9,0,0,1-1,1H26V5h1A.9.9,0,0,1,28,6ZM7,11H5V5H7Z"/>
+    </g>
+  </g>
+</svg>

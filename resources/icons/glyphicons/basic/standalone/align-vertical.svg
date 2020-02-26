@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24">
+  <title>align-vertical</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="align-vertical" d="M19,14H11V12h3a.9.9,0,0,0,1-1V3a.9.9,0,0,0-1-1H11V1a.9.9,0,0,0-1-1A.9.9,0,0,0,9,1V2H6A.9.9,0,0,0,5,3v8a.9.9,0,0,0,1,1H9v2H1a.9.9,0,0,0-1,1v8a.9.9,0,0,0,1,1H19a.9.9,0,0,0,1-1V15A.9.9,0,0,0,19,14ZM7,10V4h6v6Z"/>
+    </g>
+  </g>
+</svg>

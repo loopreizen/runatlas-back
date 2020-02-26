@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 24">
+  <title>finish-line</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="finish-line" d="M17,7v3H14V7ZM8,7v3h3V7ZM0,23.5V1A.9.9,0,0,1,1,0H2A.9.9,0,0,1,3,1V2H22V1a.9.9,0,0,1,1-1h1a.9.9,0,0,1,1,1V23.5a.5.5,0,0,1-.5.5h-2a.5.5,0,0,1-.5-.5V15H3v8.5a.5.5,0,0,1-.5.5H.5A.5.5,0,0,1,0,23.5ZM23,4H20V7H17V4H14V7H11V4H8V7H5V4H2V7H5v3H2v3H5V10H8v3h3V10h3v3h3V10h3v3h3V10H20V7h3Z"/>
+    </g>
+  </g>
+</svg>

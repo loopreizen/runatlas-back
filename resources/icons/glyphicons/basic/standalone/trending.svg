@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 16">
+  <title>trending</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="trending" d="M25,1V9a.9.9,0,0,1-1,1H22a.9.9,0,0,1-1-1V6.8l-7.8,7.8a1,1,0,0,1-1.4,0L8,10.8,3.1,15.7a1,1,0,0,1-1.4,0L.3,14.3a1,1,0,0,1,0-1.4l7-7a1,1,0,0,1,1.4,0l3.8,3.8L18.2,4H16a.9.9,0,0,1-1-1V1a.9.9,0,0,1,1-1h8A.9.9,0,0,1,25,1Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 20">
+  <title>pause</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="pause" d="M7,1V19a.9.9,0,0,1-1,1H1a.9.9,0,0,1-1-1V1A.9.9,0,0,1,1,0H6A.9.9,0,0,1,7,1Zm9-1H11a.9.9,0,0,0-1,1V19a.9.9,0,0,0,1,1h5a.9.9,0,0,0,1-1V1A.9.9,0,0,0,16,0Z"/>
+    </g>
+  </g>
+</svg>

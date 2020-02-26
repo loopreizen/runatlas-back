@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26">
+  <title>wireless-charging</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="wireless-charging" d="M13,4a9,9,0,1,0,9,9A9,9,0,0,0,13,4Zm3.9,8.8-4.1,4.5c-.3.4-.9.1-.9-.4l.4-2.9H9.5a.5.5,0,0,1-.4-.8l4.1-4.5c.3-.4.9-.1.9.4L13.7,12h2.8A.5.5,0,0,1,16.9,12.8ZM13,0A13,13,0,1,0,26,13,13,13,0,0,0,13,0Zm0,24A11,11,0,1,1,24,13,11,11,0,0,1,13,24Z"/>
+    </g>
+  </g>
+</svg>

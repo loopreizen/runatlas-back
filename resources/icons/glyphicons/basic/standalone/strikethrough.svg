@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 23">
+  <title>strikethrough</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="strikethrough" d="M14,21v1a.9.9,0,0,1-1,1H7a.9.9,0,0,1-1-1V21a.9.9,0,0,1,1-1H8V15h4v5h1A.9.9,0,0,1,14,21ZM18,5h1a.9.9,0,0,0,1-1V1a.9.9,0,0,0-1-1H1A.9.9,0,0,0,0,1V4A.9.9,0,0,0,1,5H2A.9.9,0,0,0,3,4V3H8v8H.5a.5.5,0,0,0-.5.5v1a.5.5,0,0,0,.5.5h19a.5.5,0,0,0,.5-.5v-1a.5.5,0,0,0-.5-.5H12V3h5V4A.9.9,0,0,0,18,5Z"/>
+    </g>
+  </g>
+</svg>

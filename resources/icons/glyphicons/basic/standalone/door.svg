@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 22.8">
+  <title>door</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="door" d="M19.1.8,9.1,0A1.1,1.1,0,0,0,8,.9H8v21H8a.9.9,0,0,0,1.1.9l10-.8a1.1,1.1,0,0,0,.9-1V1.8A1.1,1.1,0,0,0,19.1.8ZM11,12.9a.9.9,0,0,1-1-1,1,1,0,1,1,2,0A.9.9,0,0,1,11,12.9ZM2,.9H6v2H2v17H6v2H2a2,2,0,0,1-2-2V2.9A2,2,0,0,1,2,.9Z"/>
+    </g>
+  </g>
+</svg>

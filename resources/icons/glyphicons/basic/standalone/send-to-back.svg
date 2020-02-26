@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>send-to-back</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="send-to-back" d="M11,1v9a.9.9,0,0,1-1,1H1a.9.9,0,0,1-1-1V1A.9.9,0,0,1,1,0h9A.9.9,0,0,1,11,1ZM23,13H14a.9.9,0,0,0-1,1v9a.9.9,0,0,0,1,1h9a.9.9,0,0,0,1-1V14A.9.9,0,0,0,23,13Zm-7-2h3V6.5A1.5,1.5,0,0,0,17.5,5H13V8h3ZM8,13H5v4.5A1.5,1.5,0,0,0,6.5,19H11V16H8Z"/>
+    </g>
+  </g>
+</svg>

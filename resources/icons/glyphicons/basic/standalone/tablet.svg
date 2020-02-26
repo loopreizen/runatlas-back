@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 26">
+  <title>tablet</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="tablet" d="M17.5,0H2.5A2.5,2.5,0,0,0,0,2.5v21A2.5,2.5,0,0,0,2.5,26h15A2.5,2.5,0,0,0,20,23.5V2.5A2.5,2.5,0,0,0,17.5,0ZM11,23.5a.5.5,0,0,1-.5.5h-1a.5.5,0,0,1-.5-.5v-1a.5.5,0,0,1,.5-.5h1a.5.5,0,0,1,.5.5ZM17,20H3V3H17Z"/>
+    </g>
+  </g>
+</svg>

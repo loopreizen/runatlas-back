@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>circle-hospital</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="circle-hospital" d="M12,0A12,12,0,1,0,24,12,12,12,0,0,0,12,0Zm7,18.5a.5.5,0,0,1-.5.5h-3a.5.5,0,0,1-.5-.5V14H9v4.5a.5.5,0,0,1-.5.5h-3a.5.5,0,0,1-.5-.5V5.5A.5.5,0,0,1,5.5,5h3a.5.5,0,0,1,.5.5V10h6V5.5a.5.5,0,0,1,.5-.5h3a.5.5,0,0,1,.5.5Z"/>
+    </g>
+  </g>
+</svg>

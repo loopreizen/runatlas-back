@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 24">
+  <title>computer-all-in-one</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="computer-all-in-one" d="M17,22v1a.9.9,0,0,1-1,1H10a.9.9,0,0,1-1-1V22a.9.9,0,0,1,1-1h6A.9.9,0,0,1,17,22ZM26,1.5v16A1.5,1.5,0,0,1,24.5,19H1.5A1.5,1.5,0,0,1,0,17.5V1.5A1.5,1.5,0,0,1,1.5,0h23A1.5,1.5,0,0,1,26,1.5Zm-12,14a.5.5,0,0,0-.5-.5h-1a.5.5,0,0,0-.5.5v1a.5.5,0,0,0,.5.5h1a.5.5,0,0,0,.5-.5ZM23,3H3V13H23Z"/>
+    </g>
+  </g>
+</svg>

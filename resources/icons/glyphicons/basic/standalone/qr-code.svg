@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>qr-code</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <g id="glyphicons-basic">
+      <path id="qr-code" d="M9,0H0V9H9ZM6,6H3V3H6Zm9-6V9h9V0Zm6,6H18V3h3ZM0,24H9V15H0Zm3-6H6v3H3Zm10-7v2H8V11Zm-2,4h2v3H11Zm0,5h4v4H11Zm6,2h7v2H17Zm5-11h2v9H22V18H20V16h2ZM2,13H0V11H2Zm2,0V11H6v2ZM13,3H11V0h2Zm0,6H11V5h2Zm4,9h3v2H15V15H13V13h2V11h5v2H17Z"/>
+    </g>
+  </g>
+</svg>
