@@ -79,6 +79,20 @@ class FileController extends Controller
                                 });
                         break;
 
+                    case 'splash-v':
+                        $img = Image::make($request->file)
+                                    ->fit(300, 500, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
+                    case 'splash-h':
+                        $img = Image::make($request->file)
+                                    ->fit(500, 300, function($contraint){
+                                    $contraint->aspectRatio();
+                                });
+                        break;
+
                     case 'display':
                         $img = Image::make($request->file)
                                     ->fit(460, 250, function($contraint){
