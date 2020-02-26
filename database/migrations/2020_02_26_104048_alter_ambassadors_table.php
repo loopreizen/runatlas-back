@@ -17,6 +17,8 @@ class AlterAmbassadorsTable extends Migration
             $table->dropColumn('short_bio');
 
             $table->json('socials')->after('images')->nullable();
+            $table->boolean('offline')->after('socials')->nullable();
+            $table->boolean('concept')->after('offline')->nullable();
         });
     }
 
@@ -29,6 +31,8 @@ class AlterAmbassadorsTable extends Migration
     {
         Schema::table('ambassadors', function(Blueprint $table){
             $table->dropColumn('socials');
+            $table->dropColumn('offline');
+            $table->dropColumn('concept');
 
             $table->text('short_bio')->after('library_uuid')->nullable();
         });
