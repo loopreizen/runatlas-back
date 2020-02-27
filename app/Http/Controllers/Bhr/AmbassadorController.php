@@ -19,7 +19,7 @@ class AmbassadorController extends Controller
      */
     public function index($wp)
     {
-        $ambassadors = Ambassador::all();
+        $ambassadors = Ambassador::where('webprofile_uuid', $wp)->get();
         return view('bhr.ambassadors.index', compact('wp', 'ambassadors'));
     }
 
