@@ -23,22 +23,22 @@
 		<div class="grid-x grid-padding-x">
 			<div class="auto cell">
 				<label>@icon('b-picture') {{ ucfirst(__('front')) }}
-				{!! Form::select('images[front]', $selection, $package->images->small_image ?? null) !!}
+				{!! Form::select('images[front]', $selection, $package->images->front ?? null) !!}
 				</label>
 			</div>
 			<div class="auto cell">
 				<label>@icon('b-picture') {{ ucfirst(__('card')) }}
-				{!! Form::select('images[card]', $selection, $package->images->card_image ?? null) !!}
+				{!! Form::select('images[card]', $selection, $package->images->card ?? null) !!}
 				</label>
 			</div>
 			<div class="auto cell">
 				<label>@icon('b-picture') {{ ucfirst(__('course map')) }}
-				{!! Form::select('images[coursemap]', $selection, $package->images->card_image ?? null) !!}
+				{!! Form::select('images[coursemap]', $selection, $package->images->coursemap ?? null) !!}
 				</label>
 			</div>
 			<div class="auto cell">
 				<label>@icon('b-picture') {{ ucfirst(__('elevation map')) }}
-				{!! Form::select('images[elevationmap]', $selection, $package->images->card_image ?? null) !!}
+				{!! Form::select('images[elevationmap]', $selection, $package->images->elevationmap ?? null) !!}
 				</label>
 			</div>
 		</div>

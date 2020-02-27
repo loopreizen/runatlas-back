@@ -16,6 +16,7 @@ class ArrangementDistance extends Pivot implements Searchable
 
 	protected $dates = ['created_at', 'updated_at', 'event_date', 'deadline'];
 	protected $casts = [
+		'images' => 'object',
 		'geo_expo' => 'object',
 		'geo_start' => 'object',
 		'geo_finish' => 'object',
@@ -133,6 +134,11 @@ class ArrangementDistance extends Pivot implements Searchable
 	public function formFinishAddressAttribute()
 	{
 		return $this->geo_finish->address ?? null;
+	}
+
+	public function formCoursemapAttribute()
+	{
+		return $this->images->coursemap ?? null;
 	}
 
 	/**
