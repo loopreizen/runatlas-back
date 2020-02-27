@@ -65,6 +65,7 @@
 							null => ucfirst(__('what is the file used for')).'...', "Distance" => [
 								'card_image' => ucfirst(__('card image (375x405)')),
 								'square' => ucfirst(__('front image (500x500)')),
+								'map' => ucfirst(__('race map')),
 							],
 						]) !!}
 					</div>

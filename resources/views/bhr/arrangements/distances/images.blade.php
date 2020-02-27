@@ -31,6 +31,16 @@
 				{!! Form::select('images[card]', $selection, $package->images->card_image ?? null) !!}
 				</label>
 			</div>
+			<div class="auto cell">
+				<label>@icon('b-picture') {{ ucfirst(__('course map')) }}
+				{!! Form::select('images[coursemap]', $selection, $package->images->card_image ?? null) !!}
+				</label>
+			</div>
+			<div class="auto cell">
+				<label>@icon('b-picture') {{ ucfirst(__('elevation map')) }}
+				{!! Form::select('images[elevationmap]', $selection, $package->images->card_image ?? null) !!}
+				</label>
+			</div>
 		</div>
 
 		<button class="button" type="submit">Save</button>

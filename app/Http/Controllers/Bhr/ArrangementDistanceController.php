@@ -139,7 +139,7 @@ class ArrangementDistanceController extends Controller
 
     public function images($wp, Arrangement $arrangement, Distance $distance)
     {
-        $package = ArrangementDistance::where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $distance->uuid)->first();
+        $package = ArrangementDistance::with('files')->where('arrangement_uuid', $arrangement->uuid)->where('distance_uuid', $distance->uuid)->first();
 
         $selection[] = 'Select an image..';
         foreach ($package->files as $file) {
