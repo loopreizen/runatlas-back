@@ -44,8 +44,8 @@
 						{!! Form::label('destination_uuid', ucfirst(__('destination'))) !!}
 						{!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination'))."..."]) !!}
 
-						{!! Form::label('type', ucfirst(__('type arrangement'))) !!}
-						{!! Form::select('type', ['budget' => 'budget', 'comfort' => 'comfort', 'deluxe' => 'deluxe'], null, ['placeholder' => ucfirst(__('select a type'))."...", 'disabled' => true]) !!}
+						{{-- {!! Form::label('type', ucfirst(__('type arrangement'))) !!}
+						{!! Form::select('type', ['budget' => 'budget', 'comfort' => 'comfort', 'deluxe' => 'deluxe'], null, ['placeholder' => ucfirst(__('select a type'))."...", 'disabled' => true]) !!} --}}
 					</div>
 					<div class="auto cell">
 						<h6>Status</h6>

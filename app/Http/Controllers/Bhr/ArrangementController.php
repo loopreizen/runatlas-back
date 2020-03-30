@@ -17,7 +17,7 @@ class ArrangementController extends Controller
 
     public function index($wp, $d = null)
     {
-    	$arrangements = !is_null($d) ? Arrangement::where('destination_uuid', $d->uuid)->get() : Arrangement::where('webprofile_uuid', $wp->uuid)->get() ;
+    	$arrangements = !is_null($d) ? Arrangement::where('destination_uuid', $d->uuid)->get() : Arrangement::where('webprofile_uuid', $wp->uuid)->orderBy('departure_date')->get() ;
     	return view('bhr.arrangements.index', compact('wp', 'd', 'arrangements'));
     }
 
@@ -44,7 +44,6 @@ class ArrangementController extends Controller
         $arrangement->webprofile_uuid = $wp->uuid;
         $arrangement->destination_uuid = $request->destination_uuid;
         $arrangement->library_uuid = null;
-        $arrangement->type = 'budget'; #$request->type;
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
@@ -58,7 +57,7 @@ class ArrangementController extends Controller
 
         # Create libray
         if ($saved) {
-            if($lib = $this->createLibrary(Arrangement::class, $arrangement->type, $arrangement->uuid)){
+            if($lib = $this->createLibrary(Arrangement::class, 'budget', $arrangement->uuid)){
                 $arrangement->library_uuid = $lib;
                 $arrangement->save();
             }
@@ -86,7 +85,6 @@ class ArrangementController extends Controller
     public function update($wp, Request $request, Arrangement $arrangement)
     {
         $arrangement->destination_uuid = $request->destination_uuid;
-        $arrangement->type = 'budget'; #$request->type;
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
@@ -101,7 +99,7 @@ class ArrangementController extends Controller
 
         # Create libray
         if ($saved && is_null($arrangement->library_uuid)){
-            if($lib = $this->createLibrary(Arrangement::class, $arrangement->type, $arrangement->uuid)){
+            if($lib = $this->createLibrary(Arrangement::class, 'budget', $arrangement->uuid)){
                 $arrangement->library_uuid = $lib;
                 $arrangement->save();
             }
