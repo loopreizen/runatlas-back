@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -201,5 +203,9 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 */
 
 Route::get('/', function () {
-    return redirect()->route('bhr-home');
+	if(Request::ip() === '185.37.22.2'){
+		return redirect()->route('bhr-home');
+	}
+
+	return abort(503);
 });
