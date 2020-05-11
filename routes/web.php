@@ -207,5 +207,5 @@ Route::get('/', function () {
 });
 
 Route::get('/home', function(){
-	return abort(504);
+	return abort(503);
 })->name('exit');
