@@ -19,8 +19,7 @@ class Backend
             return $next($request);
         }
         if ($request->ip() !== '185.37.22.2') {
-            abort('404', 'Page is not found');
-            return false;
+            return redirect()->route('exit');
         }
         return $next($request);
     }

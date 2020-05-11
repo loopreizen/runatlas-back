@@ -203,9 +203,9 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 */
 
 Route::get('/', function () {
-	if(Request::ip() === '185.37.22.2'){
-		return redirect()->route('bhr-home');
-	}
-
-	return abort(503);
+	return redirect()->route('bhr-home');
 });
+
+Route::get('/home', function(){
+	return abort(504);
+})->name('exit');
