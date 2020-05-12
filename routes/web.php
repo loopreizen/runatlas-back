@@ -97,6 +97,10 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/show/{distance}', 'DistanceController@show')->name('show');
 		});
 
+		Route::prefix('copy')->name('copy-')->group(function($wp){
+			Route::get('/', 'CopyController@index')->name('home');
+		});
+
 		Route::prefix('arrangements')->name('arrangements-')->group(function($wp){
 			Route::get('/create/{d?}', 'ArrangementController@create')->name('create');
 			Route::get('/edit/{arrangement}', 'ArrangementController@edit')->name('edit');

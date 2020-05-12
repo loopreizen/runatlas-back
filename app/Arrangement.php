@@ -32,10 +32,23 @@ class Arrangement extends Model implements Searchable
 	public $incrementing = false;
 
 	protected $primaryKey = 'uuid';
-	protected $dates = ['deleted_at', 'created_at', 'updated_at', 'departure_date', 'homecoming_date', 'bookable_from_date', 'bookable_till_date'];
+	protected $dates = [
+		'deleted_at', 
+		'created_at', 
+		'updated_at', 
+		'departure_date', 
+		'homecoming_date', 
+		'bookable_from_date', 
+		'bookable_till_date', 
+		'event_date', 
+		'deadline'];
+
 	protected $casts = [
 		'day_by_day' => 'object',
 		'images' => 'object',
+		'geo_start' => 'object',
+		'geo_finish' => 'object',
+		'geo_expo' => 'object',
 	];
 	protected $appends = ['departure_date_raw'];
 
@@ -50,6 +63,11 @@ class Arrangement extends Model implements Searchable
 	public function destination()
 	{
 		return $this->belongsTo('App\Destination');
+	}
+
+	public function distance()
+	{
+		return $this->belongsTo('App\Distance');
 	}
 
 	public function library()
@@ -92,7 +110,7 @@ class Arrangement extends Model implements Searchable
 		return $this->belongsToMany('App\Distance')
 					->using('App\ArrangementDistance')
 					->as('package')
-					->withPivot('name','cleanname','price','library_uuid','event_date','deadline','intro','including','excluding','pasta','expo','course','geo_start','geo_finish','geo_expo','images','url_slug')
+					->withPivot('id','name','cleanname','url_slug','price','library_uuid','concept','spotlight','offline','sold_out','event_date','deadline','intro','description','including','excluding','pasta','expo','course','warming_up','weather','time_limit','event_memory','geo_start','geo_finish','geo_expo','images')
 					->withTimestamps()
 					->orderBy('length', 'DESC');
 	}

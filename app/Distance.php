@@ -22,6 +22,10 @@ class Distance extends Model
 		return $this->belongsTo('App\WebProfile');
 	}
 
+	public function arrange(){
+		return $this->hasMany('App\Arrangement');
+	}
+
 	public function arrangement()
 	{
 		return $this->belongsToMany('App\Arrangement')

@@ -20,7 +20,7 @@
 	@bhrtable
 		@slot('thead')
 			<th>Destination</th>
-			<th>Type</th>
+			<th>Distance</th>
 			<th>Departure Date</th>
 			<th>Bookable Dates</th>
 			<th>Distances</th>
@@ -40,7 +40,11 @@
 					<h6 class="dashboard-table-text">{{ $a->destination->name }}</h6>
 					<span class="dashboard-table-timestamp">{{ __('added on') }}: {{ $a->created_at->format('d-m-Y') }}</span>
 				</td>
-				<td>{{ $a->type }}</td>
+				<td>
+					@if(!empty($a->distance))
+					{{ $a->distance->name }}
+					@endif
+				</td>
 				<td>
 					<h6 class="dashboard-table-next">{{ \Carbon\Carbon::parse($a->departure_date)->formatLocalized('%A, %d %B %Y') }}</h6>
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('homecoming date')) }}: {{ $a->homecoming_date }}, {{ __("$a->duration nights") }}</span>
@@ -66,7 +70,7 @@
 					<div class="button-group no-gap small">
 						<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}">{{ __('view') }}</a>
 						{{-- <a class="button clear warning" href="{{ route('bhr-arrangements-edit', [$wp->uuid, $a->uuid]) }}">edit</a> --}}
-						<a class="button clear alert" onclick="getElementById('delete-arrangement-{{ $a->uuid }}').submit();">{{ __('delete') }}</a>
+						<a class="button clear alert" onclick="getElementById('delete-arrangement-{{ $a->uuid }}').submit();">{{ __('delete') }}</a>	
 						<form id="delete-arrangement-{{ $a->uuid }}" method="post" action="{{ route('bhr-arrangements-destroy', [$wp->uuid, $a->uuid]) }}">
 							@csrf @method('DELETE')
 							<input type="hidden" name="arrangement" value="{{ $a->uuid }}">
