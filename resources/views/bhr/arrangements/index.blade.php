@@ -35,33 +35,36 @@
 
 		@if ($arrangements->count() > 0)
 			@foreach ($arrangements as $a)
-			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }}  onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-				<td>
+			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }}>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					<h6 class="dashboard-table-text">{{ $a->destination->name }}</h6>
 					<span class="dashboard-table-timestamp">{{ __('added on') }}: {{ $a->created_at->format('d-m-Y') }}</span>
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					@if(!empty($a->distance))
-					{{ $a->distance->name }}
+					<h6 class="dashboard-table-text">{{ $a->distance->name }}</h6>
 					@endif
+					@isset($a->event_date)
+					<span class="dashboard-table-timestamp">{{ __('on') }} {{ Carbon\Carbon::parse($a->event_date)->formatLocalized('%a, %d %B %Y') }}</span>
+					@endisset
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					<h6 class="dashboard-table-next">{{ \Carbon\Carbon::parse($a->departure_date)->formatLocalized('%A, %d %B %Y') }}</h6>
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('homecoming date')) }}: {{ $a->homecoming_date }}, {{ __("$a->duration nights") }}</span>
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					<h6 class="dashboard-table-next">{{ ucfirst(__('closes on'))." ".\Carbon\Carbon::parse($a->bookable_till_date)->formatLocalized('%A, %d %B %Y') }}</h6>
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('opens :from_date', ['from_date' => $a->bookable_from_date])) }}</span>
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					@foreach ($a->distances as $distance)
 						<span class="label">{{ $distance->length }}</span>
 					@endforeach
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					{{ $a->hotels->count() }}
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					@foreach ($a->airports as $airport)
 						{{ $airport->name }}<br>
 					@endforeach
@@ -70,7 +73,7 @@
 					<div class="button-group no-gap small">
 						<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}">{{ __('view') }}</a>
 						{{-- <a class="button clear warning" href="{{ route('bhr-arrangements-edit', [$wp->uuid, $a->uuid]) }}">edit</a> --}}
-						<a class="button clear alert" onclick="getElementById('delete-arrangement-{{ $a->uuid }}').submit();">{{ __('delete') }}</a>	
+						<a class="button clear alert" onclick="deleteArrangement('{{ $a->uuid }}');">{{ __('delete') }}</a>	
 						<form id="delete-arrangement-{{ $a->uuid }}" method="post" action="{{ route('bhr-arrangements-destroy', [$wp->uuid, $a->uuid]) }}">
 							@csrf @method('DELETE')
 							<input type="hidden" name="arrangement" value="{{ $a->uuid }}">
@@ -90,3 +93,15 @@
 
 	@endbhrtable
 @endsection
+
+@push('scripts')
+<script type="text/javascript">
+	function deleteArrangement(uuid) {
+		if(confirm('Are you sure you want to delete this arrangement?') == true){
+			document.getElementById('delete-arrangement-'+uuid).submit();
+		}
+
+		return false;
+	}
+</script>
+@endpush

@@ -49,8 +49,15 @@ class Arrangement extends Model implements Searchable
 		'geo_start' => 'object',
 		'geo_finish' => 'object',
 		'geo_expo' => 'object',
+		'day_by_day' => 'object',
 	];
-	protected $appends = ['departure_date_raw'];
+	protected $appends = [
+		'departure_date_raw',
+		'event_datetime',
+		'event_time',
+		'event_date_ymd',
+		'event_date_dmy',
+	];
 
 	/**
 	 * Relations
@@ -110,7 +117,7 @@ class Arrangement extends Model implements Searchable
 		return $this->belongsToMany('App\Distance')
 					->using('App\ArrangementDistance')
 					->as('package')
-					->withPivot('id','name','cleanname','url_slug','price','library_uuid','concept','spotlight','offline','sold_out','event_date','deadline','intro','description','including','excluding','pasta','expo','course','warming_up','weather','time_limit','event_memory','geo_start','geo_finish','geo_expo','images')
+					->withPivot('id','name','cleanname','url_slug','price','library_uuid','concept','spotlight','offline','sold_out','allotment','event_date','deadline','intro','description','including','excluding','pasta','expo','course','warming_up','weather','time_limit','event_memory','geo_start','geo_finish','geo_expo','images')
 					->withTimestamps()
 					->orderBy('length', 'DESC');
 	}
@@ -150,6 +157,46 @@ class Arrangement extends Model implements Searchable
 		return Carbon::parse($value)->format('d-m-Y');
 	}
 
+	public function getEventDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y H:i');
+	}
+
+	public function getEventDateYmdAttribute($value)
+	{
+		return Carbon::parse($this->event_date)->format('Y-m-d');
+	}
+
+	public function getEventDateDmyAttribute($value)
+	{
+		return Carbon::parse($this->event_date)->format('d-m-Y');
+	}
+
+	public function getEventTimeAttribute()
+	{
+		return Carbon::parse($this->event_date)->format('H:i');
+	}
+
+	public function getDeadlineAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y');
+	}
+
+	public function getExpoAddressAttribute()
+	{
+		return $this->geo_expo->address ?? null;
+	}
+
+	public function getStartAddressAttribute()
+	{
+		return $this->geo_start->address ?? null;
+	}
+
+	public function getFinishAddressAttribute()
+	{
+		return $this->geo_finish->address ?? null;
+	}
+
 	/**
 	 * Form Accessors
 	 */
@@ -171,6 +218,36 @@ class Arrangement extends Model implements Searchable
 	public function formBookableTillDateAttribute($value)
 	{
 		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	public function formEventDateAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	public function formDeadlineAttribute($value)
+	{
+		return Carbon::parse($value)->format('Y-m-d');
+	}
+
+	public function formExpoAddressAttribute()
+	{
+		return $this->geo_expo->address ?? null;
+	}
+
+	public function formStartAddressAttribute()
+	{
+		return $this->geo_start->address ?? null;
+	}
+
+	public function formFinishAddressAttribute()
+	{
+		return $this->geo_finish->address ?? null;
+	}
+
+	public function formCoursemapAttribute()
+	{
+		return $this->images->coursemap ?? null;
 	}
 
 	/**

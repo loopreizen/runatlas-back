@@ -23,10 +23,12 @@ class BigUpdateToArrangements extends Migration
 
             $table->string('name')->after('library_uuid')->nullable();
             $table->string('cleanname')->after('name')->nullable();
+            $table->string('url_slug')->after('cleanname')->nullable();
             
             $table->boolean('spotlight')->after('sold_out')->default(false);
+            $table->boolean('allotment')->after('spotlight')->default(false);
 
-            $table->double('price')->after('spotlight')->nullable();
+            $table->double('price')->after('allotment')->nullable();
             
             $table->dateTime('event_date')->after('bookable_till_date')->nullable();
             $table->date('deadline')->after('event_date')->nullable();

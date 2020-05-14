@@ -33,10 +33,12 @@ class CopyController extends Controller
                 $new_arrangement->library_uuid = $p->library_uuid;
                 $new_arrangement->name = $p->name;
                 $new_arrangement->cleanname = $p->cleanname;
+                $new_arrangement->url_slug = $p->url_slug;
                 $new_arrangement->concept = $p->concept;
                 $new_arrangement->spotlight = $p->spotlight;
                 $new_arrangement->offline = $p->offline;
                 $new_arrangement->sold_out = $p->sold_out;
+                $new_arrangement->allotment = $p->allotment;
                 $new_arrangement->price = $p->price;
                 $new_arrangement->departure_date = Carbon::parse($a->departure_date);
                 $new_arrangement->homecoming_date = Carbon::parse($a->homecoming_date);
@@ -62,11 +64,13 @@ class CopyController extends Controller
                 $new_arrangement->geo_expo = $p->geo_expo;
                 $new_arrangement->images = $p->images;
 
-                $new_arrangement->save();
+                // dump($a->day_by_day);
 
-                // return redirect()->route('copy-show');
+                $new_arrangement->save();
             }
         }
+        
+        return redirect()->route('bhr-arrangements-home', [$wp->uuid])->with('info', 'Copies have been made.');
     }
 
     public function show(){

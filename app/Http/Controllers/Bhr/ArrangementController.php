@@ -2,17 +2,21 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Distance;
+use Carbon\Carbon;
 use App\Arrangement;
 use App\Destination;
+use Ramsey\Uuid\Uuid;
+use Carbon\CarbonPeriod;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Http\Traits\Bhr\FormatGeo;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\Bhr\LibraryTrait;
-use Carbon\Carbon;
-use Carbon\CarbonPeriod;
-use Illuminate\Http\Request;
-use Ramsey\Uuid\Uuid;
 
 class ArrangementController extends Controller
 {
+    use FormatGeo;
     use LibraryTrait;
 
     public function index($wp, $d = null)
@@ -23,41 +27,82 @@ class ArrangementController extends Controller
 
     public function show($wp, Arrangement $arrangement)
     {
+        if (request('new')) {
+            return view('bhr.arrangements.new-show', compact('wp', 'arrangement'));
+        }
     	return view('bhr.arrangements.show', compact('wp', 'arrangement'));
     }
 
     public function create($wp, $d = null)
     {
-    	$destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
+        $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
+        $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
+
         foreach ($destinations as $des) {
             $des_selection[$des->uuid] = $des->name;
         }
-    	return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection'));
+
+        foreach ($distances as $dis) {
+            $dis_selection[$dis->uuid] = $dis->name;
+        }
+
+    	return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection'));
     }
 
     public function store($wp, Request $request)
     {
+
+        /* Creating the URL slug */
+        $distance = Distance::find($request->distance_uuid)->cleanname;
+        $destination_name = Destination::find($request->destination_uuid)->cleanname;
+        $url_slug = Str::slug($distance . ' ' . $destination_name);
+
         # Create arrangement
         $arrangement = new Arrangement();
 
         $arrangement->uuid = Uuid::uuid1()->toString();
         $arrangement->webprofile_uuid = $wp->uuid;
         $arrangement->destination_uuid = $request->destination_uuid;
-        $arrangement->library_uuid = null;
+
+        $arrangement->name = $request->name;
+        $arrangement->cleanname = Str::slug($request->name);
+        $arrangement->url_slug = $url_slug;
+        $arrangement->price = (double)$request->price;
+
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
         $arrangement->bookable_till_date = $request->bookable_till_date;
+        $arrangement->event_date = Carbon::parse($request->event_date . " " . $request->event_time);
+        $arrangement->time_limit = Carbon::parse($request->time_limit);
+        $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
+
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->allotment = checkbox($request->allotment);
+        $arrangement->spotlight = checkbox($request->spotlight);
+
+        $arrangement->intro = $request->intro;
+        $arrangement->description = $request->description;
+        $arrangement->including = $request->including;
+        $arrangement->excluding = $request->excluding;
+        $arrangement->pasta = $request->pasta;
+        $arrangement->expo = $request->expo;
+        $arrangement->course = $request->course;
+        $arrangement->weather = $request->weather;
+        $arrangement->event_memory = $request->event_memory;
+
+        $arrangement->geo_expo = $this->formatGeo($request->expo_address);
+        $arrangement->geo_start = $this->formatGeo($request->start_address);
+        $arrangement->geo_finish = $this->formatGeo($request->finish_address);
 
         $saved = $arrangement->save();
 
         # Create libray
         if ($saved) {
-            if($lib = $this->createLibrary(Arrangement::class, 'budget', $arrangement->uuid)){
+            if($lib = $this->createLibrary(Arrangement::class, $arrangement->name, $arrangement->uuid)){
                 $arrangement->library_uuid = $lib;
                 $arrangement->save();
             }
@@ -70,36 +115,80 @@ class ArrangementController extends Controller
     public function edit($wp, Arrangement $arrangement)
     {
         $d = $arrangement->destination;
+        $l = $arrangement->distance;
         $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
+        $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
+
         foreach ($destinations as $des) {
             $des_selection[$des->uuid] = $des->name;
+        }
+
+        foreach ($distances as $dis) {
+            $dis_selection[$dis->uuid] = $dis->name;
         }
 
         $selection[] = 'Select an image..';
         foreach ($arrangement->files as $file) {
             $selection[$file->path] = $file->description;
         }
+
+        if (request('new')) {
+            return view('bhr.arrangements.new-form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 'selection', 'd', 'l'));
+        }
         return view('bhr.arrangements.form', compact('wp', 'des_selection', 'arrangement', 'selection', 'd'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)
     {
+        /* Creating the URL slug */
+        $distance = Distance::find($request->distance_uuid)->cleanname;
+        $destination_name = Destination::find($request->destination_uuid)->cleanname;
+        $url_slug = Str::slug($distance . ' ' . $destination_name);
+
         $arrangement->destination_uuid = $request->destination_uuid;
+        $arrangement->distance_uuid = $request->distance_uuid;
+
+        $arrangement->name = $request->name;
+        $arrangement->cleanname = Str::slug($request->name);
+        $arrangement->url_slug = $url_slug;
+        $arrangement->price = (double)$request->price;
+
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
         $arrangement->bookable_till_date = $request->bookable_till_date;
+        $arrangement->event_date = Carbon::parse($request->event_date . " " . $request->event_time);
+        $arrangement->time_limit = Carbon::parse($request->time_limit);
+        $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
+
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->allotment = checkbox($request->allotment);
+        $arrangement->spotlight = checkbox($request->spotlight);
+
+        $arrangement->intro = $request->intro;
+        $arrangement->description = $request->description;
+        $arrangement->including = $request->including;
+        $arrangement->excluding = $request->excluding;
+        $arrangement->pasta = $request->pasta;
+        $arrangement->expo = $request->expo;
+        $arrangement->course = $request->course;
+        $arrangement->weather = $request->weather;
+        $arrangement->event_memory = $request->event_memory;
+
+        $arrangement->geo_expo = $this->formatGeo($request->expo_address);
+        $arrangement->geo_start = $this->formatGeo($request->start_address);
+        $arrangement->geo_finish = $this->formatGeo($request->finish_address);
+
         $arrangement->images = $request->images;
 
         $saved = $arrangement->save();
 
         # Create libray
         if ($saved && is_null($arrangement->library_uuid)){
-            if($lib = $this->createLibrary(Arrangement::class, 'budget', $arrangement->uuid)){
+            if ($lib = $this->createLibrary(Arrangement::class, $arrangement->name, $arrangement->uuid)) {
                 $arrangement->library_uuid = $lib;
                 $arrangement->save();
             }
@@ -115,7 +204,7 @@ class ArrangementController extends Controller
     public function destroy($wp, Arrangement $arrangement)
     {
         $arrangement->delete();
-        return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('info', ucfirst(__('arrangement deleted'). '!'));
+        return redirect()->route('bhr-arrangements-home', [$wp->uuid])->with('info', ucfirst(__('arrangement deleted'). '!'));
     }
 
     /**
