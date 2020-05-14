@@ -2,19 +2,29 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Library;
 use Carbon\Carbon;
 use App\Arrangement;
 use Ramsey\Uuid\Uuid;
 use Illuminate\Http\Request;
+use App\Http\Traits\Bhr\FileTrait;
 use App\Http\Controllers\Controller;
+use App\Http\Traits\Bhr\LibraryTrait;
 
 class CopyController extends Controller
 {
+    use LibraryTrait;
+    use FileTrait;
+
     public function index($wp){
+        return view('bhr.copy.index', compact('wp'));
+    }
+    
+    public function arrangements($wp){
         $arrangements = Arrangement::with('distances')->where('webprofile_uuid', $wp->uuid)->take(1)->get();
         #for each arrangment
         foreach ($arrangements as $a) {
-            // dump('Cluster: '.$a->distances->count());
+
             #events
             foreach ($a->distances as $dis) {
                 $p = $dis->package;
@@ -30,7 +40,7 @@ class CopyController extends Controller
                 $new_arrangement->old_id = $p->id;
                 $new_arrangement->old_model = 'App\ArrangementDistance';
                 $new_arrangement->creation_method = 'automatic';
-                $new_arrangement->library_uuid = $p->library_uuid;
+                // $new_arrangement->library_uuid = $p->library_uuid;
                 $new_arrangement->name = $p->name;
                 $new_arrangement->cleanname = $p->cleanname;
                 $new_arrangement->url_slug = $p->url_slug;
@@ -64,13 +74,37 @@ class CopyController extends Controller
                 $new_arrangement->geo_expo = $p->geo_expo;
                 $new_arrangement->images = $p->images;
 
-                // dump($a->day_by_day);
+                $saved = $new_arrangement->save();
+                // $saved = true;
 
-                $new_arrangement->save();
+                if($saved){
+                    $lib = $this->createLibrary(Arrangement::class, $new_arrangement->cleanname . $new_arrangement->event_date, $new_arrangement->uuid);
+                    if($lib){
+                        $new_arrangement->library_uuid = $lib;
+                        $new_arrangement->save();
+
+                        // $this->moveFiles($p->library_uuid, $new_arrangement->library);
+
+                    }
+
+                    
+                }
+
             }
         }
         
         return redirect()->route('bhr-arrangements-home', [$wp->uuid])->with('info', 'Copies have been made.');
+    }
+
+    public function files($wp){
+        $arrangements = Arrangement::where('creation_method', 'automatic')->get();
+        foreach($arrangements as $a){
+            $new_lib = Library::find($a->library_uuid);
+            $old_lib = Library::where('model', $a->old_model)->where('key', $a->old_id)->first();
+
+            return $this->moveFiles($old_lib, $new_lib);
+
+        }
     }
 
     public function show(){

@@ -90,5 +90,17 @@ trait FileTrait
                 logger("$filename should be moved to $path");
                 break;
         }
-	}
+    }
+    
+    public function moveFiles(Library $old, Library $new){
+        foreach($old->files as $file){
+            echo "old file \r\n";
+            dump($file);
+        }
+
+        foreach($new->files as $new_file){
+            echo "New file \r\n";
+            dump($new_file);
+        }
+    }
 }
