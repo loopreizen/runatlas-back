@@ -92,15 +92,34 @@ trait FileTrait
         }
     }
     
-    public function moveFiles(Library $old, Library $new){
-        foreach($old->files as $file){
-            echo "old file \r\n";
-            dump($file);
-        }
+    public function copyFiles(Library $old, Library $new){
+        $new_location = "/" . strtolower(collect(explode('\\', $new->model))->last()) . "/$new->key";
 
-        foreach($new->files as $new_file){
-            echo "New file \r\n";
-            dump($new_file);
+        foreach($old->files as $file){
+            $old_filename = strtolower(collect(explode('/', $file->path))->last());
+
+            # Copy the file
+            Storage::disk('public')->copy($file->path, $new_location.'/'.$old_filename);
+
+            # Save the file in database!
+            $nf = new File();
+            $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $file->name . $file->mime_type . $new->uuid)->toString();
+            $nf->library_uuid = $new->uuid;
+            $nf->name = $file->name;
+            $nf->cleanname = $file->cleanname;
+            $nf->category = $file->category;
+            $nf->optimized_for = $file->optimized_for;
+            $nf->path = "$new_location/$old_filename";
+            $nf->original_name = $file->original_name;
+            $nf->mime_type = $file->mime_type;
+            $nf->size = $file->size;
+            $nf->description = $file->description;
+
+            $saved = $nf->save();
+
+            if($saved){
+                echo "Copied and saved! \r\n";
+            }
         }
     }
 }
