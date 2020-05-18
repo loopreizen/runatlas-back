@@ -21,7 +21,7 @@ class CopyController extends Controller
     }
     
     public function arrangements($wp){
-        $arrangements = Arrangement::with('distances')->where('webprofile_uuid', $wp->uuid)->take(1)->get();
+        $arrangements = Arrangement::with('distances')->where('webprofile_uuid', $wp->uuid)->get();
         #for each arrangment
         foreach ($arrangements as $a) {
 
@@ -40,7 +40,6 @@ class CopyController extends Controller
                 $new_arrangement->old_id = $p->id;
                 $new_arrangement->old_model = 'App\ArrangementDistance';
                 $new_arrangement->creation_method = 'automatic';
-                // $new_arrangement->library_uuid = $p->library_uuid;
                 $new_arrangement->name = $p->name;
                 $new_arrangement->cleanname = $p->cleanname;
                 $new_arrangement->url_slug = $p->url_slug;
@@ -75,7 +74,6 @@ class CopyController extends Controller
                 $new_arrangement->images = $p->images;
 
                 $saved = $new_arrangement->save();
-                // $saved = true;
 
                 if($saved){
                     $lib = $this->createLibrary(Arrangement::class, $new_arrangement->cleanname . $new_arrangement->event_date, $new_arrangement->uuid);
@@ -99,10 +97,14 @@ class CopyController extends Controller
     public function files($wp){
         $arrangements = Arrangement::where('creation_method', 'automatic')->get();
         foreach($arrangements as $a){
+            if(is_null(Library::where('model', $a->old_model)->where('key', $a->old_id)->first())){
+                continue;
+            }
+
             $new_lib = Library::find($a->library_uuid);
             $old_lib = Library::where('model', $a->old_model)->where('key', $a->old_id)->first();
 
-            return $this->copyFiles($old_lib, $new_lib);
+            $this->copyFiles($old_lib, $new_lib);
 
         }
     }

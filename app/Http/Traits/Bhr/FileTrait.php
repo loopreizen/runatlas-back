@@ -98,9 +98,13 @@ trait FileTrait
         foreach($old->files as $file){
             $old_filename = strtolower(collect(explode('/', $file->path))->last());
 
+            if (Storage::disk('public')->exists($new_location . '/' . $old_filename)) {
+                print "$new_location/$old_filename: skip. File already exists.<br>";
+                continue;
+            }
             # Copy the file
             Storage::disk('public')->copy($file->path, $new_location.'/'.$old_filename);
-
+            print "$new_location/$old_filename Copied!<br>";
             # Save the file in database!
             $nf = new File();
             $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $file->name . $file->mime_type . $new->uuid)->toString();
@@ -117,9 +121,11 @@ trait FileTrait
 
             $saved = $nf->save();
 
-            if($saved){
-                echo "Copied and saved! \r\n";
+            if(!$saved){
+                return "ERROR! FILE COULD NOT BE SAVED";
             }
+
+            print "Copied and saved!<br>";
         }
     }
 }
