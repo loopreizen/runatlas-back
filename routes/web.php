@@ -102,6 +102,8 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/', 'CopyController@index')->name('home');
 			Route::get('/arrangements', 'CopyController@arrangements')->name('arrangements');
 			Route::get('/files', 'CopyController@files')->name('files');
+			Route::get('/hotels', 'CopyController@hotels')->name('hotels');
+			Route::get('/airports', 'CopyController@airports')->name('airports');
 		});
 
 		# Arrangement Section

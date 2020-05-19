@@ -6,6 +6,8 @@ use App\Library;
 use Carbon\Carbon;
 use App\Arrangement;
 use Ramsey\Uuid\Uuid;
+use App\ArrangementHotel;
+use App\ArrangementDistance;
 use Illuminate\Http\Request;
 use App\Http\Traits\Bhr\FileTrait;
 use App\Http\Controllers\Controller;
@@ -106,6 +108,37 @@ class CopyController extends Controller
 
             $this->copyFiles($old_lib, $new_lib);
 
+        }
+    }
+
+    public function hotels($wp)
+    {
+        $arrangements = Arrangement::where('creation_method', 'automatic')->get();
+        foreach ($arrangements as $a) {
+            print "$a->name <br />";
+            $old_hotels = ArrangementDistance::find($a->old_id)->arrangement->hotels;
+            foreach ($old_hotels as $hotel) {
+                print "&nbsp;&nbsp;&nbsp;&nbsp; $hotel->name <br />";
+                $package = $hotel->package->toArray();
+                $hotel_uuid = $package['hotel_uuid'];
+                $arrangement_uuid = $a->uuid;
+                array_shift($package);
+                array_shift($package);
+                array_pop($package);
+                array_pop($package);
+
+                if (ArrangementHotel::where('hotel_uuid', $hotel_uuid)->where('arrangement_uuid', $arrangement_uuid)->count() > 0) {
+                    continue;
+                }
+                $a->hotels()->attach($hotel_uuid, $package);
+            }
+        }
+    }
+
+    public function airports($wp)
+    {
+        $arrangements = Arrangement::where('creation_method', 'automatic')->get();
+        foreach ($arrangements as $a) {
         }
     }
 
