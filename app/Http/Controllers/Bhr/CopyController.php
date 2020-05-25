@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use App\Arrangement;
 use Ramsey\Uuid\Uuid;
 use App\ArrangementHotel;
+use App\ArrangementAirport;
 use App\ArrangementDistance;
 use Illuminate\Http\Request;
 use App\Http\Traits\Bhr\FileTrait;
@@ -139,6 +140,23 @@ class CopyController extends Controller
     {
         $arrangements = Arrangement::where('creation_method', 'automatic')->get();
         foreach ($arrangements as $a) {
+            print "$a->name <br />";
+            $old_airports = ArrangementDistance::find($a->old_id)->arrangement->airports;
+            foreach ($old_airports as $airport) {
+                print "&nbsp;&nbsp;&nbsp;&nbsp; $airport->name <br />";
+                $package = $airport->package->toArray();
+                $airport_uuid = $package['airport_uuid'];
+                $arrangement_uuid = $a->uuid;
+                array_shift($package);
+                array_shift($package);
+                array_pop($package);
+                array_pop($package);
+
+                if (ArrangementAirport::where('airport_uuid', $airport_uuid)->where('arrangement_uuid', $arrangement_uuid)->count() > 0) {
+                    continue;
+                }
+                $a->airports()->attach($airport_uuid, $package);
+            }
         }
     }
 
