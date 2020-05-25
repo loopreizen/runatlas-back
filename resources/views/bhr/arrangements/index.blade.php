@@ -71,7 +71,12 @@
 				</td>
 				<td style="width: 200px;">
 					<div class="button-group no-gap small">
-						<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}">{{ __('view') }}</a>
+						@if ($a->creation_method === 'automatic')
+							<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid, 'new=1']) }}">{{ __('view') }}</a>
+						@else
+							<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}">{{ __('view') }}</a>
+						@endif
+						
 						{{-- <a class="button clear warning" href="{{ route('bhr-arrangements-edit', [$wp->uuid, $a->uuid]) }}">edit</a> --}}
 						<a class="button clear alert" onclick="deleteArrangement('{{ $a->uuid }}');">{{ __('delete') }}</a>	
 						<form id="delete-arrangement-{{ $a->uuid }}" method="post" action="{{ route('bhr-arrangements-destroy', [$wp->uuid, $a->uuid]) }}">

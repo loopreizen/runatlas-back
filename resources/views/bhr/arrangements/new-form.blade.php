@@ -57,6 +57,12 @@
 
 					</div>
 					<div class="small-6 cell">
+                        <div class="grid-x grid-padding-x">
+                            <div class="cell auto">
+                                {!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
+                            </div>
+                        </div>
+
 						<h6>Status</h6>
 						{!! Form::zfCheckbox('concept', 'concept') !!}
 						{!! Form::zfCheckbox('offline', 'offline') !!}
@@ -64,17 +70,19 @@
                         {!! Form::zfCheckbox('spotlight', 'spotlight') !!}
                         {!! Form::zfCheckbox('allotment', 'allotment') !!}
 
-                        <div class="grid-x grid-padding-x">
-                            <div class="cell auto">
-                                {!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
-                            </div>
-                        </div>
-
 					</div>
 				</div>
 
-                <h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>@icon('b-calendar') Date &amp; Time</span></h5>
-				<h6 class="subheader">Arrangement range</h6>
+				<h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>@icon('b-calendar') Date &amp; Time</span></h5>
+				<div class="clearfix">
+					<div class="float-right">
+						{!! Form::zfCheckbox('no_date_known', 'no date known (NOT IN USE YET)') !!}
+					</div>
+					<div class="float-left">
+						<h6 class="subheader">Arrangement range</h6>
+					</div>
+				</div>
+				
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
 						{!! Form::inputWithIcon('date', 'departure_date', ucfirst(__('date of departure')), true, 'b-luggage') !!}
