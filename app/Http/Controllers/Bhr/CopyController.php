@@ -56,7 +56,8 @@ class CopyController extends Controller
                 $new_arrangement->homecoming_date = Carbon::parse($a->homecoming_date);
                 $new_arrangement->bookable_from_date = Carbon::parse($a->bookable_from_date);
                 $new_arrangement->bookable_till_date = Carbon::parse($a->bookable_till_date);
-                $new_arrangement->event_date = Carbon::parse($p->event_date);
+                $new_arrangement->event_date = Carbon::parse($p->event_date)->format('Y-m-d');
+                $new_arrangement->event_time = Carbon::parse($p->event_date)->format('H:i');
                 $new_arrangement->deadline = Carbon::parse($p->deadline);
                 $new_arrangement->duration = $a->duration;
                 $new_arrangement->intro = $p->intro;

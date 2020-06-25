@@ -31,7 +31,8 @@ class BigUpdateToArrangements extends Migration
 
             $table->double('price')->after('no_date_known')->nullable();
             
-            $table->dateTime('event_date')->after('bookable_till_date')->nullable();
+            $table->date('event_date')->after('bookable_till_date')->nullable();
+            $table->time('event_time')->after('event_date')->nullable();
             $table->date('deadline')->after('event_date')->nullable();
 
             $table->text('intro')->after('duration')->nullable();
