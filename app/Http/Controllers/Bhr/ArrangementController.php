@@ -27,10 +27,10 @@ class ArrangementController extends Controller
 
     public function show($wp, Arrangement $arrangement)
     {
-        if (request('new')) {
-            return view('bhr.arrangements.new-show', compact('wp', 'arrangement'));
+        if (request('old')) {
+            return view('bhr.arrangements.old-show', compact('wp', 'arrangement'));
         }
-    	return view('bhr.arrangements.show', compact('wp', 'arrangement'));
+        return view('bhr.arrangements.show', compact('wp', 'arrangement'));
     }
 
     public function create($wp, $d = null)
@@ -132,10 +132,10 @@ class ArrangementController extends Controller
             $selection[$file->path] = $file->description;
         }
 
-        if (request('new')) {
-            return view('bhr.arrangements.new-form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 'selection', 'd', 'l'));
+        if (request('old')) {
+            return view('bhr.arrangements.old-form', compact('wp', 'des_selection', 'arrangement', 'selection', 'd'));
         }
-        return view('bhr.arrangements.form', compact('wp', 'des_selection', 'arrangement', 'selection', 'd'));
+        return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 'selection', 'd', 'l'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)

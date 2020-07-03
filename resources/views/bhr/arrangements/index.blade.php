@@ -72,7 +72,7 @@
 				<td style="width: 200px;">
 					<div class="button-group no-gap small">
 						@if ($a->creation_method === 'automatic')
-							<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid, 'new=1']) }}">{{ __('view') }}</a>
+							<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}">{{ __('view') }}</a>
 						@else
 							<a class="button clear" href="{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}">{{ __('view') }}</a>
 						@endif
