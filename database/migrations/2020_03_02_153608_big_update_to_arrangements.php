@@ -16,20 +16,24 @@ class BigUpdateToArrangements extends Migration
         Schema::table('arrangements', function (Blueprint $table) {
             $table->dropColumn('type');
 
-            $table->uuid('distance_uuid')->after('destination_uuid');
+            $table->uuid('distance_uuid')->after('destination_uuid')->nullable();
             $table->integer('old_id')->after('distance_uuid')->nullable();
             $table->string('old_model')->after('old_id')->nullable();
             $table->string('creation_method')->after('old_model')->nullable();
 
             $table->string('name')->after('library_uuid')->nullable();
             $table->string('cleanname')->after('name')->nullable();
+            $table->string('url_slug')->after('cleanname')->nullable();
             
             $table->boolean('spotlight')->after('sold_out')->default(false);
+            $table->boolean('allotment')->after('spotlight')->default(false);
+            $table->boolean('no_date_known')->after('allotment')->default(false);
 
-            $table->double('price')->after('spotlight')->nullable();
+            $table->double('price')->after('no_date_known')->nullable();
             
-            $table->dateTime('event_date')->nullable();
-            $table->date('deadline')->nullable();
+            $table->date('event_date')->after('bookable_till_date')->nullable();
+            $table->time('event_time')->after('event_date')->nullable();
+            $table->date('deadline')->after('event_date')->nullable();
 
             $table->text('intro')->after('duration')->nullable();
             $table->longText('description')->after('intro')->nullable();
@@ -65,7 +69,10 @@ class BigUpdateToArrangements extends Migration
             $table->dropColumn('creation_method');
             $table->dropColumn('name');
             $table->dropColumn('cleanname');
+            $table->dropColumn('url_slug');
             $table->dropColumn('spotlight');
+            $table->dropColumn('allotment');
+            $table->dropColumn('no_date_known');
             $table->dropColumn('price');
             $table->dropColumn('event_date');
             $table->dropColumn('deadline');

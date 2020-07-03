@@ -97,6 +97,16 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/show/{distance}', 'DistanceController@show')->name('show');
 		});
 
+		# Copy section
+		Route::prefix('copy')->name('copy-')->group(function($wp){
+			Route::get('/', 'CopyController@index')->name('home');
+			Route::get('/arrangements', 'CopyController@arrangements')->name('arrangements');
+			Route::get('/files', 'CopyController@files')->name('files');
+			Route::get('/hotels', 'CopyController@hotels')->name('hotels');
+			Route::get('/airports', 'CopyController@airports')->name('airports');
+		});
+
+		# Arrangement Section
 		Route::prefix('arrangements')->name('arrangements-')->group(function($wp){
 			Route::get('/create/{d?}', 'ArrangementController@create')->name('create');
 			Route::get('/edit/{arrangement}', 'ArrangementController@edit')->name('edit');

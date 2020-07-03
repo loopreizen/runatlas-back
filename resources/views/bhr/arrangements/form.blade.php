@@ -40,23 +40,49 @@
 				</div>
 
 				<div class="grid-x grid-padding-x">
-					<div class="auto cell">
-						{!! Form::label('destination_uuid', ucfirst(__('destination'))) !!}
-						{!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination'))."..."]) !!}
+					<div class="small-6 cell">
+                        
+                        {!! Form::zfInput('text', 'name', 'Name of the event', true) !!}
 
-						{{-- {!! Form::label('type', ucfirst(__('type arrangement'))) !!}
-						{!! Form::select('type', ['budget' => 'budget', 'comfort' => 'comfort', 'deluxe' => 'deluxe'], null, ['placeholder' => ucfirst(__('select a type'))."...", 'disabled' => true]) !!} --}}
+                        <div class="grid-x grid-padding-x">
+                            <div class="cell auto">
+                                {!! Form::label('destination_uuid', ucfirst(__('destination'))) !!}
+                                {!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination'))."..."]) !!}
+                            </div>
+                            <div class="cell auto">
+                                {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
+                                {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance'))."..."]) !!}
+                            </div>
+                        </div>
+
 					</div>
-					<div class="auto cell">
+					<div class="small-6 cell">
+                        <div class="grid-x grid-padding-x">
+                            <div class="cell auto">
+                                {!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
+                            </div>
+                        </div>
+
 						<h6>Status</h6>
 						{!! Form::zfCheckbox('concept', 'concept') !!}
 						{!! Form::zfCheckbox('offline', 'offline') !!}
-						{!! Form::zfCheckbox('sold_out', 'sold out') !!}
+                        {!! Form::zfCheckbox('sold_out', 'sold out') !!} <br>
+                        {!! Form::zfCheckbox('spotlight', 'spotlight') !!}
+                        {!! Form::zfCheckbox('allotment', 'allotment') !!}
+
 					</div>
 				</div>
 
-				<h6>Arrangement range</h6>
-				{{-- {!! Form::inputWithIcon('number', 'duration', ucfirst(__('duration in nights')), true, 'b-bed') !!} --}}
+				<h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>@icon('b-calendar') Date &amp; Time</span></h5>
+				<div class="clearfix">
+					<div class="float-right">
+						{!! Form::zfCheckbox('no_date_known', 'no date known (NOT IN USE YET)') !!}
+					</div>
+					<div class="float-left">
+						<h6 class="subheader">Arrangement range</h6>
+					</div>
+				</div>
+				
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
 						{!! Form::inputWithIcon('date', 'departure_date', ucfirst(__('date of departure')), true, 'b-luggage') !!}
@@ -66,7 +92,7 @@
 					</div>
 				</div>
 
-				<h6>Bookable range</h6>
+				<h6 class="subheader">Bookable range</h6>
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
 						{!! Form::inputWithIcon('date', 'bookable_from_date', ucfirst(__('from')), true, 'b-calendar') !!}
@@ -75,10 +101,49 @@
 						{!! Form::inputWithIcon('date', 'bookable_till_date', ucfirst(__('till')), true, 'b-calendar') !!}
 					</div>
 				</div>
-				
-				<div class="small button-group no-gap">
+
+                <h6 class="subheader">Event dates</h6>
+				<div class="grid-x grid-padding-x">
+					<div class="auto cell callout">
+						{!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar') !!}
+						{!! Form::inputWithIcon('time', 'event_time', 'Time of the event', true, 'b-clock') !!}
+					</div>
+					<div class="auto cell callout">
+						{!! Form::inputWithIcon('date', 'deadline', 'Booking deadline', true, 'b-calendar') !!}
+						{!! Form::inputWithIcon('time', 'time_limit', 'Time limit', true, 'b-clock') !!}
+					</div>
+				</div>
+
+                <h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>@icon('b-map') {{ ucfirst(__('adresses')) }}</span></h5>
+
+				<div class="grid-x grid-padding-x">
+					<div class="auto cell">
+						{!! Form::inputWithIcon('text', 'start_address', 'address start location', true, 'b-map-marker', $arrangement->start_adderss ?? null) !!}
+					</div>
+					<div class="auto cell">
+						{!! Form::inputWithIcon('text', 'finish_address', 'address finish location', true, 'b-map-marker', $arrangement->start_adderss ?? null) !!}
+					</div>
+				</div>
+
+				{!! Form::inputWithIcon('text', 'expo_address', 'address expo', true, 'b-map-marker') !!}
+
+                <h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0"><span>@icon('b-initial-letter') Text</span></h5>
+
+				<div style="padding: 0 0 1.25rem 0;">{!! Form::quill('including', null, $arrangement->including ?? null) !!}</div>
+				<div style="padding: 1.25rem 0;">{!! Form::quill('excluding', null, $arrangement->excluding ?? null) !!}</div>
+
+				{!! Form::inputWithIcon('text', 'weather', 'weather', false, 'b-cloud') !!}
+                {!! Form::inputWithIcon('text', 'event_memory', 'event memory', false, 'b-medal') !!}
+                
+                <div style="padding:1.25rem 0">{!! Form::quill('intro', null, $arrangement->intro ?? null) !!}</div>
+                <div style="padding:1.25rem 0">{!! Form::quill('description', null, $arrangement->description ?? null) !!}</div>                
+                <div style="padding:1.25rem 0">{!! Form::quill('pasta', null, $arrangement->pasta ?? null) !!}</div>                
+                <div style="padding:1.25rem 0">{!! Form::quill('expo', null, $arrangement->expo ?? null) !!}</div>                
+                <div style="padding:1.25rem 0 0 0">{!! Form::quill('course', null, $arrangement->course ?? null) !!}</div>                
+
+				<div class="small button-group no-gap" style="margin-top: 35px;">
 					<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
-					{!! Form::button(__('save'), ['type' => 'submit', 'class' => 'button']) !!}
+					{!! Form::button(icon('b-save')." ".__('save'), ['type' => 'submit', 'class' => 'button']) !!}
 				</div>
 			</fieldset>
 			
@@ -99,3 +164,78 @@
 	</div>
 {!! Form::close() !!}
 @endsection
+
+@push('scripts')
+<script type="text/javascript">
+	var toolbarOpts = [
+		[{'header': '1'},{'header': '2'},{'header': ['3', '4', '5', '6', false]}],
+		['bold', 'italic', 'underline', 'strike', {'size': 'small'}, {'indent': '+1'}, {'indent': '-1'}],
+		['blockquote', 'code-block', {'list':'ordered'}, {'list':'bullet'}],
+		['link', 'image', 'video', 'formula'],
+		['clean'],
+
+	];
+
+	var options = {
+		modules: {
+			toolbar: {
+				container: toolbarOpts,
+                handlers: {
+                    image: imageHandler
+                }
+            }
+		},
+		placeholder: 'Compose an epic...',
+		theme: 'snow'
+	};
+
+	var intro_quill = new Quill('#intro_quill', options);
+	var description_quill = new Quill('#description_quill', options);
+	var pasta_quill = new Quill('#pasta_quill', options);
+	var expo_quill = new Quill('#expo_quill', options);
+	var course_quill = new Quill('#course_quill', options);
+	var including_quill = new Quill('#including_quill', options);
+	var excluding_quill = new Quill('#excluding_quill', options);
+
+	var form = document.querySelector('form');
+	form.onsubmit = function() {
+		
+	  // Populate hidden form on submit
+	  var intro = document.querySelector('input[name=intro]');
+	  var description = document.querySelector('input[name=description]');
+	  var pasta = document.querySelector('input[name=pasta]');
+	  var expo = document.querySelector('input[name=expo]');
+	  var course = document.querySelector('input[name=course]');
+	  var including = document.querySelector('input[name=including]');
+	  var excluding = document.querySelector('input[name=excluding]');
+
+	  intro.value = intro_quill.root.innerHTML;
+	  description.value = description_quill.root.innerHTML;
+	  pasta.value = pasta_quill.root.innerHTML;
+	  expo.value = expo_quill.root.innerHTML;
+	  course.value = course_quill.root.innerHTML;
+	  including.value = including_quill.root.innerHTML;
+	  excluding.value = excluding_quill.root.innerHTML;
+	};
+
+    var quill = new Quill('#editor', {
+        theme: 'snow',
+        modules: {
+            toolbar: {
+                container: toolbarOptions,
+                handlers: {
+                    image: imageHandler
+                }
+            }
+        },
+    });
+
+    function imageHandler() {
+        var range = this.quill.getSelection();
+        var value = prompt('What is the image URL');
+        if(value){
+            this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
+        }
+    }
+</script>
+@endpush
