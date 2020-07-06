@@ -73,7 +73,8 @@ class ArrangementController extends Controller
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
         $arrangement->bookable_till_date = $request->bookable_till_date;
-        $arrangement->event_date = Carbon::parse($request->event_date . " " . $request->event_time);
+        $arrangement->event_date = Carbon::parse($request->event_date);
+        $arrangement->event_time = Carbon::parse($request->event_time);
         $arrangement->time_limit = Carbon::parse($request->time_limit);
         $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
@@ -93,6 +94,7 @@ class ArrangementController extends Controller
         $arrangement->course = $request->course;
         $arrangement->weather = $request->weather;
         $arrangement->event_memory = $request->event_memory;
+        $arrangement->creation_method = "manual";
 
         $arrangement->geo_expo = $this->formatGeo($request->expo_address);
         $arrangement->geo_start = $this->formatGeo($request->start_address);
@@ -157,7 +159,8 @@ class ArrangementController extends Controller
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
         $arrangement->bookable_till_date = $request->bookable_till_date;
-        $arrangement->event_date = Carbon::parse($request->event_date . " " . $request->event_time);
+        $arrangement->event_date = Carbon::parse($request->event_date);
+        $arrangement->event_time = Carbon::parse($request->event_time);
         $arrangement->time_limit = Carbon::parse($request->time_limit);
         $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
