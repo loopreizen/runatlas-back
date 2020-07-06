@@ -63,6 +63,7 @@ class ArrangementController extends Controller
         $arrangement->uuid = Uuid::uuid1()->toString();
         $arrangement->webprofile_uuid = $wp->uuid;
         $arrangement->destination_uuid = $request->destination_uuid;
+        $arrangement->distance_uuid = $request->distance_uuid;
 
         $arrangement->name = $request->name;
         $arrangement->cleanname = Str::slug($request->name);
