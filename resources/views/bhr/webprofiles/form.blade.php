@@ -49,6 +49,11 @@
 				{!! Form::label('categories', 'Categories') !!}
 				{!! Form::textarea('categories') !!}
 
+				{!! Form::inputWithIcon('text', 'default_title', 'Default title', false, 'h-globe') !!}
+
+				{!! Form::label('default_description', 'Default description') !!}
+				{!! Form::textarea('default_description', null, ['style' => 'height: 150px;']) !!}
+
 				<div class="small button-group no-gap">
 					<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
 					{!! Form::button('<i class="fa fa-save"></i> '.__('save'), ['type' => 'submit', 'class' => 'button']) !!}
