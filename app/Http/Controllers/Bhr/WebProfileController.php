@@ -49,6 +49,8 @@ class WebProfileController extends Controller
         $wp->language = substr($request->locale, 0, 2);
         $wp->type = $request->type;
         $wp->url = $request->url;
+        $wp->default_title = $request->default_title;
+        $wp->default_description = $request->default_description;
         $wp->code = $request->code;
         $wp->top_five = $request->top_five;
         $wp->categories = $request->categories;
@@ -95,6 +97,8 @@ class WebProfileController extends Controller
         $wp->language = substr($request->locale, 0, 2);
         $wp->type = $request->type;
         $wp->url = $request->url;
+        $wp->default_title = $request->default_title;
+        $wp->default_description = $request->default_description;
         $wp->code = $request->code;
         $wp->top_five = $request->top_five;
         $wp->categories = $request->categories;
