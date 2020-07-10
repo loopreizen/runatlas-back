@@ -57,7 +57,7 @@ class FileController extends Controller
         $file->original_name = $request->file->getClientOriginalName();
         $file->mime_type = $request->file->getMimeType();
         $file->size = $request->file->getSize();
-        $file->description = $request->description;
+        $file->description = $request->name;
         
         $saved = $file->save();
         if (!$saved) {
@@ -103,7 +103,7 @@ class FileController extends Controller
             $file->name = $request->name;
             $file->cleanname = Str::slug($request->name);
         }
-        $file->description = $request->description;
+        $file->description = $request->name;
 
         $saved = $file->save();
         if ($saved) {

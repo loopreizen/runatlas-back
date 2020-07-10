@@ -29,9 +29,6 @@
 				
 				{!! Form::zfInput('text', 'name', ucfirst(__('file name')), true) !!}
 
-				{!! Form::label('file', ucfirst(__('the file'))) !!}
-				{!! Form::file('file') !!}
-
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
 						{!! Form::label('category', ucfirst(__('category'))) !!}
@@ -71,11 +68,15 @@
 					</div>
 				</div>
 
-				{!! Form::zfInput('text', 'description', ucfirst(__('description'))) !!}
+				{!! Form::label('file', ucfirst(__('the file'))) !!}
+				{!! Form::file('file') !!}
 
-				<div class="small button-group no-gap">
-					<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
-					{!! Form::button(icon('b-save')." ".__('save'), ['type' => 'submit', 'class' => 'button']) !!}
+				{{-- {!! Form::zfInput('text', 'description', ucfirst(__('description'))) !!} --}}
+				<div class="float-right">
+					<div class="small button-group no-gap">
+						<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
+						{!! Form::button(icon('b-save')." ".__('save'), ['type' => 'submit', 'class' => 'button']) !!}
+					</div>
 				</div>
 
 				{!! Form::close() !!}
