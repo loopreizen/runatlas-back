@@ -6,12 +6,26 @@
 
 @section('title-navigation')
 <div class="button-group small">
-	<a href="{{ route('bhr-arrangements-home', $wp->uuid) }}" class="button clear">@icon('b-arrow-left') {{ __('home') }}</a>
-	<a href="{{ route('bhr-arrangements-home', [$wp->uuid, $arrangement->destination->uuid]) }}" class="button clear">@icon('b-arrow-left') {{ __('isolated home') }}</a>
-	<a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}" class="button">@icon('b-map') {{ __('view destination') }}</a>
-	<a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}" class="button">@icon('b-calendar') {{ __('day by day') }}</a>
-	<a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
+    <button class="dropdown button clear" data-toggle="go-back-option-dropdown">
+        @icon('b-arrow-left') {{ __('back') }}
+    </button>
+    <button class="dropdown button" data-toggle="go-to-action-dropdown">{{ __('go to') }}</button>
 	<a href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
+</div>
+
+<div class="dropdown-pane" id="go-back-option-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
+    <ul class="vertical menu">
+        <li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-arrow-left') {{ __('home') }}</a></li>
+        <li><a href="{{ route('bhr-arrangements-home', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-arrow-left') {{ __('isolated home') }}</a></li>
+    </ul>
+</div>
+
+<div class="dropdown-pane" id="go-to-action-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
+    <ul class="vertical menu">
+        <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
+        <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('day by day') }}</a></li>
+        <li><a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('files') }}</a></li>
+    </ul>
 </div>
 @endsection
 
