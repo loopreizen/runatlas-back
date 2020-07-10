@@ -1,7 +1,7 @@
 @extends('bhr.layouts.showview')
 
 @section('title')
-    {{ ucfirst(__('view')) }} {{$wp->name}} > {{ "{$arrangement->destination->name}" }} {{ $arrangement->distance->name ?? "not set yet"}}
+    {{ ucfirst(__('view')) }} {{$wp->name}} > <a href="{{ $wp->url }}/{{ $arrangement->url_slug }}/{{ \Carbon\Carbon::parse($arrangement->event_date)->format('j-M-Y') }}/{{ $arrangement->duration }}-nights" target="_blank">{{ "{$arrangement->destination->name}" }} {{ $arrangement->distance->name ?? "not set yet"}}</a>
 @endsection
 
 @section('title-navigation')
@@ -46,11 +46,6 @@
 <div class="grid-x grid-padding-x grid-padding-y">
 	<div class="large-6 xlarge-8 cell">
         <h4 class="type-sidelines soft"><span>{{ ucfirst(__('arrangement')) }}</span></h4>
-        <div class="grid-x grid-padding-x">
-            <div class="cell auto">
-                <a href="{{ $wp->url }}/{{ $arrangement->url_slug }}" target="_blank">{{ $wp->url }}/{{ $arrangement->url_slug }}</a>
-            </div>
-        </div>
 
 		<div class="grid-x grid-padding-x">
 			<div class="auto cell">
@@ -74,12 +69,70 @@
                         - {{ Carbon\Carbon::parse($arrangement->bookable_till_date)->formatLocalized('%a, %d %B %Y') }}
                     </dd>
 				</dl>
-			</div>
+            </div>
         </div>
         
         <div class="grid-x grid-padding-x">
             <div class="cell auto">
-                {!! $arrangement->intro !!}
+                <div class="float-right text-right">
+                    Price bib
+                    <div class="stat">
+                        € {{ $arrangement->price }}
+                    </div>
+                </div>
+                <strong>Link to arrangement</strong>
+                <p>
+                @icon('b-link') <a href="{{ $wp->url }}/{{ $arrangement->url_slug }}/{{ \Carbon\Carbon::parse($arrangement->event_date)->format('j-M-Y') }}/{{ $arrangement->duration }}-nights" target="_blank">{{ $wp->url }}/{{ $arrangement->url_slug }}/{{ \Carbon\Carbon::parse($arrangement->event_date)->format('j-M-Y') }}/{{ $arrangement->duration }}-nights</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="grid-x grid-padding-x">
+            <div class="cell auto">
+                <hr>
+                <div class="grid-x grid-padding-x">
+                    <div class="cell large-4">
+                        <strong>Including</strong>
+                        <p>{!! $arrangement->including !!}</p>
+                    </div>
+                    <div class="cell large-4">
+                        <strong>Excluding</strong>
+                        <p>{!! $arrangement->excluding !!}</p>
+                    </div>
+                    <div class="cell large-4">
+                        <strong>@icon('b-cloud') weather</strong>
+                        <p>{{ $arrangement->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
+                        <strong>@icon('b-medal') reminder</strong>
+                        <p>{{ $arrangement->reminder ?? "NO REMINDER FOUND" }}</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="media-object">
+                    <div class="media-object-section">
+                        <strong>Intro text</strong>
+                        <p>{!! \Str::limit($arrangement->intro, 170) ?? "NO INTRO TEXT FOUND" !!}</p>
+                    </div>
+                    <div class="media-object-section">
+                        <strong>Description</strong>
+                        <p>{!! \Str::limit($arrangement->description, 170) ?? "NO DESCRIPTION FOUND" !!}</p>
+                    </div>
+                    <div class="media-object-section">
+                        <strong>Pasta party</strong>
+                        <p>{!! \Str::limit($arrangement->pasta, 170) ?? "NO PASTA PARTY TEXT FOUND" !!}</p>
+                    </div>
+                </div>
+
+                <hr>
+                <div class="media-object">
+                    <div class="media-object-section">
+                        <strong>Expo</strong>
+                        {!! \Str::limit($arrangement->expo, 170) ?? "NO EXPO TEXT FOUND" !!}
+                    </div>
+                    <div class="media-object-section">
+                        <strong>Course</strong>
+                        {!! \Str::limit($arrangement->course, 170) ?? "NO COURSE TEXT FOUND" !!}
+                    </div>
+                </div>
             </div>
         </div>
 	</div>
