@@ -162,10 +162,41 @@
 			<fieldset class="fieldset">
 				<legend>Images</legend>
 
-				<label>@icon('b-picture') {{ ucfirst(__('display')) }}
-				{!! Form::select('images[display]', $selection, $arrangement->images->display ?? null) !!}
-				</label>
-			
+				<h5>Arrangement images</h5>
+				
+				<div class="grid-x grid-padding-x">
+					<div class="cell auto">
+						<label>@icon('b-picture') {{ ucfirst(__('display')) }}
+						{!! Form::select('images[display]', $selection, $arrangement->images->display ?? null) !!}
+						</label>
+					</div>
+					<div class="cell auto">
+						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
+						{!! Form::select('images[front]', $selection, $package->images->front ?? null) !!}
+						</label>
+					</div>
+					<div class="cell auto">
+						<label>@icon('b-picture') {{ ucfirst(__('card')) }}
+						{!! Form::select('images[card]', $selection, $package->images->card ?? null) !!}
+						</label>
+					</div>
+				</div>		
+				
+				<h5>Information images</h5>
+
+				<div class="grid-x grid-padding-x">
+					<div class="cell auto">
+						<label>@icon('b-picture') {{ ucfirst(__('course map')) }}
+						{!! Form::select('images[coursemap]', $selection, $package->images->coursemap ?? null) !!}
+						</label>
+					</div>
+					<div class="cell auto">
+						<label>@icon('b-picture') {{ ucfirst(__('elevation map')) }}
+						{!! Form::select('images[elevationmap]', $selection, $package->images->elevationmap ?? null) !!}
+						</label>
+					</div>
+
+				</div>
 			</fieldset>
 			@endisset			
 		</div>
