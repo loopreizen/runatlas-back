@@ -83,6 +83,8 @@ class ArrangementController extends Controller
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->cancelled = checkbox($request->cancelled);
+        $arrangement->limited = checkbox($request->limited);
         $arrangement->allotment = checkbox($request->allotment);
         $arrangement->spotlight = checkbox($request->spotlight);
 
@@ -169,6 +171,8 @@ class ArrangementController extends Controller
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->cancelled = checkbox($request->cancelled);
+        $arrangement->limited = checkbox($request->limited);
         $arrangement->allotment = checkbox($request->allotment);
         $arrangement->spotlight = checkbox($request->spotlight);
 
