@@ -64,11 +64,20 @@
                         </div>
 
 						<h6>Status</h6>
-						{!! Form::zfCheckbox('concept', 'concept') !!}
-						{!! Form::zfCheckbox('offline', 'offline') !!}
-                        {!! Form::zfCheckbox('sold_out', 'sold out') !!} <br>
-                        {!! Form::zfCheckbox('spotlight', 'spotlight') !!}
-                        {!! Form::zfCheckbox('allotment', 'allotment') !!}
+						<div class="media-object">
+							<div class="media-object-section">{!! Form::zfCheckbox('concept', 'concept') !!}</div>
+							<div class="media-object-section">{!! Form::zfCheckbox('offline', 'offline') !!}</div>
+							<div class="media-object-section">{!! Form::zfCheckbox('sold_out', 'sold out') !!}</div>
+						</div>
+						<div class="media-object">
+							<div class="media-object-section">{!! Form::zfCheckbox('cancelled', 'cancelled') !!}</div>
+							<div class="media-object-section">{!! Form::zfCheckbox('limited', 'limited') !!}</div>
+							<div class="media-object-section">{!! Form::zfCheckbox('spotlight', 'spotlight') !!}</div>
+						</div>
+						
+						<div class="media-object">
+							<div class="media-object-section">{!! Form::zfCheckbox('allotment', 'allotment') !!}</div>
+						</div>
 
 					</div>
 				</div>

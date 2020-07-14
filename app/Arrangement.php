@@ -263,6 +263,15 @@ class Arrangement extends Model implements Searchable
    		return $query->where('offline', true);
    	}
 
+	public function scopeCancelled($query)
+	{
+		return $query->where('cancelled', true);
+	}
+
+	public function scopeLimited($query){
+		return $query->where('limited', true);
+	}
+
    	public function scopePublished($query)
    	{
    		return $query->where('concept', false);
