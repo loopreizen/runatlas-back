@@ -161,22 +161,24 @@
 			@isset ($arrangement)
 			<fieldset class="fieldset">
 				<legend>Images</legend>
-
+				<div class="float-right">
+					<a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('files') }}</a>
+				</div>
 				<h5>Arrangement images</h5>
 				
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('display')) }}
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('display')) }}
 						{!! Form::select('images[display]', $selection, $arrangement->images->display ?? null) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('front')) }}
 						{!! Form::select('images[front]', $selection, $package->images->front ?? null) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('card')) }}
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
 						{!! Form::select('images[card]', $selection, $package->images->card ?? null) !!}
 						</label>
 					</div>
@@ -186,12 +188,12 @@
 
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('course map')) }}
+						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('course map')) }}
 						{!! Form::select('images[coursemap]', $selection, $package->images->coursemap ?? null) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('elevation map')) }}
+						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('elevation map')) }}
 						{!! Form::select('images[elevationmap]', $selection, $package->images->elevationmap ?? null) !!}
 						</label>
 					</div>
