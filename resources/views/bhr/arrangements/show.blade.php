@@ -49,12 +49,14 @@
 
 		<div class="grid-x grid-padding-x">
 			<div class="auto cell">
-				<dl class="dl">
-					<dt>{{ ucfirst(__('destination')) }}</dt>
-                    <dd>{{ $arrangement->destination->name }}</dd>
-					<dt>{{ ucfirst(__('distance')) }}</dt>
-					<dd>{{ $arrangement->distance->name ?? "not set yet" }}</dd>
-				</dl>
+                <h5>statuses</h5>
+                <span class="label {!! $arrangement->concept ? "" : "secondary" !!}"> concept</span>
+                <span class="label {!! $arrangement->offline ? "" : "secondary" !!}"> offline</span>
+                <span class="label {!! $arrangement->sold_out ? "" : "secondary" !!}"> sold out</span>
+                <span class="label {!! $arrangement->cancelled ? "" : "secondary" !!}"> cancelled</span>
+                <span class="label {!! $arrangement->limited ? "" : "secondary" !!}"> limited</span>
+                <span class="label {!! $arrangement->sporlight ? "" : "secondary" !!}"> sporlight</span>
+                <span class="label {!! $arrangement->allotment ? "" : "secondary" !!}"> allotment</span>
             </div>
 			<div class="auto cell">
 				<dl class="dl">
@@ -77,7 +79,7 @@
                 <div class="float-right text-right">
                     Price bib
                     <div class="stat">
-                        € {{ $arrangement->price }}
+                        € {{ price($arrangement->price, true) }}
                     </div>
                 </div>
                 <strong>Link to arrangement</strong>
