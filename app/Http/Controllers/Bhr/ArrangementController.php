@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Library;
 use App\Distance;
 use Carbon\Carbon;
 use App\Arrangement;
@@ -10,6 +11,7 @@ use Ramsey\Uuid\Uuid;
 use Carbon\CarbonPeriod;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Http\Traits\Bhr\FileTrait;
 use App\Http\Traits\Bhr\FormatGeo;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\Bhr\LibraryTrait;
@@ -18,6 +20,7 @@ class ArrangementController extends Controller
 {
     use FormatGeo;
     use LibraryTrait;
+    use FileTrait;
 
     public function index($wp, $d = null)
     {
@@ -233,5 +236,130 @@ class ArrangementController extends Controller
         $arrangement->save();
 
         return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('success', ucfirst(__('day by day has been saved').'!'));
+    }
+
+    public function copy($wp, Arrangement $arrangement){
+        $d = $arrangement->destination;
+        $l = $arrangement->distance;
+        $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
+        $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
+
+        foreach ($destinations as $des) {
+            $des_selection[$des->uuid] = $des->name;
+        }
+
+        foreach ($distances as $dis) {
+            $dis_selection[$dis->uuid] = $dis->name;
+        }
+
+        return view('bhr.arrangements.copy', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 'd', 'l'));
+    }
+
+    public function storeCopy($wp, Request $request, Arrangement $arrangement){
+
+        $distance = Distance::findOrFail($request->distance_uuid);
+        $url_slug = Str::slug($distance->name . ' ' . $arrangement->destination->name);
+
+        $copy = new Arrangement();
+
+        $copy->uuid = Uuid::uuid1()->toString();
+        $copy->webprofile_uuid = $wp->uuid;
+        $copy->destination_uuid = $arrangement->destination->uuid;
+        $copy->distance_uuid = $request->distance_uuid;
+
+        $copy->name = $request->name;
+        $copy->cleanname = Str::slug($request->name);
+        $copy->url_slug = $url_slug;
+        $copy->price = (float)$request->price;
+
+        $copy->departure_date = $request->departure_date;
+        $copy->homecoming_date = $request->homecoming_date;
+        $copy->bookable_from_date = $request->bookable_from_date;
+        $copy->bookable_till_date = $request->bookable_till_date;
+        $copy->event_date = Carbon::parse($request->event_date);
+        $copy->event_time = Carbon::parse($request->event_time);
+        $copy->time_limit = Carbon::parse($request->time_limit);
+        $copy->deadline = $request->bookable_till_date;
+        $copy->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
+
+        $copy->concept = true;
+        $copy->offline = false;
+        $copy->sold_out = false;
+        $copy->cancelled = false;
+        $copy->limited = false;
+        $copy->allotment = false;
+        $copy->spotlight = false;
+
+        $copy->intro = $arrangement->intro;
+        $copy->description = $arrangement->description;
+        $copy->including = $arrangement->including;
+        $copy->excluding = $arrangement->excluding;
+        $copy->pasta = $arrangement->pasta;
+        $copy->expo = $arrangement->expo;
+        $copy->course = $arrangement->course;
+        $copy->weather = $arrangement->weather;
+        $copy->event_memory = $arrangement->event_memory;
+        $copy->creation_method = "manual copy";
+
+        $copy->geo_expo  = $arrangement->geo_expo;
+        $copy->geo_start = $arrangement->geo_start;
+        $copy->geo_finish= $arrangement->geo_finish;
+
+        $saved = $copy->save();
+
+        if (!$saved){
+            return abort(500, "The copy has not been created. Aborted!");
+        }
+
+        $lib = $this->createLibrary(Arrangement::class, $copy->cleanname . $copy->event_date, $copy->uuid);
+        if ($lib) {
+            $copy->library_uuid = $lib;
+            $copy->save();
+
+            $new_lib = Library::find($lib);
+            $old_lib = Library::find($arrangement->library_uuid);
+
+            $this->copyFiles($old_lib, $new_lib);
+
+        }
+
+        # HOTELS
+        foreach ($arrangement->hotels as $hotel){
+            $package = [
+                'sold_out' => false,
+                'on_request' => $hotel->package->on_request === 'on' ? true : false,
+                'price' => $hotel->package->price,
+                'single_room_fee' => $hotel->package->single_room_fee,
+                'profit' => $hotel->package->profit,
+                'description' => $hotel->package->description,
+            ];
+
+            $copy->hotels()->attach($hotel->uuid, $package);
+        }
+
+        # AIRPORTS
+        foreach ($arrangement->airports as $airport) {
+            $package = [
+                'organizer' => $airport->package->organizer,
+                'offline' => false,
+                'concept' => false,
+                'sold_out' => false,
+                'transfer_included' => $airport->package->transfer_included === 'on' ? true : false,
+                'transfer_optional' => $airport->package->transfer_optional === 'on' ? true : false,
+                'price' => $airport->package->price,
+                'transfer_price' => $airport->package->transfer_price ?? 0,
+                'base_haven' => $airport->package->base_haven,
+                'foreign_haven' => $airport->package->foreign_haven,
+                'departure_from_date' => Carbon::parse($copy->departure_date)->format('Y-m-d H:i'),
+                'departure_till_date' => Carbon::parse($copy->departure_date)->format('Y-m-d H:i'),
+                'homecoming_from_date' => Carbon::parse($copy->homecoming_date)->format('Y-m-d H:i'),
+                'homecoming_till_date' => Carbon::parse($copy->homecoming_date)->format('Y-m-d H:i'),
+                'description' => $airport->package->description
+            ];
+
+            $copy->airports()->attach($airport->uuid, $package);
+        }
+
+        return redirect()->route('bhr-arrangements-show', [$wp->uuid, $copy->uuid])->with('success', $arrangement->name.' has been copied!');
     }
 }

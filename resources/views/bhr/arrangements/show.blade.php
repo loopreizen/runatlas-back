@@ -9,7 +9,7 @@
     <button class="dropdown button clear" data-toggle="go-back-option-dropdown">
         @icon('b-arrow-left') {{ __('back') }}
     </button>
-    <button class="dropdown button" data-toggle="go-to-action-dropdown">{{ __('go to') }}</button>
+    <button class="dropdown button" data-toggle="go-to-action-dropdown">{{ __('actions') }}</button>
 	<a href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
 </div>
 
@@ -23,8 +23,9 @@
 <div class="dropdown-pane" id="go-to-action-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
     <ul class="vertical menu">
         <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
-        <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('day by day') }}</a></li>
-        <li><a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('files') }}</a></li>
+        <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
+        <li><a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('go to files') }}</a></li>
+        <li><a href="{{ route('bhr-arrangements-copy', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-copy') {{ __('copy arrangement') }}</a></li>
     </ul>
 </div>
 @endsection
@@ -49,12 +50,14 @@
 
 		<div class="grid-x grid-padding-x">
 			<div class="auto cell">
-				<dl class="dl">
-					<dt>{{ ucfirst(__('destination')) }}</dt>
-                    <dd>{{ $arrangement->destination->name }}</dd>
-					<dt>{{ ucfirst(__('distance')) }}</dt>
-					<dd>{{ $arrangement->distance->name ?? "not set yet" }}</dd>
-				</dl>
+                <h5>statuses</h5>
+                <span class="label {!! $arrangement->concept ? "" : "secondary" !!}"> concept</span>
+                <span class="label {!! $arrangement->offline ? "" : "secondary" !!}"> offline</span>
+                <span class="label {!! $arrangement->sold_out ? "" : "secondary" !!}"> sold out</span>
+                <span class="label {!! $arrangement->cancelled ? "" : "secondary" !!}"> cancelled</span>
+                <span class="label {!! $arrangement->limited ? "" : "secondary" !!}"> limited</span>
+                <span class="label {!! $arrangement->sporlight ? "" : "secondary" !!}"> sporlight</span>
+                <span class="label {!! $arrangement->allotment ? "" : "secondary" !!}"> allotment</span>
             </div>
 			<div class="auto cell">
 				<dl class="dl">
@@ -77,7 +80,7 @@
                 <div class="float-right text-right">
                     Price bib
                     <div class="stat">
-                        € {{ $arrangement->price }}
+                        € {{ price($arrangement->price, true) }}
                     </div>
                 </div>
                 <strong>Link to arrangement</strong>

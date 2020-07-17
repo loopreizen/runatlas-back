@@ -110,10 +110,12 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::prefix('arrangements')->name('arrangements-')->group(function($wp){
 			Route::get('/create/{d?}', 'ArrangementController@create')->name('create');
 			Route::get('/edit/{arrangement}', 'ArrangementController@edit')->name('edit');
+			Route::get('/copy/{arrangement}', 'ArrangementController@copy')->name('copy');
 			Route::get('/daybyday/{arrangement}', 'ArrangementController@daybyday')->name('daybyday');
 			Route::put('/daybyday/{arrangement}', 'ArrangementController@save_daybyday')->name('save-daybyday');
 			Route::put('/update/{arrangement}', 'ArrangementController@update')->name('update');
 			Route::post('/store', 'ArrangementController@store')->name('store');
+			Route::post('/store-copy/{arrangement}', 'ArrangementController@storeCopy')->name('storeCopy');
 			Route::delete('/destroy/{arrangement}', 'ArrangementController@destroy')->name('destroy');
 			Route::get('/show/{arrangement}', 'ArrangementController@show')->name('show');
 			Route::get('/{d?}', 'ArrangementController@index')->name('home');

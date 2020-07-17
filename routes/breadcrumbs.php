@@ -109,6 +109,11 @@
         $trail->push(ucfirst(__('edit')), route('bhr-arrangements-edit', [$arrangement->webprofile->uuid, $arrangement->uuid]));
     });
 
+    Breadcrumbs::for('bhr-arrangements-copy', function ($trail, $arrangement) {
+        $trail->parent('bhr-arrangements-show', $arrangement);
+        $trail->push(ucfirst(__('copy')), route('bhr-arrangements-copy', [$arrangement->webprofile->uuid, $arrangement->uuid]));
+    });
+
   /**
     | -------------------------------------------------------------------------
     | Arrangements Children (Hotels)
