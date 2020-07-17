@@ -19,8 +19,8 @@
 @section('table')
 	@bhrtable
 		@slot('thead')
-			<th>Destination</th>
-			<th>Distance</th>
+			<th>Name</th>
+			<th>Event</th>
 			<th>Departure Date</th>
 			<th>Bookable Dates</th>
 			<th>Distances</th>
@@ -37,13 +37,11 @@
 			@foreach ($arrangements as $a)
 			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }}>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					<h6 class="dashboard-table-text">{{ $a->destination->name }}</h6>
+					<h6 class="dashboard-table-text">{{ $a->name }}</h6>
 					<span class="dashboard-table-timestamp">{{ __('added on') }}: {{ $a->created_at->format('d-m-Y') }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					@if(!empty($a->distance))
-					<h6 class="dashboard-table-text">{{ $a->distance->name }}</h6>
-					@endif
+					<h6 class="dashboard-table-text">{{ $a->distance->name }} {{ $a->destination->name }}</h6>
 					@isset($a->event_date)
 					<span class="dashboard-table-timestamp">{{ __('on') }} {{ Carbon\Carbon::parse($a->event_date)->formatLocalized('%a, %d %B %Y') }}</span>
 					@endisset
