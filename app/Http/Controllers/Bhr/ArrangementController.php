@@ -10,6 +10,7 @@ use Ramsey\Uuid\Uuid;
 use Carbon\CarbonPeriod;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Http\Traits\Bhr\FileTrait;
 use App\Http\Traits\Bhr\FormatGeo;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\Bhr\LibraryTrait;
@@ -18,6 +19,7 @@ class ArrangementController extends Controller
 {
     use FormatGeo;
     use LibraryTrait;
+    use FileTrait;
 
     public function index($wp, $d = null)
     {
@@ -233,5 +235,22 @@ class ArrangementController extends Controller
         $arrangement->save();
 
         return redirect()->route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid])->with('success', ucfirst(__('day by day has been saved').'!'));
+    }
+
+    public function copy($wp, Arrangement $arrangement){
+        return view('bhr.arrangements.copy', compact('wp', 'arrangement'));
+    }
+
+    public function storeCopy($wp, Request $request, Arrangement $arrangement){
+        
+        $copy = new Arrangement();
+
+        # Copy the current arrangement with new dates received from request
+        # Copy the library and files
+        # Replace images in arrangement object
+        # Copy the Hotels with prices
+        # Copy the Airports with dates plus a year
+
+        return "store the copy";
     }
 }

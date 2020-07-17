@@ -9,7 +9,7 @@
     <button class="dropdown button clear" data-toggle="go-back-option-dropdown">
         @icon('b-arrow-left') {{ __('back') }}
     </button>
-    <button class="dropdown button" data-toggle="go-to-action-dropdown">{{ __('go to') }}</button>
+    <button class="dropdown button" data-toggle="go-to-action-dropdown">{{ __('actions') }}</button>
 	<a href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
 </div>
 
@@ -23,8 +23,9 @@
 <div class="dropdown-pane" id="go-to-action-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
     <ul class="vertical menu">
         <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
-        <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('day by day') }}</a></li>
-        <li><a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('files') }}</a></li>
+        <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
+        <li><a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('go to files') }}</a></li>
+        <li><a href="{{ route('bhr-arrangements-copy', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-copy') {{ __('copy arrangement') }}</a></li>
     </ul>
 </div>
 @endsection
