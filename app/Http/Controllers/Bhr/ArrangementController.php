@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Library;
 use App\Distance;
 use Carbon\Carbon;
 use App\Arrangement;
@@ -304,10 +305,27 @@ class ArrangementController extends Controller
         $copy->geo_start = $arrangement->geo_start;
         $copy->geo_finish= $arrangement->geo_finish;
 
+        $saved = true;
+
         dd($copy);
 
+        if ($saved) {
+            $lib = $this->createLibrary(Arrangement::class, $copy->cleanname . $copy->event_date, $copy->uuid);
+            if ($lib) {
+                $copy->library_uuid = $lib;
+                $copy->save();
+
+                // $this->moveFiles($p->library_uuid, $copy->library);
+
+                $new_lib = Library::find($lib);
+                $old_lib = Library::find($arrangement->library_uuid);
+
+                $this->copyFiles($old_lib, $new_lib);
+            }
+        }
+
         # CHECK Copy the current arrangement with new dates received from request
-        # Copy the library and files
+        # CHECK Copy the library and files
         # Replace images in arrangement object
         # Copy the Hotels with prices
         # Copy the Airports with dates plus a year
