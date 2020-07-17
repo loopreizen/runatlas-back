@@ -324,48 +324,42 @@ class ArrangementController extends Controller
         }
 
         # HOTELS
-        foreach ($arrangement->hotels() as $hotel){
+        foreach ($arrangement->hotels as $hotel){
             $package = [
                 'sold_out' => false,
-                'on_request' => $hotel->on_request === 'on' ? true : false,
-                'price' => $hotel->price,
-                'single_room_fee' => $hotel->single_room_fee,
-                'profit' => $hotel->profit,
-                'description' => $hotel->description,
+                'on_request' => $hotel->package->on_request === 'on' ? true : false,
+                'price' => $hotel->package->price,
+                'single_room_fee' => $hotel->package->single_room_fee,
+                'profit' => $hotel->package->profit,
+                'description' => $hotel->package->description,
             ];
 
             $copy->hotels()->attach($hotel->uuid, $package);
         }
 
         # AIRPORTS
-        foreach ($arrangement->airports() as $airport) {
+        foreach ($arrangement->airports as $airport) {
             $package = [
-                'organizer' => $airport->organizer,
+                'organizer' => $airport->package->organizer,
                 'offline' => false,
                 'concept' => false,
                 'sold_out' => false,
-                'transfer_included' => $airport->transfer_included === 'on' ? true : false,
-                'transfer_optional' => $airport->transfer_optional === 'on' ? true : false,
-                'price' => $airport->price,
-                'transfer_price' => $airport->transfer_price ?? 0,
-                'base_haven' => $airport->base_haven,
-                'foreign_haven' => $airport->foreign_haven,
+                'transfer_included' => $airport->package->transfer_included === 'on' ? true : false,
+                'transfer_optional' => $airport->package->transfer_optional === 'on' ? true : false,
+                'price' => $airport->package->price,
+                'transfer_price' => $airport->package->transfer_price ?? 0,
+                'base_haven' => $airport->package->base_haven,
+                'foreign_haven' => $airport->package->foreign_haven,
                 'departure_from_date' => Carbon::parse($copy->departure_date)->format('Y-m-d H:i'),
                 'departure_till_date' => Carbon::parse($copy->departure_date)->format('Y-m-d H:i'),
                 'homecoming_from_date' => Carbon::parse($copy->homecoming_date)->format('Y-m-d H:i'),
                 'homecoming_till_date' => Carbon::parse($copy->homecoming_date)->format('Y-m-d H:i'),
-                'description' => $airport->description
+                'description' => $airport->package->description
             ];
 
             $copy->airports()->attach($airport->uuid, $package);
         }
 
-        # CHECK Copy the current arrangement with new dates received from request
-        # CHECK Copy the library and files
-        # CHECK Copy the Hotels with prices
-        # CHECK Copy the Airports with dates plus a year
-        # Replace images in arrangement object
-
-        return "store the copy";
+        return redirect()->route('bhr-arrangements-show', [$wp->uuid, $copy->uuid])->with('success', $arrangement->name.' has been copied!');
     }
 }
