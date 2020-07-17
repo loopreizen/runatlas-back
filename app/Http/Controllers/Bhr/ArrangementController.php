@@ -238,14 +238,75 @@ class ArrangementController extends Controller
     }
 
     public function copy($wp, Arrangement $arrangement){
-        return view('bhr.arrangements.copy', compact('wp', 'arrangement'));
+        $d = $arrangement->destination;
+        $l = $arrangement->distance;
+        $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
+        $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
+
+        foreach ($destinations as $des) {
+            $des_selection[$des->uuid] = $des->name;
+        }
+
+        foreach ($distances as $dis) {
+            $dis_selection[$dis->uuid] = $dis->name;
+        }
+
+        return view('bhr.arrangements.copy', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 'd', 'l'));
     }
 
     public function storeCopy($wp, Request $request, Arrangement $arrangement){
-        
+
+        $distance = Distance::findOrFail($request->distance_uuid);
+        $url_slug = Str::slug($distance->name . ' ' . $arrangement->destination->name);
+
         $copy = new Arrangement();
 
-        # Copy the current arrangement with new dates received from request
+        $copy->uuid = Uuid::uuid1()->toString();
+        $copy->webprofile_uuid = $wp->uuid;
+        $copy->destination_uuid = $arrangement->destination->uuid;
+        $copy->distance_uuid = $request->distance_uuid;
+
+        $copy->name = $request->name;
+        $copy->cleanname = Str::slug($request->name);
+        $copy->url_slug = $url_slug;
+        $copy->price = (float)$request->price;
+
+        $copy->departure_date = $request->departure_date;
+        $copy->homecoming_date = $request->homecoming_date;
+        $copy->bookable_from_date = $request->bookable_from_date;
+        $copy->bookable_till_date = $request->bookable_till_date;
+        $copy->event_date = Carbon::parse($request->event_date);
+        $copy->event_time = Carbon::parse($request->event_time);
+        $copy->time_limit = Carbon::parse($request->time_limit);
+        $copy->deadline = $request->bookable_till_date;
+        $copy->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
+
+        $copy->concept = true;
+        $copy->offline = false;
+        $copy->sold_out = false;
+        $copy->cancelled = false;
+        $copy->limited = false;
+        $copy->allotment = false;
+        $copy->spotlight = false;
+
+        $copy->intro = $arrangement->intro;
+        $copy->description = $arrangement->description;
+        $copy->including = $arrangement->including;
+        $copy->excluding = $arrangement->excluding;
+        $copy->pasta = $arrangement->pasta;
+        $copy->expo = $arrangement->expo;
+        $copy->course = $arrangement->course;
+        $copy->weather = $arrangement->weather;
+        $copy->event_memory = $arrangement->event_memory;
+        $copy->creation_method = "manual copy";
+
+        $copy->geo_expo  = $arrangement->geo_expo;
+        $copy->geo_start = $arrangement->geo_start;
+        $copy->geo_finish= $arrangement->geo_finish;
+
+        dd($copy);
+
+        # CHECK Copy the current arrangement with new dates received from request
         # Copy the library and files
         # Replace images in arrangement object
         # Copy the Hotels with prices

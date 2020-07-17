@@ -115,7 +115,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::put('/daybyday/{arrangement}', 'ArrangementController@save_daybyday')->name('save-daybyday');
 			Route::put('/update/{arrangement}', 'ArrangementController@update')->name('update');
 			Route::post('/store', 'ArrangementController@store')->name('store');
-			Route::post('/store-copy', 'ArrangementController@storeCopy')->name('storeCopy');
+			Route::post('/store-copy/{arrangement}', 'ArrangementController@storeCopy')->name('storeCopy');
 			Route::delete('/destroy/{arrangement}', 'ArrangementController@destroy')->name('destroy');
 			Route::get('/show/{arrangement}', 'ArrangementController@show')->name('show');
 			Route::get('/{d?}', 'ArrangementController@index')->name('home');
