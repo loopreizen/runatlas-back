@@ -24,7 +24,7 @@ class ArrangementController extends Controller
 
     public function index($wp, $d = null)
     {
-    	$arrangements = !is_null($d) ? Arrangement::where('destination_uuid', $d->uuid)->get() : Arrangement::where('webprofile_uuid', $wp->uuid)->whereNotNull('name')->orderBy('destination_uuid')->get() ;
+    	$arrangements = !is_null($d) ? Arrangement::where('destination_uuid', $d->uuid)->whereNotNull('name')->orderBy('name')->get() : Arrangement::where('webprofile_uuid', $wp->uuid)->whereNotNull('name')->orderBy('destination_uuid')->get() ;
     	return view('bhr.arrangements.index', compact('wp', 'd', 'arrangements'));
     }
 
