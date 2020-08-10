@@ -41,7 +41,12 @@
 					<span class="dashboard-table-timestamp">{{ __('added on') }}: {{ $a->created_at->format('d-m-Y') }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					<h6 class="dashboard-table-text">{{ $a->distance->name }} {{ $a->destination->name }}</h6>
+					@if (!is_null($a->distance))
+						<h6 class="dashboard-table-text">{{ $a->distance->name }} {{ $a->destination->name }}</h6>
+					@else
+						<h6 class="dashboard-table-text">NO DISTANCE</h6>
+					@endif
+					
 					@isset($a->event_date)
 					<span class="dashboard-table-timestamp">{{ __('on') }} {{ Carbon\Carbon::parse($a->event_date)->formatLocalized('%a, %d %B %Y') }}</span>
 					@endisset
@@ -55,9 +60,11 @@
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('opens :from_date', ['from_date' => $a->bookable_from_date])) }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					@foreach ($a->distances as $distance)
-						<span class="label">{{ $distance->length }}</span>
-					@endforeach
+					@if (!is_null($a->distance))
+					<span class="label">{{ $a->distance->length }}</span>
+					@else
+					<span class="label alert">NO DISTANCE</span>
+					@endif
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					{{ $a->hotels->count() }}
