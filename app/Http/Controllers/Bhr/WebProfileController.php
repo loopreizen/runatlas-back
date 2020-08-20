@@ -54,6 +54,7 @@ class WebProfileController extends Controller
         $wp->code = $request->code;
         $wp->top_five = $request->top_five;
         $wp->categories = $request->categories;
+        $wp->destination_spotlight = $request->destination_spotlight;
 
         $wp->save();
 
@@ -102,6 +103,7 @@ class WebProfileController extends Controller
         $wp->code = $request->code;
         $wp->top_five = $request->top_five;
         $wp->categories = $request->categories;
+        $wp->destination_spotlight = $request->destination_spotlight;
 
         $wp->save();
 

@@ -21,6 +21,7 @@ class WebProfile extends Model implements Searchable
 	protected $casts = [
 		'top_five' => 'object',
 		'categories' => 'object',
+		'destination_spotlight' => 'object',
 	];
 
 	public function destinations()

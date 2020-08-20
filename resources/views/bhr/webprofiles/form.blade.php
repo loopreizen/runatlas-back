@@ -49,6 +49,9 @@
 				{!! Form::label('categories', 'Categories') !!}
 				{!! Form::textarea('categories') !!}
 
+				{!! Form::label('destination_spotlight', 'Destination Spotlight') !!}
+				{!! Form::textarea('destination_spotlight') !!}
+
 				{!! Form::inputWithIcon('text', 'default_title', 'Default title', false, 'h-globe') !!}
 
 				{!! Form::label('default_description', 'Default description') !!}
