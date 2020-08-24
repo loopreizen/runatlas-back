@@ -14,7 +14,7 @@ class AddSpotlightToDestinations extends Migration
     public function up()
     {
         Schema::table('destinations', function (Blueprint $table) {
-            $table->string('spotlight')->after('slider')->nullable();
+            $table->tinyInteger('spotlight')->after('slider')->nullable();
         });
     }
 
