@@ -44,10 +44,11 @@ class DestinationController extends Controller
     public function store(Request $request, $wp)
     {
         if(!is_null($request->spotlight)){
-            $destination = Destination::where('webprofile_uuid', $wp->uuid)->where('spotlight', $request->spotlight);
-
-            $destination->spotlight = null;
-            $destination->save();
+            $other_destination = Destination::where('webprofile_uuid', $wp->uuid)->where('spotlight', $request->spotlight)->first();
+            if ($other_destination !== null) {
+                $other_destination->spotlight = $destination->spotlight;
+                $other_destination->save();
+            }
         }
 
         $d = new Destination();
@@ -110,9 +111,10 @@ class DestinationController extends Controller
     {
         if (!is_null($request->spotlight)) {
             $other_destination = Destination::where('webprofile_uuid', $wp->uuid)->where('spotlight', $request->spotlight)->first();
-            $other_destination->spotlight = $destination->spotlight;
-            
-            $other_destination->save();
+            if($other_destination !== null){
+                $other_destination->spotlight = $destination->spotlight;
+                $other_destination->save();
+            }
         }
 
         $d = $destination;
