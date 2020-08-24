@@ -46,7 +46,7 @@ class DestinationController extends Controller
         if(!is_null($request->spotlight)){
             $other_destination = Destination::where('webprofile_uuid', $wp->uuid)->where('spotlight', $request->spotlight)->first();
             if ($other_destination !== null) {
-                $other_destination->spotlight = $destination->spotlight;
+                $other_destination->spotlight = null;
                 $other_destination->save();
             }
         }
