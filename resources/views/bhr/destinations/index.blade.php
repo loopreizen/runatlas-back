@@ -36,6 +36,22 @@
 					@if ($d->offline)
 						<div class="label alert">offline</div>
 					@endif
+					@if ($d->spotlight)
+						<div class="label warning">
+							spotlight:
+							@switch($d->spotlight)
+								@case(1) top-left @break
+								@case(2) top-center @break
+								@case(3) top-right @break
+								@case(4) mid-left @break
+								@case(5) mid-center @break
+								@case(6) mid-right @break
+								@case(7) bottom-left @break
+								@case(8) bottom-center @break
+								@case(9) bottom-right @break
+							@endswitch
+						</div>
+					@endif
 				</td>
 				<td>{{ $d->hotels()->count() }}</td>
 				<td>{{ $d->arrangements()->count() }}</td>

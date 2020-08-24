@@ -52,6 +52,7 @@ class DestinationController extends Controller
         $d->country_isocode = strtoupper($request->country_isocode);
         $d->description = $request->description;
         $d->cleanname = Str::slug($request->name);
+        $d->spotlight = $request->spotlight;
         $saved = $d->save();
 
         if ($saved){
@@ -110,6 +111,7 @@ class DestinationController extends Controller
         $d->offline = checkbox($request->offline);
         $d->description = $request->description;
         $d->images = $request->images;
+        $d->spotlight = $request->spotlight;
         $saved = $d->save();
 
         if (is_null($d->library_uuid)){

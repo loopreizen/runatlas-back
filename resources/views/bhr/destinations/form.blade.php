@@ -34,6 +34,20 @@
 						<h5>{{ ucfirst(__('statuses')) }}</h5>
 						{!! Form::zfCheckbox('concept', 'concept') !!}
 						{!! Form::zfCheckbox('offline', 'offline') !!}
+
+						{!! Form::label(ucfirst(__('Spotlight'))) !!}
+						{!! Form::select('spotlight', [
+								null => 'no-spotlight', 
+								1 => 'top-left',
+								2 => 'top-center', 
+								3 => 'top-right',
+								4 => 'mid-left',
+								5 => 'mid-center', 
+								6 => 'mid-right',
+								7 => 'bottom-left',
+								8 => 'bottom-center', 
+								9 => 'bottom-right'
+							],$destination->spotlight) !!}
 					</div>
 				</div>
 				
