@@ -113,15 +113,15 @@
                 <div class="media-object">
                     <div class="media-object-section">
                         <strong>Intro text</strong>
-                        <p>{!! \Str::limit($arrangement->intro, 170) ?? "NO INTRO TEXT FOUND" !!}</p>
+                        <p>{!! words($arrangement->intro, 40) ?? "NO INTRO TEXT FOUND" !!}</p>
                     </div>
                     <div class="media-object-section">
                         <strong>Description</strong>
-                        <p>{!! \Str::limit($arrangement->description, 170) ?? "NO DESCRIPTION FOUND" !!}</p>
+                        <p>{!! words($arrangement->description, 40) ?? "NO DESCRIPTION FOUND" !!}</p>
                     </div>
                     <div class="media-object-section">
                         <strong>Pasta party</strong>
-                        <p>{!! \Str::limit($arrangement->pasta, 170) ?? "NO PASTA PARTY TEXT FOUND" !!}</p>
+                        <p>{!! words($arrangement->pasta, 40) ?? "NO PASTA PARTY TEXT FOUND" !!}</p>
                     </div>
                 </div>
 
@@ -129,11 +129,11 @@
                 <div class="media-object">
                     <div class="media-object-section">
                         <strong>Expo</strong>
-                        {!! \Str::limit($arrangement->expo, 170) ?? "NO EXPO TEXT FOUND" !!}
+                        {!! words($arrangement->expo, 40) ?? "NO EXPO TEXT FOUND" !!}
                     </div>
                     <div class="media-object-section">
                         <strong>Course</strong>
-                        {!! \Str::limit($arrangement->course, 170) ?? "NO COURSE TEXT FOUND" !!}
+                        {!! words($arrangement->course, 40) ?? "NO COURSE TEXT FOUND" !!}
                     </div>
                 </div>
             </div>
