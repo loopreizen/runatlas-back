@@ -152,6 +152,18 @@ if (!function_exists('get_insurance_price')) {
     }
 }
 
+if(!function_exists('lib_model')){
+    function lib_model($model)
+    {
+        $pieces = explode('-', \Str::kebab(get_last('\\', $model)));
+        for ($i = 0; $i < count($pieces); $i++) {
+            $pieces[$i] = \Str::plural($pieces[$i]);
+        }
+
+        return implode('-', $pieces);
+    }
+}
+
 if (!function_exists('is_odd')) {
     function is_odd($num)
     {
