@@ -47,7 +47,7 @@
 								7 => 'bottom-left',
 								8 => 'bottom-center', 
 								9 => 'bottom-right'
-							],$destination->spotlight) !!}
+							],$destination->spotlight ?? null) !!}
 					</div>
 				</div>
 				
