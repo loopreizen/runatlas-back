@@ -21,6 +21,9 @@ class Backend
         if ($request->ip() !== '185.37.22.2') {
             return redirect()->route('exit');
         }
+        if ($request->ip() !== '143.178.44.168'){
+            return redirect()->route('exit');
+        }
         return $next($request);
     }
 }
