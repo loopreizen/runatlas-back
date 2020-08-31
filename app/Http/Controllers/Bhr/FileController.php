@@ -9,7 +9,6 @@ use App\Library;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Intervention\Image\Facades\Image;
 use Ramsey\Uuid\Uuid;
 
 class FileController extends Controller
@@ -109,5 +108,12 @@ class FileController extends Controller
         if ($saved) {
             return redirect()->route('bhr-files-home', [$lib->uuid])->with('success', ucfirst(__('file uploaded successfuly')));
         }
+    }
+
+    public function destroy(Library $lib, Request $request, File $file){
+        Storage::disk('public')->delete($request->path);
+        $file->delete();
+
+        return redirect()->route('bhr-files-home', $lib->uuid)->with('success', ucfirst(__('the file has been deleted')));
     }
 }

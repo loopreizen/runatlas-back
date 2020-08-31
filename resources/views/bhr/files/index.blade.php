@@ -39,8 +39,20 @@
 					<td>{{ $file->created_at->format('d-m-y') }}</td>
 					<td width="250px">
 						<div class="button-group tiny no-gap">
-								<a href="{{ route('bhr-files-show', [$lib->uuid, $file->uuid]) }}" class="button clear">{{ ucfirst(__('view')) }}</a>
+							<a href="{{ route('bhr-files-show', [$lib->uuid, $file->uuid]) }}" class="button clear">{{ ucfirst(__('view')) }}</a>
 							<a href="{{ route('bhr-files-edit', [$lib->uuid, $file->uuid]) }}" class="button clear warning">{{ ucfirst(__('edit')) }}</a>
+							<a class="button clear alert" data-open="deleteFile_{{ $file->uuid }}">delete</a>
+							<div class="tiny reveal" id="deleteFile_{{ $file->uuid }}" data-reveal>
+								<h5>Are you sure you want to delete: {{ $file->name }}?</h5>
+								<p>Once the file is deleted, it is gone forever!</p><br><br>
+								<form action="{{ route('bhr-files-destroy', [$lib->uuid, $file->uuid]) }}" method="POST">
+									@csrf
+									@method('DELETE')
+									<input type="hidden" name="path" value="{{ $file->path }}">
+									<a class="button" data-close>No, I didn't mean it!</a>
+									<button type="submit" class="button alert">Yes, I am sure!</button>
+								</form>
+							</div>
 						</div>
 					</td>
 				</tr>
@@ -57,3 +69,7 @@
 		@endif
 	@endbhrtable
 @endsection
+
+@push('scripts')
+	
+@endpush

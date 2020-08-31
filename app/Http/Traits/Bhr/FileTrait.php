@@ -128,4 +128,9 @@ trait FileTrait
             print "Copied and saved!<br>";
         }
     }
+
+    public function deleteFile(Request $request){
+        $path = $request->path;
+        return $path;
+    }
 }

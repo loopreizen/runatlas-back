@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Bhr\FileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -202,6 +203,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/show/{file}', 'FileController@show')->name('show');
 			Route::post('/store', 'FileController@store')->name('store');
 			Route::put('/update/{file}', 'FileController@update')->name('update');
+			Route::delete('/destory/{file}', 'FileController@destroy')->name('destroy');
 		});
 
 	});
