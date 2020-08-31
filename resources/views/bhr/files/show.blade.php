@@ -46,6 +46,8 @@
 					</dd>
 					<dt>file description</dt>
 					<dd>{{ $file->description }}</dd>
+					<dt>file optimized for</dt>
+					<dd>{{ $file->optimized_for }}</dd>
 				</dl>
 			</fieldset>
 		</div>
