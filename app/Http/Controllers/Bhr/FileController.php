@@ -37,6 +37,7 @@ class FileController extends Controller
 
         $this->validate($request, [
             'file' => 'max:5120|required',
+            'name' => 'required',
         ]);
         
         $ext = $request->file->getClientOriginalExtension();
@@ -46,7 +47,7 @@ class FileController extends Controller
         $this->uploadFile($request, $ext, $filename, $path);
         
         $file = new File();
-        $file->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->name.$request->file->getMimeType().$lib->uuid)->toString();
+        $file->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->file->getClientOriginalName().$request->file->getMimeType().$lib->uuid)->toString();
         $file->library_uuid = $lib->uuid;
         $file->name = $request->name ?? $request->file->getClientOriginalName();
         $file->cleanname = Str::slug($request->name ?? $request->file->getClientOriginalName());
@@ -74,13 +75,14 @@ class FileController extends Controller
     {
         $this->validate($request, [
             'file' => 'max:5120',
+            'name' => 'required',
         ]);
 
         if ($request->hasFile('file')) {
 
             Storage::disk('public')->delete($file->path);
 
-            $file->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->name.$request->file->getMimeType().$lib->uuid)->toString();
+            $file->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->file->getClientOriginalName().$request->file->getMimeType().$lib->uuid)->toString();
             $file->name = $request->name ?? $request->file->getClientOriginalName();
             $file->cleanname = Str::slug($request->name ?? $request->file->getClientOriginalName());
 
@@ -90,19 +92,20 @@ class FileController extends Controller
 
             $this->uploadFile($request, $ext, $filename, $path);
 
-            $file->category = $request->category;
-            $file->optimized_for = $request->optimized_for;
             $file->path = $path."/".$filename;
             $file->original_name = $request->file->getClientOriginalName();
             $file->mime_type = $request->file->getMimeType();
             $file->size = $request->file->getSize();
         
         }else{
-            $file->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->name.$request->file->mime_type.$lib->uuid)->toString();
+            $file->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $request->original_name.$request->mim_type.$lib->uuid)->toString();
             $file->name = $request->name;
             $file->cleanname = Str::slug($request->name);
+
         }
         $file->description = $request->name;
+        $file->optimized_for = $request->optimized_for;
+        $file->category = $request->category;
 
         $saved = $file->save();
         if ($saved) {
