@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Bhr\FileController;
 use Illuminate\Support\Facades\Route;
 
 /*
