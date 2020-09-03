@@ -205,6 +205,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::delete('/destory/{file}', 'FileController@destroy')->name('destroy');
 		});
 
+		#Images
+		Route::prefix('images')->name('images-')->group(function($lib){
+			Route::get('/', 'ImageController@index')->name('home');
+		});
+
 	});
 
 });

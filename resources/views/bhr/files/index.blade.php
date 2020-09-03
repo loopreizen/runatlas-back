@@ -18,7 +18,12 @@
 		<th>Category</th>
 		<th>Path</th>
 		<th>Uploaded on</th>
-		<th><a href="{{ route('bhr-files-create', [$lib->uuid]) }}" class="text success">@icon('b-square-empty-upload') {{ __('upload') }}</a></th>
+		<th width="300px">
+			<div class="button-group small float-right" style="margin-bottom: 0px;">
+				<a href="#" class="button hollow primary">@icon('b-picture') {{ __('manage images') }}</a>
+				<a href="{{ route('bhr-files-create', [$lib->uuid]) }}" class="button hollow success">@icon('b-plus') {{ __('upload file') }}</a>
+			</div>
+		</th>
 		@endslot
 
 		@if (isset($files) && $files->count() >= 0)

@@ -31,5 +31,7 @@
     "vue-template-compiler": "^2.6.10",
     "what-input": "4.1.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "sortablejs": "^1.10.2"
+  }
 }
