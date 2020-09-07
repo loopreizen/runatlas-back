@@ -2,10 +2,7 @@
 
 namespace App\Providers;
 
-use Collective\Html\FormFacade as Form;
-use Collective\Html\HtmlFacade as Html;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use WhichBrowser\Parser as WhichBrowser;
