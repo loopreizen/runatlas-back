@@ -38,14 +38,12 @@ trait FileTrait
                         break;
 
                     case 'slide':                    
-                    case 'slider':
                         $img = Image::make($request->file)
                                     ->fit(770, 385, function($contraint){
                                     $contraint->aspectRatio();
                                 });
                         break;
 
-                    case 'hotel':
                     case 'square':
                         $img = Image::make($request->file)
                                     ->fit(500, 500, function($contraint){
@@ -74,7 +72,7 @@ trait FileTrait
                                 });
                         break;
 
-                    case 'card_image':
+                    case 'card':
                         $img = Image::make($request->file)
                                     ->fit(375, 405, function($contraint){
                                     $contraint->aspectRatio();

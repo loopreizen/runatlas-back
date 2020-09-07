@@ -41,29 +41,14 @@
 					<div class="auto cell">
 						{!! Form::label('optimized_for', ucfirst(__('optimized for (img only)'))) !!}
 						{!! Form::select('optimized_for', [
-							null => ucfirst(__('what is the file used for')).'...', "Destination" => [
-								'slider' => ucfirst(__('destination slider (770x385)')),
-								'header' => ucfirst(__('destination header (1920x500)')),
-								'display' => ucfirst(__('destination display (460x250)')),
-								'teaser' => ucfirst(__('destination teaser (1080x300)')),
-							],
-							null => ucfirst(__('what is the file used for')).'...', "Ambassador" => [
-								'header' => ucfirst(__('ambassador header (1920x500)')),
-								'square' => ucfirst(__('ambassador headshot (500x500)')),
-								'splash-h' => ucfirst(__('ambassador splash horizontal (500x300)')),
-								'splash-v' => ucfirst(__('ambassador splash vertical (300x500)')),
-							],
-							null => ucfirst(__('what is the file used for')).'...', "Arrangement" => [
-								'slide' => ucfirst(__('arrangement slide (770x385)')),
-							],
-							null => ucfirst(__('what is the file used for')).'...', "Hotel" => [
-								'hotel' => ucfirst(__('hotel image (500x500)')),
-							],
-							null => ucfirst(__('what is the file used for')).'...', "Distance" => [
-								'card_image' => ucfirst(__('card image (375x405)')),
-								'square' => ucfirst(__('front image (500x500)')),
-								'map' => ucfirst(__('race map')),
-							],
+							null => "Select an optimization..",
+							'header' => "(1920x500) Header",
+							'teaser' => "(1080x300) Teaser",
+							'slide' => "(770x385) Slide",
+							'square' => "(500x500) Front/Hotel image/Ambassador headshot",
+							'display' => "(460x250) Display",
+							'card' => "(375x405) Card",
+							'misc' => "Race map (No special treatment)"
 						]) !!}
 					</div>
 				</div>
