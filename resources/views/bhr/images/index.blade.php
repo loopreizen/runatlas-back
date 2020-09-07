@@ -1,8 +1,23 @@
-@extends('bhr.layouts.showview')
+@extends('bhr.layouts.tableview')
 
-@section('main')
+@section('title')
+	{{ ucfirst(__('Images for :entity', ['entity' => $lib->of->name])) }}
+@endsection
 
-    @dd($images);
+@section('table')
+	@bhrtable
+		@slot('thead')
+			<th>Name</th>
+			<th>Optimized_for</th>
+		@endslot
+
+		@foreach ($images as $image)
+			<tr>
+				<td>{{ $image->name }}</td>
+				<td>{{ $image->optimized_for }}</td>
+			</tr>
+		@endforeach
+	@endbhrtable
 
 	<ul id="items">
 		<li data-id="000-111-000">Item 1</li>

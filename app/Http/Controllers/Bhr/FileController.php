@@ -119,4 +119,15 @@ class FileController extends Controller
 
         return redirect()->route('bhr-files-home', $lib->uuid)->with('success', ucfirst(__('the file has been deleted')));
     }
+
+    public function dump(){
+        $files = File::where('optimized_for', 'slide')->orWhere('optimized_for', 'slider')->get();
+        foreach ($files as $file) {
+            if(is_null($file->library)){
+                continue;
+            }
+            print "$file->name: belongs to: ". $file->library->of->name;
+            print "<br>";
+        }
+    }
 }
