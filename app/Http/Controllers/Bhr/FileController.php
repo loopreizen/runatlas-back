@@ -122,12 +122,43 @@ class FileController extends Controller
 
     public function dump(){
         $files = File::where('optimized_for', 'slide')->orWhere('optimized_for', 'slider')->get();
+        print ('Total:' . $files->count(). "<br><br>");
         foreach ($files as $file) {
-            if(is_null($file->library)){
+            if(empty($file->library->of)){
                 continue;
             }
-            print "$file->name: belongs to: ". $file->library->of->name;
-            print "<br>";
+            switch ($file->library->model) {
+                case 'App\Arrangement':
+                    print("Arrangement image <br>");
+                    print($file->name . " - created at: $file->created_at <br>");
+                    print "<img src=\"/storage$file->path\"> <br>";
+                    print($file->path . "<br>");
+                    print($file->optimized_for . "<br>");
+                    print($file->library->key . "<br>");
+                    print($file->library->of->name . "<br>");
+
+                    // dd($file->library->of->distances);
+                    break;
+
+                case 'App\Destination':
+                    print("Destination image<br>");
+                    print($file->name . "<br>");
+                    print($file->path . "<br>");
+                    print($file->optimized_for . "<br>");
+                    print($file->library->key . "<br>");
+                    print($file->library->of->name . "<br>");
+                    break;
+
+                case 'App\ArrangementDistance':
+                    print("Arrangement Distance image<br>");
+                    print($file->name . "<br>");
+                    print($file->path . "<br>");
+                    print($file->optimized_for . "<br>");
+                    print($file->library->key . "<br>");
+                    print($file->library->of->name . "<br>");
+                    break;
+            }
+            print "<br><br>";
         }
     }
 }

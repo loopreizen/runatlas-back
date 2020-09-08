@@ -162,6 +162,11 @@ class Arrangement extends Model implements Searchable
 		return Carbon::parse($value)->format('d-m-Y H:i');
 	}
 
+	public function getEventDatetimeAttribute($value)
+	{
+		return Carbon::parse($value)->format('d-m-Y H:i');
+	}
+
 	public function getEventDateYmdAttribute($value)
 	{
 		return Carbon::parse($this->event_date)->format('Y-m-d');
