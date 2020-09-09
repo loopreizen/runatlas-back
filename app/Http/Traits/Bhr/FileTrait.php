@@ -129,9 +129,7 @@ trait FileTrait
     public function copyFile(File $fileToCopy, Library $libToCopyTo){
         $new_location = "/".strtolower(collect(explode('\\', $libToCopyTo->model))->last()) . "/$libToCopyTo->key";
 
-        dump($fileToCopy->name);
-
-        if(Storage::disk('public')->exists($new_location.'/'.$fileToCopy->name)){
+        if(Storage::disk('public')->exists($new_location.'/'. strtolower(collect(explode('\\', $fileToCopy->path))->last()))){
             print "$new_location/$fileToCopy->name already exists. Skipping...<br>";
             return;
         }
@@ -141,7 +139,14 @@ trait FileTrait
             return;
         }
 
-        Storage::disk('public')->copy($fileToCopy->path, $new_location.'/'.$fileToCopy->name);
+        $newFileUuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $fileToCopy->original_name . $fileToCopy->mime_type . $libToCopyTo->uuid)->toString();
+
+        if(File::find($newFileUuid)){
+            print "$fileToCopy->name already exists in database!<br>";
+            return;
+        }
+
+        Storage::disk('public')->copy($fileToCopy->path, $new_location.'/'. strtolower(collect(explode('\\', $fileToCopy->path))->last()));
         print "$new_location/$fileToCopy->name Copied!<br>";
 
         $nf = new File();
@@ -151,7 +156,7 @@ trait FileTrait
         $nf->cleanname = $fileToCopy->cleanname;
         $nf->category = $fileToCopy->category;
         $nf->optimized_for = $fileToCopy->optimized_for;
-        $nf->path = "$new_location/$fileToCopy->filename";
+        $nf->path = "$new_location/" . strtolower(collect(explode('\\', $fileToCopy->path))->last());
         $nf->original_name = $fileToCopy->original_name;
         $nf->mime_type = $fileToCopy->mime_type;
         $nf->size = $fileToCopy->size;
@@ -185,7 +190,7 @@ trait FileTrait
         $nf->cleanname = $fileToMove->cleanname;
         $nf->category = $fileToMove->category;
         $nf->optimized_for = $fileToMove->optimized_for;
-        $nf->path = "$new_location/$fileToMove->filename";
+        $nf->path = "$new_location/" . strtolower(collect(explode('\\', $fileToMove->path))->last());
         $nf->original_name = $fileToMove->original_name;
         $nf->mime_type = $fileToMove->mime_type;
         $nf->size = $fileToMove->size;
