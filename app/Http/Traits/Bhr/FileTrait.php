@@ -89,7 +89,7 @@ trait FileTrait
         }
     }
     
-    public function  copyFilesBetweenLibraries(Library $oldLibrary, Library $newLibrary){
+    public function copyFilesBetweenLibraries(Library $oldLibrary, Library $newLibrary){
         $new_location = "/" . strtolower(collect(explode('\\', $newLibrary->model))->last()) . "/$newLibrary->key";
 
         foreach($oldLibrary->files as $file){
@@ -128,8 +128,17 @@ trait FileTrait
 
     public function copyFile(File $fileToCopy, Library $libToCopyTo){
         $new_location = "/".strtolower(collect(explode('\\', $libToCopyTo->model))->last()) . "/$libToCopyTo->key";
-        if(Storage::disk('public')->exists($fileToCopy->path, $new_location.'/'.$fileToCopy->name)){
-            print "$new_location/$fileToCopy->name already exists. Skipping...";
+
+        dump($fileToCopy->name);
+
+        if(Storage::disk('public')->exists($new_location.'/'.$fileToCopy->name)){
+            print "$new_location/$fileToCopy->name already exists. Skipping...<br>";
+            return;
+        }
+
+        if(!Storage::disk('public')->exists($fileToCopy->path)){
+            print "$fileToCopy->name does not exist anymore.. <br>";
+            return;
         }
 
         Storage::disk('public')->copy($fileToCopy->path, $new_location.'/'.$fileToCopy->name);
@@ -154,7 +163,7 @@ trait FileTrait
             return "ERROR! FILE COULD NOT BE SAVED";
         }
 
-        print "Copied and saved!<br>";
+        return "Copied and saved!<br>";
 
     }
 
@@ -162,7 +171,8 @@ trait FileTrait
         $new_location = "/" . strtolower(collect(explode('\\', $libToCopyTo->model))->last()) . "/$libToCopyTo->key";
 
         if (Storage::disk('public')->exists($fileToMove->path, $new_location . '/' . $fileToMove->name)) {
-            print "$new_location/$fileToMove->name already exists. Skipping...";
+            print "$new_location/$fileToMove->name already exists. Skipping...<br>";
+            return;
         }
 
         Storage::disk('public')->move($fileToMove->path, $new_location . '/' . $fileToMove->name);
@@ -188,7 +198,7 @@ trait FileTrait
         }
 
         if(File::destroy($fileToMove->uuid) > 0){
-            print "File has been moved and saved!<br>";
+            return "File has been moved and saved!<br>";
         }
 
         

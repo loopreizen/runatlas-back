@@ -212,6 +212,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/', 'ImageController@index')->name('home');
 			Route::get('/set-images', 'ImageController@images')->name('images');
 			Route::get('/set-slider', 'ImageController@slider')->name('slider');
+			Route::get('/migrate-slides', 'ImageController@migrateSlides')->name('migrate-slides');
 			Route::put('/update-images', 'ImageController@updateImages')->name('update-images');
 			Route::put('/update-slider', 'ImageController@updateSlider')->name('update-slider');
 		});
