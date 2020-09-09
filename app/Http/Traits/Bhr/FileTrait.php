@@ -6,7 +6,6 @@ use App\File;
 use App\Library;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Intervention\Image\Facades\Image;
 use Ramsey\Uuid\Uuid;
 
@@ -90,10 +89,10 @@ trait FileTrait
         }
     }
     
-    public function copyFiles(Library $old, Library $new){
-        $new_location = "/" . strtolower(collect(explode('\\', $new->model))->last()) . "/$new->key";
+    public function  copyFilesBetweenLibraries(Library $oldLibrary, Library $newLibrary){
+        $new_location = "/" . strtolower(collect(explode('\\', $newLibrary->model))->last()) . "/$newLibrary->key";
 
-        foreach($old->files as $file){
+        foreach($oldLibrary->files as $file){
             $old_filename = strtolower(collect(explode('/', $file->path))->last());
 
             if (Storage::disk('public')->exists($new_location . '/' . $old_filename)) {
@@ -105,8 +104,8 @@ trait FileTrait
             print "$new_location/$old_filename Copied!<br>";
             # Save the file in database!
             $nf = new File();
-            $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $file->name . $file->mime_type . $new->uuid)->toString();
-            $nf->library_uuid = $new->uuid;
+            $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $file->original_name . $file->mime_type . $newLibrary->uuid)->toString();
+            $nf->library_uuid = $newLibrary->uuid;
             $nf->name = $file->name;
             $nf->cleanname = $file->cleanname;
             $nf->category = $file->category;
@@ -125,5 +124,73 @@ trait FileTrait
 
             print "Copied and saved!<br>";
         }
+    }
+
+    public function copyFile(File $fileToCopy, Library $libToCopyTo){
+        $new_location = "/".strtolower(collect(explode('\\', $libToCopyTo->model))->last()) . "/$libToCopyTo->key";
+        if(Storage::disk('public')->exists($fileToCopy->path, $new_location.'/'.$fileToCopy->name)){
+            print "$new_location/$fileToCopy->name already exists. Skipping...";
+        }
+
+        Storage::disk('public')->copy($fileToCopy->path, $new_location.'/'.$fileToCopy->name);
+        print "$new_location/$fileToCopy->name Copied!<br>";
+
+        $nf = new File();
+        $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $fileToCopy->original_name . $fileToCopy->mime_type . $libToCopyTo->uuid)->toString();
+        $nf->library_uuid = $libToCopyTo->uuid;
+        $nf->name = $fileToCopy->name;
+        $nf->cleanname = $fileToCopy->cleanname;
+        $nf->category = $fileToCopy->category;
+        $nf->optimized_for = $fileToCopy->optimized_for;
+        $nf->path = "$new_location/$fileToCopy->filename";
+        $nf->original_name = $fileToCopy->original_name;
+        $nf->mime_type = $fileToCopy->mime_type;
+        $nf->size = $fileToCopy->size;
+        $nf->description = $fileToCopy->description;
+
+        $saved = $nf->save();
+
+        if (!$saved){
+            return "ERROR! FILE COULD NOT BE SAVED";
+        }
+
+        print "Copied and saved!<br>";
+
+    }
+
+    public function moveFile(File $fileToMove, Library $libToCopyTo){
+        $new_location = "/" . strtolower(collect(explode('\\', $libToCopyTo->model))->last()) . "/$libToCopyTo->key";
+
+        if (Storage::disk('public')->exists($fileToMove->path, $new_location . '/' . $fileToMove->name)) {
+            print "$new_location/$fileToMove->name already exists. Skipping...";
+        }
+
+        Storage::disk('public')->move($fileToMove->path, $new_location . '/' . $fileToMove->name);
+        print "$new_location/$fileToMove->name Copied!<br>";
+
+        $nf = new File();
+        $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $fileToMove->original_name . $fileToMove->mime_type . $libToCopyTo->uuid)->toString();
+        $nf->library_uuid = $libToCopyTo->uuid;
+        $nf->name = $fileToMove->name;
+        $nf->cleanname = $fileToMove->cleanname;
+        $nf->category = $fileToMove->category;
+        $nf->optimized_for = $fileToMove->optimized_for;
+        $nf->path = "$new_location/$fileToMove->filename";
+        $nf->original_name = $fileToMove->original_name;
+        $nf->mime_type = $fileToMove->mime_type;
+        $nf->size = $fileToMove->size;
+        $nf->description = $fileToMove->description;
+
+        $saved = $nf->save();
+
+        if (!$saved) {
+            return "ERROR! FILE COULD NOT BE SAVED";
+        }
+
+        if(File::destroy($fileToMove->uuid) > 0){
+            print "File has been moved and saved!<br>";
+        }
+
+        
     }
 }

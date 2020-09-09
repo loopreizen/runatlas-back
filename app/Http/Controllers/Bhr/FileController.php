@@ -136,7 +136,14 @@ class FileController extends Controller
                     print($file->optimized_for . "<br>");
                     print($file->library->key . "<br>");
                     print($file->library->of->name . "<br>");
-
+                    print($file->library->of->destination->name . "<br>");
+                    foreach ($file->library->of->destination->arrangements as $relative){
+                        if($file->library->of->uuid === $relative->uuid){
+                            continue;
+                        }
+                        print "$relative->name:";
+                    }
+                    // dd($file->library->of->destination->arrangements);
                     // dd($file->library->of->distances);
                     break;
 
