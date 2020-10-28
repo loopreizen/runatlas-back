@@ -18,7 +18,10 @@ class Backend
         if (app()->environment('local')) {
             return $next($request);
         }
-        if ($request->ip() !== '185.37.22.2') {
+
+        if ($request->ip() == '143.178.44.168'){
+            return $next($request);
+        }elseif ($request->ip() !== '185.37.22.2') {
             return redirect()->route('exit');
         }
         return $next($request);

@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Bhr\FileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -199,11 +198,23 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::prefix('files')->name('files-')->group(function($lib){
 			Route::get('/', 'FileController@index')->name('home');
 			Route::get('/create', 'FileController@create')->name('create');
+			Route::get('/dump', 'FileController@dump')->name('dump');
 			Route::get('/edit/{file}', 'FileController@edit')->name('edit');
 			Route::get('/show/{file}', 'FileController@show')->name('show');
 			Route::post('/store', 'FileController@store')->name('store');
 			Route::put('/update/{file}', 'FileController@update')->name('update');
 			Route::delete('/destory/{file}', 'FileController@destroy')->name('destroy');
+			
+		});
+
+		#Images
+		Route::prefix('images')->name('images-')->group(function($lib){
+			Route::get('/', 'ImageController@index')->name('home');
+			Route::get('/set-images', 'ImageController@images')->name('images');
+			Route::get('/set-slider', 'ImageController@slider')->name('slider');
+			Route::get('/migrate-slides', 'ImageController@migrateSlides')->name('migrate-slides');
+			Route::put('/update-images', 'ImageController@updateImages')->name('update-images');
+			Route::put('/update-slider', 'ImageController@updateSlider')->name('update-slider');
 		});
 
 	});

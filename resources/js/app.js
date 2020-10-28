@@ -14,6 +14,9 @@ global.Readmore = Readmore;
 
 import Glide from '@glidejs/glide'
 global.Glide = Glide;
+
+import Sortable from 'sortablejs';
+global.Sortable = Sortable;
 // const Glide = require('./@glidejs/glide');
 
 /**

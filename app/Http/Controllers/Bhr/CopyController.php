@@ -113,7 +113,7 @@ class CopyController extends Controller
             $new_lib = Library::find($a->library_uuid);
             $old_lib = Library::where('model', $a->old_model)->where('key', $a->old_id)->first();
 
-            $this->copyFiles($old_lib, $new_lib);
+            $this-> copyFilesBetweenLibraries($old_lib, $new_lib);
 
         }
     }

@@ -43,11 +43,11 @@ class BackendServiceProvider extends ServiceProvider
         Blade::include('bhr.components.textarea');
         Blade::include('bhr.components.submit');
 */
-        Blade::component('bhr.components.table', 'bhrtable');
-        Blade::component('bhr.components.hidden', 'hidden');
+        Blade::aliasComponent('bhr.components.table', 'bhrtable');
+        Blade::aliasComponent('bhr.components.hidden', 'hidden');
 
         // Template Components
-        Blade::component('components.trip-card', 'tripcard');
+        Blade::aliasComponent('components.trip-card', 'tripcard');
 
         /* Form Section */
         Form::component('inputWithIcon', 'components.form.input-with-icon', ['type', 'name', 'label', 'required' => false, 'icon' => 'globe', 'value', 'attributes' => []]);

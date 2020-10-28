@@ -30,14 +30,14 @@ class AppServiceProvider extends ServiceProvider
         View::composer('site.layouts.partials.left-filter','App\Http\View\Composers\Site\LeftFilterComposer');
 
         // Defining a component
-        // Blade::component('component.alert', 'alert');
-        Blade::component('components.stars', 'stars');
-        Blade::component('components.icon', 'icon');
+        // Blade::aliasComponent('component.alert', 'alert');
+        Blade::aliasComponent('components.stars', 'stars');
+        Blade::aliasComponent('components.icon', 'icon');
 
         // Template Components
-        Blade::component('components.trip-card', 'tripcard');
-        Blade::component('components.mobile-only', 'mobile');
-        Blade::component('components.desktop-only', 'desktop');
+        Blade::aliasComponent('components.trip-card', 'tripcard');
+        Blade::aliasComponent('components.mobile-only', 'mobile');
+        Blade::aliasComponent('components.desktop-only', 'desktop');
 
         // Blade Directive
         Blade::directive('icon', function ($icon) {

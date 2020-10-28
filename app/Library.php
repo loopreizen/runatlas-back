@@ -18,4 +18,9 @@ class Library extends Model
 	{
 		return $this->hasMany('App\File');
 	}
+
+	public function images()
+	{
+		return $this->hasMany('App\File')->where('category', 'img');
+	}
 }
