@@ -88,8 +88,8 @@ class ArrangementController extends Controller
         $arrangement->bookable_from_date = $request->bookable_from_date;
         $arrangement->bookable_till_date = $request->bookable_till_date;
         $arrangement->event_date = Carbon::parse($request->event_date);
-        $arrangement->event_time = Carbon::parse($request->event_time);
-        $arrangement->time_limit = Carbon::parse($request->time_limit);
+        $arrangement->event_time = Carbon::parse($request->event_time)->format("H:i");
+        $arrangement->time_limit = Carbon::parse($request->time_limit)->format("H:i");
         $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
 
@@ -176,8 +176,8 @@ class ArrangementController extends Controller
         $arrangement->bookable_from_date = $request->bookable_from_date;
         $arrangement->bookable_till_date = $request->bookable_till_date;
         $arrangement->event_date = Carbon::parse($request->event_date);
-        $arrangement->event_time = Carbon::parse($request->event_time);
-        $arrangement->time_limit = Carbon::parse($request->time_limit);
+        $arrangement->event_time = Carbon::parse($request->event_time)->format("H:i");
+        $arrangement->time_limit = Carbon::parse($request->time_limit)->format("H:i");
         $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
 
@@ -287,8 +287,8 @@ class ArrangementController extends Controller
         $copy->bookable_from_date = $request->bookable_from_date;
         $copy->bookable_till_date = $request->bookable_till_date;
         $copy->event_date = Carbon::parse($request->event_date);
-        $copy->event_time = Carbon::parse($request->event_time);
-        $copy->time_limit = Carbon::parse($request->time_limit);
+        $copy->event_time = Carbon::parse($request->event_time)->format("H:i");
+        $copy->time_limit = Carbon::parse($request->time_limit)->format("H:i");
         $copy->deadline = $request->bookable_till_date;
         $copy->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
 
