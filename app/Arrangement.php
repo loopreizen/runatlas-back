@@ -177,11 +177,6 @@ class Arrangement extends Model implements Searchable
 		return Carbon::parse($this->event_date)->format('d-m-Y');
 	}
 
-	public function getEventTimeAttribute()
-	{
-		return Carbon::parse($this->event_date)->format('H:i');
-	}
-
 	public function getDeadlineAttribute($value)
 	{
 		return Carbon::parse($value)->format('d-m-Y');
@@ -253,6 +248,10 @@ class Arrangement extends Model implements Searchable
 	public function formCoursemapAttribute()
 	{
 		return $this->images->coursemap ?? null;
+	}
+
+	public function formEventTimeAttribute(){
+		return $this->event_time;
 	}
 
 	/**
