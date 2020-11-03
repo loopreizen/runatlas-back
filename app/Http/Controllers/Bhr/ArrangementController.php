@@ -41,7 +41,7 @@ class ArrangementController extends Controller
         $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
         $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
 
-        if ($destination->isEmpty()) {
+        if ($destinations->isEmpty()) {
             return "No Destinations Found";
             die();
         }
