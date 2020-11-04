@@ -15,7 +15,8 @@ class MediaController extends Controller
      */
     public function index()
     {
-        return view('media.index');
+        $models = ["Arrangement", "Destinations", "Hotel", "Airports"];
+        return view('media.index', compact('models'));
     }
 
     /**
