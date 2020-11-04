@@ -219,6 +219,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 
 	});
 
+	#Media routes
+	Route::prefix('media')->name('media-')->group(function(){
+		Route::get('/', 'MediaController@index')->name('index');
+	});
+
 });
 
 /*
