@@ -1,8 +1,8 @@
 <ul class="vertical menu accordion-menu" data-accordion-menu>
   <li class="menu-text">Tools</li>
   <li>
-    <a href="{{ route('bhr-media-index') }}">
-      @icon('b-media') <span class="app-dashboard-sidebar-text">Media</span></a>
+    <a href="{{ route('bhr-media-home') }}">
+      @icon('b-folder') <span class="app-dashboard-sidebar-text">Media</span></a>
   </li>
   <li class="section-end"><a href="{{ route('bhr-webprofiles-home') }}">
     @icon('b-book-library') <span class="app-dashboard-sidebar-text">Web Profiles</span>

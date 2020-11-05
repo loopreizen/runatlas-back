@@ -5,9 +5,17 @@ namespace App\Http\Controllers\Bhr;
 use App\Media;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Exception;
 
 class MediaController extends Controller
 {
+    protected $models;
+
+    public function __construct()
+    {
+        $this->models = ["arrangement", "destinations", "hotel", "airports"];
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -15,7 +23,7 @@ class MediaController extends Controller
      */
     public function index()
     {
-        $models = ["Arrangement", "Destinations", "Hotel", "Airports"];
+        $models = $this->models;
         return view('media.index', compact('models'));
     }
 
@@ -24,9 +32,15 @@ class MediaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
+        $model = $request->model;
+
+        if (!in_array($model, $this->models)) {
+            throw new Exception("No valid model has been picked.");
+        }
+
+        return view('media.form', compact('model'));
     }
 
     /**

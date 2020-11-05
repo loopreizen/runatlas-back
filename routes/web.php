@@ -221,7 +221,9 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 
 	#Media routes
 	Route::prefix('media')->name('media-')->group(function(){
-		Route::get('/', 'MediaController@index')->name('index');
+		Route::get('/', 'MediaController@index')->name('home');
+		Route::get('/create', 'MediaController@create')->name('create');
+		Route::post('/store', 'MediaController@store')->name('store');
 	});
 
 });

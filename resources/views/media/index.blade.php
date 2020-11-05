@@ -14,7 +14,7 @@
     @foreach ($models as $model)
         <div class="cell">
             <div class="callout">
-                <h5>{{ $model }}</h5>                
+                <h5>{{ ucfirst($model) }}</h5>                
                 <ul class="menu vertical">
                     <li><a href="#" class="">@icon('b-picture') Headers</a></li>
                     <li><a href="#" class="">@icon('b-id-badge') Cards</a></li>
@@ -24,7 +24,7 @@
                 </ul>
                 <hr>
                 <ul class="menu vertical">
-                    <a href="#" class="text success">@icon('b-plus') Upload file</a>
+                    <a href="{{ route('bhr-media-create', ['model' => $model]) }}" class="text success">@icon('b-plus') Upload file</a>
                 </ul>
             </div>
         </div>

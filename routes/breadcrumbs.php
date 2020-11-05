@@ -14,7 +14,10 @@
     | Dashboard Home
     | -------------------------------------------------------------------------
     */
-    Breadcrumbs::for('bhr-home', function($trail){
+
+use DaveJamesMiller\Breadcrumbs\Facades\Breadcrumbs;
+
+Breadcrumbs::for('bhr-home', function($trail){
     	$trail->push(strtoupper(__('dashboard')), route('bhr-home'));
     });
 
@@ -331,3 +334,19 @@
         $trail->parent('bhr-ambassadors-show', $ambassador);
         $trail->push(ucfirst(__('edit')), route('bhr-ambassadors-edit', [$ambassador->webprofile->uuid, $ambassador->uuid]));
     });
+
+    /**
+        | -------------------------------------------------------------------------
+        | Media
+        | -------------------------------------------------------------------------
+    */
+    Breadcrumbs::for('bhr-media-home', function($trail){
+        $trail->parent('bhr-home');
+        $trail->push(Str::title(__('media')), route('bhr-media-home'));
+    });
+
+    Breadcrumbs::for('bhr-media-create', function ($trail) {
+        $trail->parent('bhr-media-home');
+        $trail->push(Str::title(__('create')), route('bhr-media-create'));
+    });
+
