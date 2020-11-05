@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers\Bhr;
 
-use App\Media;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Repositories\Eloquent\MediaRepository;
 use Exception;
 
 class MediaController extends Controller
 {
     protected $models;
+    protected $mediaRepository;
 
-    public function __construct()
+    public function __construct(MediaRepository $mediaRepository)
     {
+        $this->mediaRepository = $mediaRepository;
         $this->models = ["arrangement", "destinations", "hotel", "airports"];
     }
 
