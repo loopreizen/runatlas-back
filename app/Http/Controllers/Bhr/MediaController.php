@@ -2,10 +2,16 @@
 
 namespace App\Http\Controllers\Bhr;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use App\Repositories\Eloquent\MediaRepository;
+use App\Media;
 use Exception;
+use Hashids\Hashids;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Enum\MediaCategoryEnum;
+use App\Http\Controllers\Controller;
+use Intervention\Image\Facades\Image;
+use Illuminate\Support\Facades\Storage;
+use App\Repositories\Eloquent\MediaRepository;
 
 class MediaController extends Controller
 {
@@ -15,7 +21,7 @@ class MediaController extends Controller
     public function __construct(MediaRepository $mediaRepository)
     {
         $this->mediaRepository = $mediaRepository;
-        $this->models = ["arrangement", "destinations", "hotel", "airports"];
+        $this->models = ["arrangement", "destination", "hotel", "airport"];
     }
 
     /**
@@ -53,7 +59,102 @@ class MediaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'file' => 'max:5120|required',
+            'name' => 'required',
+        ]);
+
+        $id = Str::random(10);
+
+        $ext = $request->file->getClientOriginalExtension();
+        $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.$ext";
+        $path = "/" . Str::plural($request->model) . "/" . Str::plural($request->preset);
+
+        if($request->type === 'document'){
+            Storage::disk('documents')->putFileAs($path, $request->file, $filename);
+        }else{
+            switch($request->preset)
+            {
+                case 'header':
+                    $img = Image::make($request->file)
+                        ->fit(1920, 500, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'teaser':
+                    $img = Image::make($request->file)
+                        ->fit(1080, 300, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'slide':
+                    $img = Image::make($request->file)
+                        ->fit(770, 385, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'square':
+                    $img = Image::make($request->file)
+                        ->fit(500, 500, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'splash-v':
+                    $img = Image::make($request->file)
+                        ->fit(300, 500, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'splash-h':
+                    $img = Image::make($request->file)
+                        ->fit(500, 300, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'display':
+                    $img = Image::make($request->file)
+                        ->fit(460, 250, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                case 'card':
+                    $img = Image::make($request->file)
+                        ->fit(375, 405, function ($contraint) {
+                            $contraint->aspectRatio();
+                        });
+                    break;
+
+                default:
+                    $img = Image::make($request->file);
+                    break;
+            }
+
+            Storage::disk('media')->put("$path/$filename", (string) $img->encode());
+        }
+
+        $media = new Media();
+        $media->id = $id;
+        $media->name = $request->name;
+        $media->cleanname = Str::slug($request->name);
+        $media->type = $request->type;
+        $media->model = $request->model;
+        $media->category = $request->preset;
+        $media->path = "$path/$filename";
+        $media->original_name = $request->file->getClientOriginalName();
+        $media->mime_type =  $request->file->getMimeType();
+        $media->size = $request->file->getSize();
+        $media->alt_text = $request->alt_text;
+
+        $media->save();
+
+        return redirect()->route('bhr-media-show', [$media->id]);
     }
 
     /**
@@ -64,7 +165,7 @@ class MediaController extends Controller
      */
     public function show(Media $media)
     {
-        //
+        return view('media.show', compact('media'));
     }
 
     /**

@@ -21,7 +21,7 @@ class CreateMediaTable extends Migration
             $table->string('cleanname')->nullable();
             $table->enum('type', ['image', 'document'])->default('image');
             $table->string('model')->nullable();
-            $table->string('category')->nullable();
+            $table->string('preset')->nullable();
 
             $table->string('path')->nullable();
 
@@ -29,6 +29,7 @@ class CreateMediaTable extends Migration
             $table->string('mime_type')->nullable();
             $table->string('size')->nullable();
             $table->string('alt_text')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

@@ -15,7 +15,8 @@
 @endsection
 
 @section('form')
-    {!! Form::open(['route' => ['bhr-media-store'], 'method' => 'POST']) !!}
+    {!! Form::open(['route' => ['bhr-media-store'], 'method' => 'POST', 'files' => true]) !!}
+    {!! Form::hidden('model', request()->model) !!}
     <div class="grid-x grid-padding-x">
         <div class="cell large-6">
             <fieldset class="fieldset">
@@ -34,8 +35,8 @@
                                 ]) !!}
                             </div>
                             <div class="cell auto">
-                                {!! Form::label('category', ucfirst(__('select the optimization (img only)'))) !!}
-                                {!! Form::select('category', [
+                                {!! Form::label('preset', ucfirst(__('select the optimization (img only)'))) !!}
+                                {!! Form::select('preset', [
                                     null => "Select an optimization..",
                                     'header' => "(1920x500) Header",
                                     'teaser' => "(1080x300) Teaser",
