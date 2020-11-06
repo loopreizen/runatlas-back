@@ -1,22 +1,29 @@
 @extends('bhr.layouts.formview')
 
-@extends('bhr.layouts.formview')
-
 @section('title')
+    @isset($media)
+    {{	ucfirst(__('edit :name', ['name' => $media->name])) }}
+    @else
     {{	ucfirst(__('new media for :model', ['model' => $model])) }}
+    @endisset
 @endsection
 
 @section('breadcrumbs')
-	@isset ($arrangement)
-		{{ Breadcrumbs::render('bhr-media-edit', $media) }}
+	@isset ($media)
+		{{-- {{ Breadcrumbs::render('bhr-media-edit', $media) }} --}}
     @else
         {{ Breadcrumbs::render('bhr-media-create') }}
 	@endisset
 @endsection
 
 @section('form')
+    @isset($media)
+    {!! Form::model($media, ['route' => ['bhr-media-update', $media->id], 'method' => 'PUT', 'files' => true]) !!}
+    @else
     {!! Form::open(['route' => ['bhr-media-store'], 'method' => 'POST', 'files' => true]) !!}
     {!! Form::hidden('model', request()->model) !!}
+    @endisset
+
     <div class="grid-x grid-padding-x">
         <div class="cell large-6">
             <fieldset class="fieldset">

@@ -11,6 +11,8 @@ class Media extends Model implements Searchable
 {
     use SoftDeletes;
     
+    protected $fillable = ['name', 'cleanname', 'type', 'category', 'alt_text'];
+
     /**
      * The "booting" method of the model.
      *

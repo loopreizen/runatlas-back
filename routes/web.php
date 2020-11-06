@@ -224,7 +224,10 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::get('/', 'MediaController@index')->name('home');
 		Route::get('/create', 'MediaController@create')->name('create');
 		Route::post('/store', 'MediaController@store')->name('store');
-
+		Route::get('/edit/{media}', 'MediaController@edit')->name('edit');
+		Route::put('/update/{media}', 'MediaController@update')->name('update');
+		
+		Route::get('/{model}/{preset}', 'MediaController@list')->name('list');
 		Route::get('/{media}', 'MediaController@show')->name('show');
 	});
 
