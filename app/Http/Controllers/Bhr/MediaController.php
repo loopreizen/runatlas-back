@@ -21,7 +21,7 @@ class MediaController extends Controller
     public function __construct(MediaRepository $mediaRepository)
     {
         $this->mediaRepository = $mediaRepository;
-        $this->models = ["arrangement", "destination", "hotel", "airport"];
+        $this->models = ["arrangement", "destination", "hotel"];
     }
 
     /**
@@ -301,13 +301,15 @@ class MediaController extends Controller
      * @param  \App\Media  $media
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Media $media)
+    public function destroy(Request $request)
     {
+        $media = $this->mediaRepository->findOrFail($request->media);
+
         $model = $media->model;
         $preset = $media->preset;
 
         $media->delete();
 
-        return redirect()->routes('bhr-media-list', [$model, $preset])->with("Deleted successfully");
+        return redirect()->route('bhr-media-list', [$model, $preset])->with("Deleted successfully");
     }
 }
