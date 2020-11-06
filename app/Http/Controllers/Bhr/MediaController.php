@@ -145,7 +145,7 @@ class MediaController extends Controller
         $media->cleanname = Str::slug($request->name);
         $media->type = $request->type;
         $media->model = $request->model;
-        $media->category = $request->preset;
+        $media->preset = $request->preset;
         $media->path = "$path/$filename";
         $media->original_name = $request->file->getClientOriginalName();
         $media->mime_type =  $request->file->getMimeType();
