@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Media;
 use App\Library;
 use App\Distance;
 use Carbon\Carbon;
 use App\Arrangement;
 use App\Destination;
 use Ramsey\Uuid\Uuid;
-use Carbon\CarbonPeriod;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Traits\Bhr\FileTrait;
@@ -145,15 +145,33 @@ class ArrangementController extends Controller
             $dis_selection[$dis->uuid] = $dis->name;
         }
 
-        $selection[] = 'Select an image..';
-        foreach ($arrangement->files as $file) {
-            $selection[$file->path] = $file->description;
+        $headers[] = "Select a header...";
+        foreach (Media::where('model', 'arrangement')->headers() as $header) {
+            $headers[$header->path] = $header->name;
         }
 
-        if (request('old')) {
-            return view('bhr.arrangements.old-form', compact('wp', 'des_selection', 'arrangement', 'selection', 'd'));
+        $squares[] = "Select a square...";
+        foreach (Media::where('model', 'arrangement')->squares() as $square) {
+            $squares[$square->path] = $square->name;
         }
-        return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 'selection', 'd', 'l'));
+
+        $cards[] = "Select a card...";
+        foreach (Media::where('model', 'arrangement')->cards() as $card) {
+            $cards[$card->path] = $card->name;
+        }
+
+        $maps[] = "Select a map...";
+        foreach (Media::where('model', 'arrangement')->maps() as $map) {
+            $map[$map->path] = $map->name;
+        }
+
+        $selection[] = 'Select an image...';
+        // foreach ($media as $file) {
+        //     $selection[$file->path] = $file->name;
+        // }
+
+        return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 
+                                                     'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)
