@@ -4,24 +4,34 @@ namespace App\Http\Controllers\Bhr;
 
 use App\Media;
 use Exception;
-use Hashids\Hashids;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
-use App\Enum\MediaCategoryEnum;
 use App\Http\Controllers\Controller;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use App\Repositories\Eloquent\MediaRepository;
+use App\Traits\PrepareImages;
 
 class MediaController extends Controller
 {
+
+    use PrepareImages;
+
     protected $models;
     protected $mediaRepository;
 
     public function __construct(MediaRepository $mediaRepository)
     {
         $this->mediaRepository = $mediaRepository;
-        $this->models = ["arrangement", "destination", "hotel"];
+        $this->models = ["arrangement" => [
+            "header", "card", "front", "maps", "slide"
+        ], 
+        "destination" => [
+            "header", "card", "slide"
+        ], 
+        "hotel" => [
+            "front"
+        ]];
     }
 
     /**
@@ -44,7 +54,7 @@ class MediaController extends Controller
     {
         $model = $request->model;
 
-        if (!in_array($model, $this->models)) {
+        if (!array_key_exists($model, $this->models)) {
             throw new Exception("No valid model has been picked.");
         }
 
@@ -73,69 +83,7 @@ class MediaController extends Controller
         if($request->type === 'document'){
             Storage::disk('documents')->putFileAs($path, $request->file, $filename);
         }else{
-            switch($request->preset)
-            {
-                case 'header':
-                    $img = Image::make($request->file)
-                        ->fit(1920, 500, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'teaser':
-                    $img = Image::make($request->file)
-                        ->fit(1080, 300, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'slide':
-                    $img = Image::make($request->file)
-                        ->fit(770, 385, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'square':
-                    $img = Image::make($request->file)
-                        ->fit(500, 500, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'splash-v':
-                    $img = Image::make($request->file)
-                        ->fit(300, 500, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'splash-h':
-                    $img = Image::make($request->file)
-                        ->fit(500, 300, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'display':
-                    $img = Image::make($request->file)
-                        ->fit(460, 250, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'card':
-                    $img = Image::make($request->file)
-                        ->fit(375, 405, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                default:
-                    $img = Image::make($request->file);
-                    break;
-            }
-
+            $img = $this->prepareImage($request->file, $request->preset);
             Storage::disk('media')->put("$path/$filename", (string) $img->encode());
         }
 
@@ -220,68 +168,7 @@ class MediaController extends Controller
         if ($request->type === 'document') {
             Storage::disk('documents')->putFileAs($path, $request->file, $filename);
         } else {
-            switch ($request->preset) {
-                case 'header':
-                    $img = Image::make($request->file)
-                        ->fit(1920, 500, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'teaser':
-                    $img = Image::make($request->file)
-                        ->fit(1080, 300, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'slide':
-                    $img = Image::make($request->file)
-                        ->fit(770, 385, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'square':
-                    $img = Image::make($request->file)
-                        ->fit(500, 500, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'splash-v':
-                    $img = Image::make($request->file)
-                        ->fit(300, 500, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'splash-h':
-                    $img = Image::make($request->file)
-                        ->fit(500, 300, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'display':
-                    $img = Image::make($request->file)
-                        ->fit(460, 250, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                case 'card':
-                    $img = Image::make($request->file)
-                        ->fit(375, 405, function ($contraint) {
-                            $contraint->aspectRatio();
-                        });
-                    break;
-
-                default:
-                    $img = Image::make($request->file);
-                    break;
-            }
-
+            $img = $this->prepareImage($request->file, $request->preset);
             Storage::disk('media')->put("$path/$filename", (string) $img->encode());
         }
 
