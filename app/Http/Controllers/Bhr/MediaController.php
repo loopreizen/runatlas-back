@@ -7,7 +7,6 @@ use Exception;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use App\Repositories\Eloquent\MediaRepository;
 use App\Traits\PrepareImages;
@@ -24,13 +23,13 @@ class MediaController extends Controller
     {
         $this->mediaRepository = $mediaRepository;
         $this->models = ["arrangement" => [
-            "header", "card", "front", "maps", "slide"
+            "header", "card", "square", "maps", "slide"
         ], 
         "destination" => [
             "header", "card", "slide"
         ], 
         "hotel" => [
-            "front"
+            "square"
         ]];
     }
 
@@ -58,7 +57,8 @@ class MediaController extends Controller
             throw new Exception("No valid model has been picked.");
         }
 
-        return view('media.form', compact('model'));
+        $options = $this->models[$model];
+        return view('media.form', compact('model', 'options'));
     }
 
     /**

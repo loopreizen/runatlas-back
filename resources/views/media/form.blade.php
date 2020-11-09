@@ -42,7 +42,7 @@
                                 ]) !!}
                             </div>
                             <div class="cell auto">
-                                {!! Form::label('preset', ucfirst(__('select the optimization (img only)'))) !!}
+                                {!! Form::label('preset', ucfirst(__('preset (img only)'))) !!}
                                 {!! Form::select('preset', [
                                     null => "Select an optimization..",
                                     'header' => "(1920x500) Header",
