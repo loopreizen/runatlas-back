@@ -14,7 +14,7 @@
         @slot('thead')
         <th>Name</th>
         <th>Alternatieve text</th>
-        <th><a href="{{ route('bhr-media-create', [$model, $preset]) }}" class="button clear success">@icon('b-plus') Add</a></th>
+        <th><a href="{{ route('bhr-media-create', ['model' => $model, 'preset' => $preset]) }}" class="button clear success">@icon('b-plus') Add</a></th>
         @endslot
 
         @foreach ($media as $item)
