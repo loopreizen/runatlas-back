@@ -169,12 +169,12 @@
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('header')) }}
-						{!! Form::select('images[header]', $headers, $arrangement->images->display ?? null) !!}
+						{!! Form::select('images[header]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('square')) }}
-						{!! Form::select('images[square]', $squares, $package->images->front ?? null) !!}
+						{!! Form::select('images[square]', $squares, $package->images->front ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
@@ -264,7 +264,7 @@
         theme: 'snow',
         modules: {
             toolbar: {
-                container: toolbarOptions,
+                container: toolbarOpts,
                 handlers: {
                     image: imageHandler
                 }
@@ -278,6 +278,10 @@
         if(value){
             this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
         }
-    }
+	}
+	
+	$('.select2').select2({
+		placeholder: "Select an option...",
+	});
 </script>
 @endpush
