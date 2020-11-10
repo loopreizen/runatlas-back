@@ -52,13 +52,14 @@ class MediaController extends Controller
     public function create(Request $request)
     {
         $model = $request->model;
+        $preset = $request->preset;
 
         if (!array_key_exists($model, $this->models)) {
             throw new Exception("No valid model has been picked.");
         }
 
         $options = $this->models[$model];
-        return view('media.form', compact('model', 'options'));
+        return view('media.form', compact('model', 'preset', 'options'));
     }
 
     /**

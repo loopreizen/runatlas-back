@@ -15,6 +15,8 @@
 | -------------------------------------------------------------------------
 */
 
+use App\Media;
+use Illuminate\Support\Str;
 use DaveJamesMiller\Breadcrumbs\Facades\Breadcrumbs;
 
 Breadcrumbs::for('bhr-home', function($trail){
@@ -350,8 +352,13 @@ Breadcrumbs::for('bhr-media-list', function ($trail, $model, $preset) {
     $trail->push(Str::title(__('list')), route('bhr-media-list', [$model, $preset]));
 });
 
-Breadcrumbs::for('bhr-media-create', function ($trail) {
-    $trail->parent('bhr-media-home');
+Breadcrumbs::for('bhr-media-create', function ($trail, $model, $preset) {
+    $trail->parent('bhr-media-list', $model, $preset);
     $trail->push(Str::title(__('create')), route('bhr-media-create'));
+});
+
+Breadcrumbs::for('bhr-media-edit', function ($trail, Media $media) {
+    $trail->parent('bhr-media-list', $media->model, $media->preset);
+    $trail->push(Str::title(__('edit')), route('bhr-media-edit', $media->id));
 });
 
