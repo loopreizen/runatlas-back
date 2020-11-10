@@ -166,7 +166,7 @@
 				</div>
 				<h5>Arrangement images</h5>
 				
-				<div class="grid-x grid-padding-x">
+				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('header')) }}
 						{!! Form::select('images[header]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
@@ -179,7 +179,7 @@
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
-						{!! Form::select('images[card]', $cards, $package->images->card ?? null) !!}
+						{!! Form::select('images[spotlight-card]', $cards, $package->images->card ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 				</div>		
