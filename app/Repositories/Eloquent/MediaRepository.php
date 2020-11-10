@@ -36,8 +36,13 @@ class MediaRepository extends BaseRepository implements MediaRepositoryInterface
         return $this->model->findOrFail($id);
     }
 
-    public function featchImageList($model, $preset){
+    public function fetchImageList($model, $preset){
         return $this->model->where('model', $model)->where('preset', $preset)->get();
+    }
+
+    public function fetchAllImages($model)
+    {
+        return $this->model->where('model', $model)->get();
     }
 
     public function update(array $input): Model

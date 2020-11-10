@@ -23,10 +23,10 @@ class MediaController extends Controller
     {
         $this->mediaRepository = $mediaRepository;
         $this->models = ["arrangement" => [
-            "header", "card", "square", "maps", "slide"
+            "header", "spotlight-card", "square", "maps", "slide"
         ], 
         "destination" => [
-            "header", "card", "slide"
+            "header", "display-card", "slide"
         ], 
         "hotel" => [
             "square"
@@ -113,7 +113,7 @@ class MediaController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function list($model, $preset){
-        $media = $this->mediaRepository->featchImageList($model, $preset);
+        $media = $this->mediaRepository->fetchImageList($model, $preset);
 
         return view('media.list', compact('media', 'model', 'preset'));
     }
