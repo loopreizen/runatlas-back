@@ -4,6 +4,8 @@
 /public/media
 /public/documents
 /storage/*.key
+/storage/media
+/storage/documents
 /vendor
 .env
 .env.backup
