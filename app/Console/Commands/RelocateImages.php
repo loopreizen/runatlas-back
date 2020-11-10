@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Media;
+use Exception;
 use App\Library;
 use Illuminate\Support\Str;
 use Illuminate\Console\Command;
@@ -52,58 +54,92 @@ class RelocateImages extends Command
             
             foreach($lib->files as $file){
                 $model = Str::plural(strtolower(collect(explode('\\', $lib->model))->last()));
+
+                if ($file->category === 'doc')
+                {
+                    echo "Found file is a document! Not doing anything with it for now!\n";
+                    continue;
+                }
+
                 switch ($file->optimized_for) {
                     case 'header':
-                        $preset = Str::plural("header");
+                        $presets = Str::plural("header");
+                        $preset = "header";
                         break;
 
                     case 'square':
                     case 'hotel':
-                        $preset = Str::plural("square");
+                        $presets = Str::plural("square");
+                        $preset = "square";
                         break;
                     
                     case 'display':
-                        $preset = Str::plural("display-card");
+                        $presets = Str::plural("display-card");
+                        $preset = "display-card";
                         break;
 
                     case 'card':
                     case 'card_image':
-                        $preset = Str::plural("spotlight-card");
+                        $presets = Str::plural("spotlight-card");
+                        $preset = "spotlight-card";
                         break;
 
                     case 'slider':
                     case 'slide':
-                        $preset = Str::plural("slide");
+                        $presets = Str::plural("slide");
+                        $preset = "slide";
                         break;
 
                     default:
+                        $presets = Str::plural("$file->optimized_for");
                         $preset = $file->optimized_for;
                         break;
                 }
 
                 if(!Storage::disk('public')->exists($file->path))
                 {
-                    echo "File not found... Skipping!";
+                    echo "File not found... Skipping! \n";
                     continue;
                 }
 
-                $new_path = "/$model/$preset/";
+                $new_path = "/$model/$presets/";
                 $stream = Storage::disk('public')->readStream($file->path);
+
                 if(Storage::disk('media')->exists("$new_path" . strtolower(collect(explode('/', $file->path))->last())))
                 {
-                    echo "File already copied... moving on!";
+                    echo "File already copied... moving on! \n";
                     continue;
                 }
 
-                echo "cloning /storage/app/public$file->path to $new_path \n";
+                echo "cloning /storage/app/public$file->path to $new_path... \n";
                 Storage::disk('media')->writeStream("$new_path" . strtolower(collect(explode('/', $file->path))->last()), $stream);
-                
+
+                $id = Str::random(10);
+
+                $media = new Media();
+                $media->id = $id;
+                $media->name = $file->name;
+                $media->cleanname = $file->cleanname;
+                $media->type = $file->category === 'doc' ? 'document' : 'image';
+                $media->model = $model;
+                $media->preset = $preset;
+                $media->path = $new_path . strtolower(collect(explode('/', $file->path))->last());
+                $media->original_name = $file->original_name;
+                $media->mime_type = $file->mime_type;
+                $media->size = $file->size;
+                $media->alt_text = $file->description;
+
+                $saved = $media->save();
+                if(!$saved){
+                    echo "Saving failed for some reason... \n";
+                    throw new Exception('SAVE FAILED');
+                    die();
+                }
+
+                echo "$id : $file->name has been saved succesfully! \n\n";
 
             }
         }
-        //TODO: Fetch all libraries
-        //TODO: Fetch the files associated with them
-        //TODO: Relocate them to their new homes
 
         return 0;
     }
