@@ -10,13 +10,14 @@
 
 @section('breadcrumbs')
 	@isset ($media)
-		{{-- {{ Breadcrumbs::render('bhr-media-edit', $media) }} --}}
+		{{ Breadcrumbs::render('bhr-media-edit', $media) }}
     @else
-        {{ Breadcrumbs::render('bhr-media-create') }}
+        {{ Breadcrumbs::render('bhr-media-create', $model, $preset) }}
 	@endisset
 @endsection
 
 @section('form')
+    <a href="{{ url()->previous() }}" class="button secondary">@icon('b-arrow-left') Terug</a>
     @isset($media)
     {!! Form::model($media, ['route' => ['bhr-media-update', $media->id], 'method' => 'PUT', 'files' => true]) !!}
     @else
