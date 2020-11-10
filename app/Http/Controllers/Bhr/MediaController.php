@@ -23,7 +23,7 @@ class MediaController extends Controller
     {
         $this->mediaRepository = $mediaRepository;
         $this->models = ["arrangement" => [
-            "header", "spotlight-card", "square", "maps", "slide"
+            "header", "slide", "spotlight-card", "square", "map"
         ], 
         "destination" => [
             "header", "display-card", "slide"
@@ -31,6 +31,15 @@ class MediaController extends Controller
         "hotel" => [
             "square"
         ]];
+
+        $this->presets = [
+            'header' => "(1920x500) Header",
+            'slide' => "(770x385) Slide",
+            'square' => "(500x500) Square",
+            'display-card' => "(460x250) Display Card",
+            'spotlight-card' => "(375x405) Spotlight Card",
+            'map' => "Race map (No special treatment)",
+        ];
     }
 
     /**
@@ -58,8 +67,12 @@ class MediaController extends Controller
             throw new Exception("No valid model has been picked.");
         }
 
+        foreach ($this->models[$model] as $preset_option){
+            $preset_options[$preset_option] = $this->presets[$preset_option];
+        }
+
         $options = $this->models[$model];
-        return view('media.form', compact('model', 'preset', 'options'));
+        return view('media.form', compact('model', 'preset', 'options', 'preset_options'));
     }
 
     /**
@@ -138,7 +151,12 @@ class MediaController extends Controller
      */
     public function edit(Media $media)
     {
-        return view('media.form', compact('media'));
+        
+        foreach ($this->models[$media->model] as $preset_option) {
+            $preset_options[$preset_option] = $this->presets[$preset_option];
+        }
+
+        return view('media.form', compact('media', 'preset_options'));
     }
 
     /**

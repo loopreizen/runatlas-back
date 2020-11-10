@@ -44,16 +44,7 @@
                             </div>
                             <div class="cell auto">
                                 {!! Form::label('preset', ucfirst(__('preset (img only)'))) !!}
-                                {!! Form::select('preset', [
-                                    null => "Select an optimization..",
-                                    'header' => "(1920x500) Header",
-                                    'teaser' => "(1080x300) Teaser",
-                                    'slide' => "(770x385) Slide",
-                                    'square' => "(500x500) Front/Hotel image/Ambassador headshot",
-                                    'display' => "(460x250) Display",
-                                    'card' => "(375x405) Card",
-                                    'misc' => "Race map (No special treatment)"
-                                ]) !!}
+                                {!! Form::select('preset', $preset_options, request()->preset) !!}
                             </div>
                         </div>
 
