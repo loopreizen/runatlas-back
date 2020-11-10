@@ -121,7 +121,7 @@ class RelocateImages extends Command
                 $media->name = $file->name;
                 $media->cleanname = $file->cleanname;
                 $media->type = $file->category === 'doc' ? 'document' : 'image';
-                $media->model = $model;
+                $media->model = strtolower(collect(explode('\\', $lib->model))->last());
                 $media->preset = $preset;
                 $media->path = $new_path . strtolower(collect(explode('/', $file->path))->last());
                 $media->original_name = $file->original_name;
