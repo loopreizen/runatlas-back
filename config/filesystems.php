@@ -85,4 +85,21 @@ return [
 
     ],
 
+    /**
+    |--------------------------------------------------------------------------
+    | Filesystem Symbolic Links
+    |--------------------------------------------------------------------------
+    |
+    | The symbolic links created via storage:link.
+    | The locations must exsist before creating the links
+    | Supported Links: "storage" 
+    |
+    */
+    
+    'links' => [
+        public_path('storage') => storage_path('app/public'),
+        public_path('media') => storage_path('app/media'),
+        public_path('documents') => storage_path('app/documents'),
+    ],
+
 ];
