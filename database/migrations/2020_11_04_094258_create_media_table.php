@@ -24,6 +24,7 @@ class CreateMediaTable extends Migration
             $table->string('preset')->nullable();
 
             $table->string('path')->nullable();
+            $table->string('old_path')->nullable();
 
             $table->string('original_name')->nullable();
             $table->string('mime_type')->nullable();
