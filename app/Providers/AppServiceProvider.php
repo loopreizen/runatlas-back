@@ -26,8 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        View::composer('*','App\Http\View\Composers\Site\MasterComposer');
-        View::composer('site.layouts.partials.left-filter','App\Http\View\Composers\Site\LeftFilterComposer');
+        View::composer('*', 'App\Http\View\Composers\Site\MasterComposer');
+        View::composer('site.layouts.partials.left-filter', 'App\Http\View\Composers\Site\LeftFilterComposer');
 
         // Defining a component
         // Blade::aliasComponent('component.alert', 'alert');
@@ -53,7 +53,7 @@ class AppServiceProvider extends ServiceProvider
                 case 'ft':
                     $pack = 'gift.svg';
                     break;
-                
+
                 case 'ra':
                     $pack = 'rai.svg';
                     break;
@@ -62,15 +62,15 @@ class AppServiceProvider extends ServiceProvider
                     $pack = 'gib.svg';
                     break;
             }
-            return '<svg class="gi" fill="currentColor" stroke="none"><use href="'.asset("images/icons/{$pack}#{$i}").'" xlink:href="'.asset("images/icons/{$pack}#{$i}").'" /></svg>';
+            return '<svg class="gi" fill="currentColor" stroke="none"><use href="' . asset("images/icons/{$pack}#{$i}") . '" xlink:href="' . asset("images/icons/{$pack}#{$i}") . '" /></svg>';
         });
 
         //Defining a if
-        Blade::if('env', function($env){
+        Blade::if('env', function ($env) {
             return app()->environment($env);
         });
 
-        Blade::if('IE', function(){
+        Blade::if('IE', function () {
             $r = new WhichBrowser(getallheaders());
             if ($r->browser->name === 'Internet Explorer')
                 return true;

@@ -53,8 +53,8 @@
                 --}}
 
                 <textarea name="content" id="editor">
-                        {!!  old('content') ?? $page->content !!}
-                    </textarea>
+                                        {!!  old('content') ?? $page->content !!}
+                                    </textarea>
 
                 <div class="grid-x grid-padding-y">
                     <div class="auto cell">
@@ -86,15 +86,16 @@
                         'indent',
                         'outdent',
                         '|',
-                        'imageUpload',
                         'blockQuote',
                         'insertTable',
-                        'htmlEmbed',
                         'mediaEmbed',
-                        'code',
                         'undo',
                         'redo',
-                        'CKFinder'
+                        'htmlEmbed',
+                        'imageInsert',
+                        'code',
+                        'fontColor',
+                        'horizontalLine'
                     ]
                 },
                 language: 'nl',

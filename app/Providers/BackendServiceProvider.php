@@ -35,7 +35,7 @@ class BackendServiceProvider extends ServiceProvider
         );
 
         //Dashboard Components
-/*        
+        /*        
         Blade::include('bhr.components.input');
         Blade::include('bhr.components.select');
         Blade::include('bhr.components.hidden');
