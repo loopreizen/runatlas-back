@@ -1,108 +1,190 @@
 @extends('bhr.layouts.formview')
 
 @section('breadcrumbs')
-@isset ($page)
-	{{ Breadcrumbs::render('bhr-pages-edit', $page) }}
-	@else
-	{{ Breadcrumbs::render('bhr-pages-create', $wp) }}
-@endisset
+    @isset($page)
+        {{ Breadcrumbs::render('bhr-pages-edit', $page) }}
+    @else
+        {{ Breadcrumbs::render('bhr-pages-create', $wp) }}
+    @endisset
 @endsection
 
 @section('title')
-@isset ($page)
-	{{ ucfirst(__('editing :name', ['name' => $page->name])) }}
-	@else
-	{{ ucfirst(__('create a page')) }}
-@endisset
+    @isset($page)
+        {{ ucfirst(__('editing :name', ['name' => $page->name])) }}
+    @else
+        {{ ucfirst(__('create a page')) }}
+    @endisset
 @endsection
 
 @section('form')
-	<div class="grid-x grid-padding-x">
-		<div class="auto cell">
-			<fieldset class="fieldset">
-				@isset ($page)
-				{!! Form::model($page, ['route' => ['bhr-pages-update', $wp->uuid, $page->id], 'method' => 'PUT']) !!}
-				@else
-				{!! Form::open(['route' => ['bhr-pages-store', $wp->uuid], 'method' => 'POST']) !!}
-				@endisset
+    <div class="grid-x grid-padding-x">
+        <div class="auto cell">
+            <fieldset class="fieldset">
+                @isset($page)
+                    {!! Form::model($page, ['route' => ['bhr-pages-update', $wp->uuid, $page->id], 'method' => 'PUT']) !!}
+                @else
+                    {!! Form::open(['route' => ['bhr-pages-store', $wp->uuid], 'method' => 'POST']) !!}
+                @endisset
 
-				<div class="grid-x grid-padding-x">
-					<div class="auto cell">
-						{!! Form::zfInput('text', 'name', 'name', true, null) !!}
-					</div>
-					<div class="shrink cell">
-						<h5>Statuses</h5>
-						{!! Form::zfCheckbox('offline', 'Offline') !!}
-						{!! Form::zfCheckbox('concept', 'Concept') !!}
-					</div>
-					<div class="auto cell">
-						{!! Form::label('type', ucfirst(__('type'))) !!}
-						{!! Form::select('type', [
-							null => ucfirst(__('choose the page type')).'...', 
-							'about' => ucfirst(__('about')),
-							'content' => ucfirst(__('content')),
-							'legal' => ucfirst(__('legal')), 
-							'service' => ucfirst(__('service')), 
-							'miscellaneous' => ucfirst(__('miscellaneous')),
-						]) !!}
-					</div>
-				</div>
-				
+                <div class="grid-x grid-padding-x">
+                    <div class="auto cell">
+                        {!! Form::zfInput('text', 'name', 'name', true, null) !!}
+                    </div>
+                    <div class="shrink cell">
+                        <h5>Statuses</h5>
+                        {!! Form::zfCheckbox('offline', 'Offline') !!}
+                        {!! Form::zfCheckbox('concept', 'Concept') !!}
+                    </div>
+                    <div class="auto cell">
+                        {!! Form::label('type', ucfirst(__('type'))) !!}
+                        {!! Form::select('type', [
+                        null => ucfirst(__('choose the page type')) . '...',
+                        'about' => ucfirst(__('about')),
+                        'content' => ucfirst(__('content')),
+                        'legal' => ucfirst(__('legal')),
+                        'service' => ucfirst(__('service')),
+                        'miscellaneous' => ucfirst(__('miscellaneous')),
+                        ]) !!}
+                    </div>
+                </div>
 
-				{!! Form::quill('content', null, $page->content ?? null) !!}
 
-				<div class="grid-x grid-padding-y">
-					<div class="auto cell">
-						<button type="submit" class="button">@icon('b-save') Save</button>
-					</div>
-				</div>
-				
-			</fieldset>
-		</div>
-	</div>
+                {{-- {!! Form::quill('content', null, $page->content ?? null) !!}
+                --}}
+
+                <textarea name="content" id="editor">
+                        {!!  old('content') ?? $page->content !!}
+                    </textarea>
+
+                <div class="grid-x grid-padding-y">
+                    <div class="auto cell">
+                        <button type="submit" class="button" for="ckeditor">@icon('b-save') Save</button>
+                    </div>
+                </div>
+
+            </fieldset>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
-	<script type="text/javascript">
-		var toolbarOpts = [
-			[{'header': '1'},{'header': '2'},{'header': ['3', '4', '5', '6', false]}],
-			['bold', 'italic', 'underline', 'strike', {'size': 'small'}, {'indent': '+1'}, {'indent': '-1'}],
-			['blockquote', 'code-block', {'list':'ordered'}, {'list':'bullet'}],
-			['link', 'image', 'video', 'formula'],
-			['clean'],
+    <script src="{{ asset('ckeditor/ckeditor.js') }}"></script>
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#editor'), {
 
-		];
+                toolbar: {
+                    items: [
+                        'heading',
+                        '|',
+                        'bold',
+                        'italic',
+                        'link',
+                        'bulletedList',
+                        'numberedList',
+                        '|',
+                        'indent',
+                        'outdent',
+                        '|',
+                        'imageUpload',
+                        'blockQuote',
+                        'insertTable',
+                        'htmlEmbed',
+                        'mediaEmbed',
+                        'code',
+                        'undo',
+                        'redo',
+                        'CKFinder'
+                    ]
+                },
+                language: 'nl',
+                image: {
+                    toolbar: [
+                        'imageTextAlternative',
+                        'imageStyle:full',
+                        'imageStyle:side'
+                    ]
+                },
+                table: {
+                    contentToolbar: [
+                        'tableColumn',
+                        'tableRow',
+                        'mergeTableCells'
+                    ]
+                },
+                licenseKey: '',
 
-		var options = {
-			modules: {
-				toolbar: {
-					container: toolbarOpts,
-	                handlers: {
-	                    image: imageHandler
-	                }
-	            }
-			},
-			placeholder: 'Compose an epic...',
-			theme: 'snow'
-		};
+            })
+            .then(editor => {
+                window.editor = editor;
+            })
+            .catch(error => {
+                console.error('Oops, something went wrong!');
+                console.error(
+                    'Please, report the following error on https://github.com/ckeditor/ckeditor5/issues with the build id and the error stack trace:'
+                );
+                console.warn('Build id: gs01n4yn3tft-pc9lz74yf79v');
+                console.error(error);
+            });
 
-		var content_quill = new Quill('#content_quill', options);
+    </script>
+    <script type="text/javascript">
+        var toolbarOpts = [
+            [{
+                'header': '1'
+            }, {
+                'header': '2'
+            }, {
+                'header': ['3', '4', '5', '6', false]
+            }],
+            ['bold', 'italic', 'underline', 'strike', {
+                'size': 'small'
+            }, {
+                'indent': '+1'
+            }, {
+                'indent': '-1'
+            }],
+            ['blockquote', 'code-block', {
+                'list': 'ordered'
+            }, {
+                'list': 'bullet'
+            }],
+            ['link', 'image', 'video', 'formula'],
+            ['clean'],
 
-		var form = document.querySelector('form');
-		form.onsubmit = function() {
-			
-		  // Populate hidden form on submit
-		  var content = document.querySelector('input[name=content]');
+        ];
 
-		  content.value = content_quill.root.innerHTML;
-		};
+        var options = {
+            modules: {
+                toolbar: {
+                    container: toolbarOpts,
+                    handlers: {
+                        image: imageHandler
+                    }
+                }
+            },
+            placeholder: 'Compose an epic...',
+            theme: 'snow'
+        };
 
-	    function imageHandler() {
-	        var range = this.quill.getSelection();
-	        var value = prompt('What is the image URL');
-	        if(value){
-	            this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
-	        }
-	    }
-	</script>
+        var content_quill = new Quill('#content_quill', options);
+
+        var form = document.querySelector('form');
+        form.onsubmit = function() {
+
+            // Populate hidden form on submit
+            var content = document.querySelector('input[name=content]');
+
+            content.value = content_quill.root.innerHTML;
+        };
+
+        function imageHandler() {
+            var range = this.quill.getSelection();
+            var value = prompt('What is the image URL');
+            if (value) {
+                this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
+            }
+        }
+
+    </script>
 @endpush
