@@ -17,6 +17,9 @@ global.Glide = Glide;
 
 import Sortable from 'sortablejs';
 global.Sortable = Sortable;
+import 'select2';
+import 'select2/dist/css/select2.css';
+
 // const Glide = require('./@glidejs/glide');
 
 /**

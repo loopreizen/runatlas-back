@@ -166,20 +166,20 @@
 				</div>
 				<h5>Arrangement images</h5>
 				
-				<div class="grid-x grid-padding-x">
+				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('display')) }}
-						{!! Form::select('images[display]', $selection, $arrangement->images->display ?? null) !!}
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('header')) }}
+						{!! Form::select('images[header]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('front')) }}
-						{!! Form::select('images[front]', $selection, $package->images->front ?? null) !!}
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('square')) }}
+						{!! Form::select('images[square]', $squares, $package->images->front ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
-						{!! Form::select('images[card]', $selection, $package->images->card ?? null) !!}
+						{!! Form::select('images[spotlight-card]', $cards, $package->images->card ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 				</div>		
@@ -189,12 +189,12 @@
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('course map')) }}
-						{!! Form::select('images[coursemap]', $selection, $package->images->coursemap ?? null) !!}
+						{!! Form::select('images[coursemap]', $maps, $package->images->coursemap ?? null) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('elevation map')) }}
-						{!! Form::select('images[elevationmap]', $selection, $package->images->elevationmap ?? null) !!}
+						{!! Form::select('images[elevationmap]', $maps, $package->images->elevationmap ?? null) !!}
 						</label>
 					</div>
 
@@ -264,7 +264,7 @@
         theme: 'snow',
         modules: {
             toolbar: {
-                container: toolbarOptions,
+                container: toolbarOpts,
                 handlers: {
                     image: imageHandler
                 }
@@ -278,6 +278,10 @@
         if(value){
             this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
         }
-    }
+	}
+	
+	$('.select2').select2({
+		placeholder: "Select an option...",
+	});
 </script>
 @endpush

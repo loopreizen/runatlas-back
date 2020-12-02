@@ -20,6 +20,7 @@
         "spatie/array-to-xml": "^2.11",
         "spatie/browsershot": "^3.32",
         "spatie/crawler": "^4.6.4",
+        "spatie/enum": "^3.5",
         "spatie/laravel-cookie-consent": "^2.9",
         "spatie/laravel-honeypot": "^1.4",
         "spatie/laravel-searchable": "^1.4",
