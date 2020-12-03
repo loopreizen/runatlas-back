@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Media;
 use App\Destination;
+use Ramsey\Uuid\Uuid;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\Bhr\LibraryTrait;
 use App\Repositories\Bhr\WebProfileRepository;
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-use Ramsey\Uuid\Uuid;
 
 class DestinationController extends Controller
 {
@@ -93,11 +94,21 @@ class DestinationController extends Controller
      */
     public function edit($wp, Destination $destination)
     {
+        $headers[] = "Select a header...";
+        foreach (Media::where('model', 'destination')->headers() as $header) {
+            $headers[$header->path] = $header->name;
+        }
+
+        $cards[] = "Select a card...";
+        foreach (Media::where('model', 'destination')->display() as $card) {
+            $cards[$card->path] = $card->name;
+        }
+
         $selection[] = 'Select an image..';
         foreach ($destination->files as $file) {
             $selection[$file->path] = $file->description;
         }
-        return view('bhr.destinations.form', compact('wp', 'destination', 'selection'));
+        return view('bhr.destinations.form', compact('wp', 'destination', 'selection', 'cards', 'headers'));
     }
 
     /**

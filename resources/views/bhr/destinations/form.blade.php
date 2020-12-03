@@ -80,15 +80,15 @@
 				<legend>Images</legend>
 
 				<label>@icon('b-picture') {{ ucfirst(__('header')) }}
-				{!! Form::select('images[header]', $selection, $destination->images->header ?? null) !!}
-				</label>
-
-				<label>@icon('b-picture') {{ ucfirst(__('teaser')) }}
-				{!! Form::select('images[teaser]', $selection, $destination->images->teaser ?? null) !!}
+				{!! Form::select('images[header]', $headers, $destination->images->header ?? null, ['class' => 'select2']) !!}
 				</label>
 
 				<label>@icon('b-picture') {{ ucfirst(__('display')) }}
-				{!! Form::select('images[display]', $selection, $destination->images->display ?? null) !!}
+				{!! Form::select('images[display]', $cards, $destination->images->{"display-card"} ?? null, ['class' => 'select2']) !!}
+				</label>
+
+				<label>@icon('b-picture') {{ ucfirst(__('display (WILL BE DELETED SOON, USE THE FIRST ONE)')) }}
+				{!! Form::select('images[display]', $selection, $destination->images->display ?? null, ['class' => 'select2']) !!}
 				</label>
 			
 			</fieldset>
@@ -151,7 +151,7 @@
         theme: 'snow',
         modules: {
             toolbar: {
-                container: toolbarOptions,
+                container: toolbarOpts,
                 handlers: {
                     image: imageHandler
                 }
@@ -200,5 +200,9 @@
 	function doNothing(){
 		return false;
 	}
+
+	$('.select2').select2({
+		placeholder: "Select an option...",
+	});
 </script>
 @endpush

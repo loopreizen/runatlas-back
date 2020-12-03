@@ -174,12 +174,12 @@
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('square')) }}
-						{!! Form::select('images[square]', $squares, $package->images->square ?? null, ['class' => 'select2']) !!}
+						{!! Form::select('images[square]', $squares, $arrangement->images->square ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
-						{!! Form::select('images[spotlight-card]', $cards, $package->images->{"spotlight-card"} ?? null, ['class' => 'select2']) !!}
+						{!! Form::select('images[spotlight-card]', $cards, $arrangement->images->{"spotlight-card"} ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 				</div>

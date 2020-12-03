@@ -70,17 +70,17 @@
 				<div class="grid-x grid-padding-x  ">
 					<div class="auto cell">
 						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
-						{!! Form::select('images[front]', $selection, $arrangement->images->display ?? null) !!}
+						{!! Form::select('images[front]', $squares, $hotel->images->front ?? null, ["class" => "select2"]) !!}
 						</label>						
 					</div>
 					<div class="auto cell">
 						<label>@icon('b-picture') {{ ucfirst(__('beds')) }}
-						{!! Form::select('images[beds]', $selection, $arrangement->images->display ?? null) !!}
+						{!! Form::select('images[beds]', $squares, $hotel->images->beds ?? null, ["class" => "select2"]) !!}
 						</label>
 					</div>
 					<div class="auto cell">
 						<label>@icon('b-picture') {{ ucfirst(__('other')) }}
-						{!! Form::select('images[other]', $selection, $arrangement->images->display ?? null) !!}
+						{!! Form::select('images[other]', $squares, $hotel->images->other ?? null, ["class" => "select2"]) !!}
 						</label>
 					</div>
 				</div>
@@ -154,7 +154,7 @@
         theme: 'snow',
         modules: {
             toolbar: {
-                container: toolbarOptions,
+                container: toolbarOpts,
                 handlers: {
                     image: imageHandler
                 }
@@ -168,6 +168,10 @@
         if(value){
             this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
         }
-    }
+	}
+	
+	$('.select2').select2({
+		placeholder: "Select an option...",
+	});
 </script>
 @endpush

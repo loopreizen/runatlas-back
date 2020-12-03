@@ -3,12 +3,13 @@
 namespace App\Http\Controllers\Bhr;
 
 use App\Hotel;
-use App\Http\Controllers\Controller;
-use App\Http\Traits\Bhr\FormatGeo;
-use App\Http\Traits\Bhr\LibraryTrait;
-use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use App\Media;
 use Ramsey\Uuid\Uuid;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use App\Http\Traits\Bhr\FormatGeo;
+use App\Http\Controllers\Controller;
+use App\Http\Traits\Bhr\LibraryTrait;
 
 class HotelController extends Controller
 {
@@ -63,13 +64,19 @@ class HotelController extends Controller
 
     public function edit($d, Hotel $hotel)
     {
+        $squares[] = "Select a square...";
+        foreach (Media::where('model', 'hotel')->squares() as $square) {
+            $squares[$square->path] = $square->name;
+        }
+
+
         $selection[] = 'Select an image..';
         foreach ($hotel->files as $file) {
             if ($file->category === 'img') {
                 $selection[$file->path] = $file->description;
             }
         }
-        return view('bhr.hotels.form', compact('d', 'hotel', 'selection'));
+        return view('bhr.hotels.form', compact('d', 'hotel', 'selection', 'squares'));
     }
 
     public function update($d, Request $request, Hotel $hotel)

@@ -50,7 +50,12 @@ class Media extends Model implements Searchable
 
     public function scopeCards(): ?Collection
     {
-        return $this->where('type', 'image')->where('preset', 'card')->get();
+        return $this->where('type', 'image')->where('preset', 'spotlight-card')->get();
+    }
+
+    public function scopeDisplay(): ?Collection
+    {
+        return $this->where('type', 'image')->where('preset', 'display-card')->get();
     }
 
     public function scopeMaps(): ?Collection
