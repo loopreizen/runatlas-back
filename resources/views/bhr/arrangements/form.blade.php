@@ -169,20 +169,20 @@
 				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('header')) }}
-						{!! Form::select('images[header]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
+						{!! Form::select('images[header]', $headers, $arrangement->images->header ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('square')) }}
-						{!! Form::select('images[square]', $squares, $package->images->front ?? null, ['class' => 'select2']) !!}
+						{!! Form::select('images[square]', $squares, $package->images->square ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
-						{!! Form::select('images[spotlight-card]', $cards, $package->images->card ?? null, ['class' => 'select2']) !!}
+						{!! Form::select('images[spotlight-card]', $cards, $package->images->{"spotlight-card"} ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
-				</div>		
+				</div>
 				
 				<h5>Information images</h5>
 
@@ -198,6 +198,26 @@
 						</label>
 					</div>
 
+				</div>
+
+				<h5>Arrangement images (OLD LOCATIONS)</h5>
+				
+				<div class="grid-x grid-padding-x grid-padding-y">
+					<div class="cell auto">
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('display')) }}
+						{!! Form::select('images[display]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
+						</label>
+					</div>
+					<div class="cell auto">
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('front')) }}
+						{!! Form::select('images[front]', $squares, $package->images->front ?? null, ['class' => 'select2']) !!}
+						</label>
+					</div>
+					<div class="cell auto">
+						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
+							{!! Form::select('images[card]', $cards, $package->images->card ?? null, ['class' => 'select2']) !!}
+						</label>
+					</div>
 				</div>
 			</fieldset>
 			@endisset			

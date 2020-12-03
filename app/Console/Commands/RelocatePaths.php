@@ -66,14 +66,14 @@ class RelocatePaths extends Command
             
             $collection = collect($entity->images);
             foreach($entity->images as $image_key => $image_path):
-                $new_media = Media::where('old_path', $image_path)->first('path');
+                $new_media = Media::where('path', $image_path)->first(['path', 'preset']);
                 if ($new_media === null)
                 {
                     echo "No media found for $image_path \n";
                     continue;
                 }
 
-                $collection[$image_key] = $new_media->path;
+                $collection[$new_media->preset] = $new_media->path;
             endforeach;
 
             $entity->images = $collection;
