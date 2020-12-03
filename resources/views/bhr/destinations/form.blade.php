@@ -84,7 +84,7 @@
 				</label>
 
 				<label>@icon('b-picture') {{ ucfirst(__('display')) }}
-				{!! Form::select('images[display]', $cards, $destination->images->{"display-card"} ?? null, ['class' => 'select2']) !!}
+				{!! Form::select('images[display-card]', $cards, $destination->images->{"display-card"} ?? null, ['class' => 'select2']) !!}
 				</label>
 
 				<label>@icon('b-picture') {{ ucfirst(__('display (WILL BE DELETED SOON, USE THE FIRST ONE)')) }}
