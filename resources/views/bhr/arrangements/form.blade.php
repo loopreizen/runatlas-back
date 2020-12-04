@@ -200,6 +200,14 @@
 
 				</div>
 
+				<h5>Slides</h5>
+				<div class="grid-x grid-padding-x">
+					<div class="cell auto">
+						<label data-tooltip class="top" tabindex="2" title="Hello">@icon('b-picture') {{ ucfirst(__('slides')) }}</label>
+						{!! Form::select('slides[]', $slides, $package->slides ?? null, ['class' => 'select2', 'multiple']) !!}
+					</div>
+				</div>
+				<br><br>
 				<h5>Arrangement images (OLD LOCATIONS)</h5>
 				
 				<div class="grid-x grid-padding-x grid-padding-y">

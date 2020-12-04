@@ -46,6 +46,7 @@ class Arrangement extends Model implements Searchable
 	protected $casts = [
 		'day_by_day' => 'object',
 		'images' => 'object',
+		'slides' => 'object',
 		'geo_start' => 'object',
 		'geo_finish' => 'object',
 		'geo_expo' => 'object',

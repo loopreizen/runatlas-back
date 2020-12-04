@@ -63,4 +63,9 @@ class Media extends Model implements Searchable
         return $this->where('type', 'image')->where('preset', 'map')->get();
     }
 
+    public function scopeSlides(): ?Collection
+    {
+        return $this->where('type', 'image')->where('preset', 'slide')->get();
+    }
+
 }
