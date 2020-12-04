@@ -53,8 +53,8 @@
                 --}}
 
                 <textarea name="content" id="editor">
-                                        {!!  old('content') ?? $page->content !!}
-                                    </textarea>
+                                                                                                {!!  old('content') ?? $page->content !!}
+                                                                                            </textarea>
 
                 <div class="grid-x grid-padding-y">
                     <div class="auto cell">
@@ -72,6 +72,18 @@
     <script>
         ClassicEditor
             .create(document.querySelector('#editor'), {
+                fontColor: {
+                    colors: [{
+                            color: 'hsl(197, 100%, 47%)',
+                            label: 'Loopreizen Blauw'
+                        },
+                        {
+                            color: 'hsl(0, 0%, 100%)',
+                            label: 'White',
+                            hasBorder: true
+                        },
+                    ]
+                },
 
                 toolbar: {
                     items: [
@@ -91,20 +103,46 @@
                         'mediaEmbed',
                         'undo',
                         'redo',
-                        'htmlEmbed',
-                        'imageInsert',
-                        'code',
+                        'fontSize',
+                        'horizontalLine',
                         'fontColor',
-                        'horizontalLine'
+                        'imageInsert'
                     ]
                 },
                 language: 'nl',
                 image: {
+                    // You need to configure the image toolbar, too, so it shows the new style
+                    // buttons as well as the resize buttons.
                     toolbar: [
-                        'imageTextAlternative',
-                        'imageStyle:full',
-                        'imageStyle:side'
-                    ]
+                        'imageStyle:alignLeft', 'imageStyle:alignCenter', 'imageStyle:alignRight',
+                        '|',
+                        'imageResize',
+                        '|',
+                        'imageTextAlternative'
+                    ],
+
+                    // Configure the available styles.
+                    styles: [
+                        'alignLeft', 'alignCenter', 'alignRight'
+                    ],
+
+                    // Configure the available image resize options.
+                    resizeOptions: [{
+                            name: 'imageResize:original',
+                            label: 'Original',
+                            value: null
+                        },
+                        {
+                            name: 'imageResize:50',
+                            label: '50%',
+                            value: '50'
+                        },
+                        {
+                            name: 'imageResize:75',
+                            label: '75%',
+                            value: '75'
+                        }
+                    ],
                 },
                 table: {
                     contentToolbar: [
