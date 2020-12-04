@@ -189,12 +189,12 @@
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('course map')) }}
-						{!! Form::select('images[coursemap]', $maps, $arrangement->images->coursemap ?? null) !!}
+						{!! Form::select('images[coursemap]', $maps, $arrangement->images->coursemap ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('elevation map')) }}
-						{!! Form::select('images[elevationmap]', $maps, $arrangement->images->elevationmap ?? null) !!}
+						{!! Form::select('images[elevationmap]', $maps, $arrangement->images->elevationmap ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 

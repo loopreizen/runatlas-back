@@ -163,7 +163,7 @@ class ArrangementController extends Controller
 
         $maps[] = "Select a map...";
         foreach (Media::where('model', 'arrangement')->maps() as $map) {
-            $map[$map->path] = $map->name;
+            $maps[$map->path] = $map->name;
         }
 
         $slides[] = "Fill the slider...";
