@@ -162,7 +162,7 @@
 			<fieldset class="fieldset">
 				<legend>Images</legend>
 				<div class="float-right">
-					<a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('files') }}</a>
+					<a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('files') }}</a>
 				</div>
 				<h5>Arrangement images</h5>
 				

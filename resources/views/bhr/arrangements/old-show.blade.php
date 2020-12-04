@@ -10,7 +10,7 @@
 	<a href="{{ route('bhr-arrangements-home', [$wp->uuid, $arrangement->destination->uuid]) }}" class="button clear">@icon('b-arrow-left') {{ __('isolated home') }}</a>
 	<a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}" class="button">@icon('b-map') {{ __('view destination') }}</a>
 	<a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}" class="button">@icon('b-calendar') {{ __('day by day') }}</a>
-	<a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
+	<a href="{{ route('bhr-media-home', $arrangement->library_uuid) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
 	<a href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
 </div>
 @endsection
@@ -131,7 +131,7 @@
 								<a href="{{ route('bhr-arrangements-distances-remove', [$wp->uuid, $arrangement->uuid, $distance->uuid]) }}" class="button clear alert">@icon('b-bin')</a>
 								@if (!is_null($distance->package->library_uuid))
 								{{-- @dd($distance->package->library_uuid) --}}
-								<a href="{{ route('bhr-files-home', [$distance->package->library_uuid]) }}" class="button clear">@icon('b-picture')</a>
+								<a href="{{ route('bhr-media-home', [$distance->package->library_uuid]) }}" class="button clear">@icon('b-picture')</a>
 								@endif
 							</div>
 						</td>
