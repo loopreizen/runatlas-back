@@ -189,12 +189,12 @@
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('course map')) }}
-						{!! Form::select('images[coursemap]', $maps, $package->images->coursemap ?? null) !!}
+						{!! Form::select('images[coursemap]', $maps, $arrangement->images->coursemap ?? null) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('elevation map')) }}
-						{!! Form::select('images[elevationmap]', $maps, $package->images->elevationmap ?? null) !!}
+						{!! Form::select('images[elevationmap]', $maps, $arrangement->images->elevationmap ?? null) !!}
 						</label>
 					</div>
 
@@ -204,7 +204,7 @@
 				<div class="grid-x grid-padding-x">
 					<div class="cell auto">
 						<label data-tooltip class="top" tabindex="2" title="Hello">@icon('b-picture') {{ ucfirst(__('slides')) }}</label>
-						{!! Form::select('slides[]', $slides, $package->slides ?? null, ['class' => 'select2', 'multiple']) !!}
+						{!! Form::select('slides[]', $slides, $arrangement->slides ?? null, ['class' => 'select2', 'multiple']) !!}
 					</div>
 				</div>
 				<br><br>
@@ -218,12 +218,12 @@
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('front')) }}
-						{!! Form::select('images[front]', $squares, $package->images->front ?? null, ['class' => 'select2']) !!}
+						{!! Form::select('images[front]', $squares, $arrangement->images->front ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
 						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
-							{!! Form::select('images[card]', $cards, $package->images->card ?? null, ['class' => 'select2']) !!}
+							{!! Form::select('images[card]', $cards, $arrangement->images->card ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 				</div>
