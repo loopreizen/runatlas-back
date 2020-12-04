@@ -59,7 +59,7 @@
 					<div class="small button-group no-gaps">
 						<a href="{{ route('bhr-destinations-show', [$wp->uuid, $d->uuid]) }}" class="button clear">@icon('b-eye') {{ __('view') }}</a>
 						@if (!is_null($d->library_uuid))
-						<a href="{{ route('bhr-files-home', [$d->library_uuid]) }}" class="button clear">@icon('b-folder') {{ ucfirst(__('files')) }}</a>
+						<a href="{{ route('bhr-media-home', [$d->library_uuid]) }}" class="button clear">@icon('b-folder') {{ ucfirst(__('files')) }}</a>
 						@endif
 						<a href="{{ route('bhr-hotels-home', [$d->uuid]) }}" class="button clear">@icon('b-building') {{ ucfirst(__('hotels')) }}</a>
 						<a href="{{ route('bhr-arrangements-home', [$wp->uuid, 'd' => $d->uuid]) }}" class="button clear">@icon('b-file') {{ ucfirst(__('arrangements')) }}</a>

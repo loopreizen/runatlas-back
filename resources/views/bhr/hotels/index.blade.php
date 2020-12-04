@@ -33,7 +33,7 @@
 						<div class="tiny button-group no-gaps">
 							<a href="{{ route('bhr-hotels-show', [$d->uuid, $h->uuid]) }}" class="button clear">@icon('b-eye') {{ __('view') }}</a>
 							@if ($h->library()->exists())
-							<a href="{{ route('bhr-files-home', $h->library_uuid) }}" class="button clear">@icon('b-folder') {{ __('files') }}</a>
+							<a href="{{ route('bhr-media-home', $h->library_uuid) }}" class="button clear">@icon('b-folder') {{ __('files') }}</a>
 							@endif
 							<a href="{{ route('bhr-hotels-edit', [$d->uuid, $h->uuid]) }}" class="button clear warning">@icon('b-pencil') {{ __('edit') }}</a>
 							<a class="button clear alert">@icon('b-bin') {{ __('delete') }}</a>

@@ -24,7 +24,7 @@
     <ul class="vertical menu">
         <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
         <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
-        <li><a href="{{ route('bhr-files-home', $arrangement->library_uuid) }}">@icon('b-folder') {{ __('go to files') }}</a></li>
+        <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('go to files') }}</a></li>
         <li><a href="{{ route('bhr-arrangements-copy', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-copy') {{ __('copy arrangement') }}</a></li>
     </ul>
 </div>

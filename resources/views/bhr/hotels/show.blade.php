@@ -11,7 +11,7 @@
 @section('title-navigation')
 <div class="button-group small">
 	<a href="{{ route('bhr-hotels-home', $d->uuid) }}" class="button clear">@icon('b-arrow-left') {{ __('home') }}</a>
-	<a href="{{ route('bhr-files-home', [$hotel->library_uuid]) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
+	<a href="{{ route('bhr-media-home', [$hotel->library_uuid]) }}" class="button">@icon('b-folder') {{ __('files') }}</a>
 	<a href="{{ route('bhr-hotels-edit', [$d->uuid, $hotel->uuid]) }}" class="button">@icon('b-pencil') {{ __('edit') }}</a>
 </div>
 @endsection

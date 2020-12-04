@@ -12,7 +12,7 @@
 	@isset ($media)
 		{{ Breadcrumbs::render('bhr-media-edit', $media) }}
     @else
-        {{ Breadcrumbs::render('bhr-media-create', $model, $preset) }}
+        {{-- {{ Breadcrumbs::render('bhr-media-create', $model, 'new') }} --}}
 	@endisset
 @endsection
 

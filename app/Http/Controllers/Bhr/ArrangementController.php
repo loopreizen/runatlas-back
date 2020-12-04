@@ -127,7 +127,8 @@ class ArrangementController extends Controller
         }
 
         # Redirect back to view
-        return redirect()->route('bhr-arrangements-home', [$wp->uuid, 'd' => $request->destination_uuid])->with('success', ucfirst(__('arrangement saved').'!'));
+        return redirect()->route('bhr-arrangements-home', [$wp->uuid, 'd' => $request->destination_uuid])
+                         ->with('success', ucfirst(__('arrangement saved').'!'));
     }
 
     public function edit($wp, Arrangement $arrangement)
@@ -165,13 +166,20 @@ class ArrangementController extends Controller
             $map[$map->path] = $map->name;
         }
 
+        $slides[] = "Fill the slider...";
+        foreach (Media::where('model', 'arrangement')->slides() as $slide)
+        {
+            $slides[$slide->path] = $slide->name;
+        }
+
         $selection[] = 'Select an image...';
         // foreach ($media as $file) {
         //     $selection[$file->path] = $file->name;
         // }
 
         return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 
-                                                     'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps'));
+                                                     'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps', 
+                                                     'slides'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)
@@ -222,6 +230,7 @@ class ArrangementController extends Controller
         $arrangement->geo_finish = $this->formatGeo($request->finish_address);
 
         $arrangement->images = $request->images;
+        $arrangement->slides = $request->slides;
 
         $saved = $arrangement->save();
 
