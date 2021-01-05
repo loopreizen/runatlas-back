@@ -48,13 +48,9 @@
                     </div>
                 </div>
 
-
-                {{-- {!! Form::quill('content', null, $page->content ?? null) !!}
-                --}}
-
                 <textarea name="content" id="editor">
-                                                                                                {!!  old('content') ?? $page->content !!}
-                                                                                            </textarea>
+                    {!! $page->content ?? old('content') !!}
+                </textarea>
 
                 <div class="grid-x grid-padding-y">
                     <div class="auto cell">
