@@ -59,7 +59,21 @@ Trait PrepareImages
                     });
                 break;
 
+            case 'display-card':
+                $img = Image::make($file)
+                    ->fit(460, 250, function ($contraint) {
+                        $contraint->aspectRatio();
+                    });
+                break;
+
             case 'card':
+                $img = Image::make($file)
+                    ->fit(375, 405, function ($contraint) {
+                        $contraint->aspectRatio();
+                    });
+                break;
+
+            case 'spotlight-card':
                 $img = Image::make($file)
                     ->fit(375, 405, function ($contraint) {
                         $contraint->aspectRatio();
