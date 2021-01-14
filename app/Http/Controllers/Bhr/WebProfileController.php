@@ -80,7 +80,7 @@ class WebProfileController extends Controller
      */
     public function edit(WebProfile $wp)
     {
-        return view('bhr.webprofiles.form')->with('wp', $wp);
+        return view('bhr.webprofiles.edit')->with('wp', $wp);
     }
 
     /**
@@ -92,22 +92,16 @@ class WebProfileController extends Controller
      */
     public function update(Request $request, WebProfile $wp)
     {
-        $wp->name = $request->name;
-        $wp->cleanname = Str::slug($request->name);
+        dd($request);
+
         $wp->locale = $request->locale;
         $wp->language = substr($request->locale, 0, 2);
         $wp->type = $request->type;
         $wp->url = $request->url;
-        $wp->default_title = $request->default_title;
-        $wp->default_description = $request->default_description;
-        $wp->code = $request->code;
-        $wp->top_five = $request->top_five;
-        $wp->categories = $request->categories;
-        $wp->destination_spotlight = $request->destination_spotlight;
 
-        $wp->save();
+        // $wp->save();
 
-        return redirect()->route('bhr-webprofiles-home')->with('success', strtoupper(__('webprofile saved')));
+        // return redirect()->route('bhr-webprofiles-home')->with('success', strtoupper(__('webprofile saved')));
     }
 
     /**
