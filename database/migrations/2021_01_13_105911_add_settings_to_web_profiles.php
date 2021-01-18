@@ -16,8 +16,8 @@ class AddSettingsToWebProfiles extends Migration
         Schema::table('web_profiles', function (Blueprint $table) {
             $table->json('head_navigation')->nullable();
             $table->json('foot_navigation')->nullable();
+            $table->json('socials')->nullable();
             $table->string('logo')->nullable();
-            
         });
     }
 
@@ -29,7 +29,10 @@ class AddSettingsToWebProfiles extends Migration
     public function down()
     {
         Schema::table('web_profiles', function (Blueprint $table) {
-            //
+            $table->dropColumn('head_navigation');
+            $table->dropColumn('foot_navigation');
+            $table->dropColumn('socials');
+            $table->dropColumn('logo');
         });
     }
 }

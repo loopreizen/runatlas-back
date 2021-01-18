@@ -97,23 +97,21 @@
                 </div>
 
                 <h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>Social media</span></h5>
-                <div id="footer-input-container">
-                    <fieldset class="footer-input-group" id="footer_button_0">
-                        <div class="grid-x grid-padding-x">
-                            <div class="cell shrink">
-                                <label for="footer[0][text]"> Text
-                                    <input type="text" name="footer[0][text]" id="footer[0][text]" placeholder="Text of the button">
-                                </label>
-                            </div>
-                            <div class="cell auto">
-                                <label for="footer[0][uri]"> URI
-                                    <input type="text" name="footer[0][uri]" id="footer[0][uri]" placeholder="Where does the link take you?">
-                                </label>
-                            </div>
-                        </div>
-                    </fieldset>
+
+                <div class="grid-x grid-padding-x grid-padding-y">
+                    <div class="cell large-4 xlarge-2">
+                        <label for="social-facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" style="width: 1.5rem;">
+                                <path id="facebook" d="M27.99993,5.32469v21.3509a1.32468,1.32468,0,0,1-1.32457,1.32461H20.5595V18.7061h3.11971l.46705-3.6221H20.5595V12.77145c0-1.0487.2912-1.76335,1.79509-1.76335l1.918-.00088V7.76765a25.66255,25.66255,0,0,0-2.79492-.14271c-2.76537,0-4.6586,1.688-4.6586,4.78787V15.084H13.69145v3.6221H16.8191v9.2941H5.32455a1.32452,1.32452,0,0,1-1.32462-1.32461V5.32469A1.32442,1.32442,0,0,1,5.32455,4.00007H26.67536A1.32457,1.32457,0,0,1,27.99993,5.32469Z" fill="#262626"/>
+                            </svg>
+                            Facebook
+                        </label>
+                    </div>
+                    <div class="cell large-8 xlarge-10">
+                        <input type="text" name="social[facebook]" placeholder="Facebook profile">
+                    </div>
                 </div>
-                <a id="add-footer-inputs" onClick="add_navigation_inputs('footer')" class="text success">+ Add field</a>
+
             </fieldset>
         </div>
 

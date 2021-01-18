@@ -27,8 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         View::composer('*', 'App\Http\View\Composers\Site\MasterComposer');
-        View::composer('site.layouts.partials.left-filter', 'App\Http\View\Composers\Site\LeftFilterComposer');
-
+        
         // Defining a component
         // Blade::aliasComponent('component.alert', 'alert');
         Blade::aliasComponent('components.stars', 'stars');
