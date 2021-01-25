@@ -59,7 +59,32 @@ class ArrangementController extends Controller
             $dis_selection[$dis->uuid] = $dis->name;
         }
 
-    	return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection'));
+        $headers[] = "Select a header...";
+        foreach (Media::where('model', 'arrangement')->headers() as $header) {
+            $headers[$header->path] = $header->name;
+        }
+
+        $squares[] = "Select a square...";
+        foreach (Media::where('model', 'arrangement')->squares() as $square) {
+            $squares[$square->path] = $square->name;
+        }
+
+        $cards[] = "Select a card...";
+        foreach (Media::where('model', 'arrangement')->cards() as $card) {
+            $cards[$card->path] = $card->name;
+        }
+
+        $maps[] = "Select a map...";
+        foreach (Media::where('model', 'arrangement')->maps() as $map) {
+            $maps[$map->path] = $map->name;
+        }
+
+        $slides[] = "Fill the slider...";
+        foreach (Media::where('model', 'arrangement')->slides() as $slide) {
+            $slides[$slide->path] = $slide->name;
+        }
+
+    	return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection', 'headers', 'squares', 'cards', 'maps', 'slides'));
     }
 
     public function store($wp, Request $request)
@@ -110,11 +135,15 @@ class ArrangementController extends Controller
         $arrangement->course = $request->course;
         $arrangement->weather = $request->weather;
         $arrangement->event_memory = $request->event_memory;
+        $arrangement->warming_up = $request->warming_up;
         $arrangement->creation_method = "manual";
 
         $arrangement->geo_expo = $this->formatGeo($request->expo_address);
         $arrangement->geo_start = $this->formatGeo($request->start_address);
         $arrangement->geo_finish = $this->formatGeo($request->finish_address);
+
+        $arrangement->images = $request->images;
+        $arrangement->slides = $request->slides;
 
         $saved = $arrangement->save();
 
@@ -224,6 +253,7 @@ class ArrangementController extends Controller
         $arrangement->course = $request->course;
         $arrangement->weather = $request->weather;
         $arrangement->event_memory = $request->event_memory;
+        $arrangement->warming_up = $request->warming_up;
 
         $arrangement->geo_expo = $this->formatGeo($request->expo_address);
         $arrangement->geo_start = $this->formatGeo($request->start_address);

@@ -30,19 +30,33 @@
 @else
 {!! Form::open(['route' => ['bhr-arrangements-store', $wp->uuid], 'method' => 'POST']) !!}
 @endisset
-	<div class="grid-x grid-padding-x">
-		<div class="large-6 cell">
-			<fieldset class="fieldset">
-				<legend>Base info</legend>
-
+	<div class="grid-x grid-padding-x grid-padding-y" id="core-information" style="border-bottom: 1px solid #cacaca">
+		<div class="cell large-3">
+			<h4 class="subheader">Base info</h4>
+			<p class="lead">Basic information about the trip</p>
+		</div>
+		<div class="cell large-9">
+			<fieldset class="fieldset" style="margin-bottom: 0px;">
 				<div class="grid-x grid-padding-x">
-					<div class="auto cell"></div>
-				</div>
-
-				<div class="grid-x grid-padding-x">
-					<div class="small-6 cell">
-                        
+					<div class="cell large-6">
                         {!! Form::zfInput('text', 'name', 'Name of the event', true) !!}
+
+						<div class="grid-x grid-padding-x large-up-3">
+							<div class="cell">
+								{!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('time', 'event_time', 'Starts at', true, 'b-clock') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('time', 'time_limit', 'Time limit', true, 'b-clock') !!}
+							</div>
+						</div>
+							
+							
 
                         <div class="grid-x grid-padding-x">
                             <div class="cell auto">
@@ -53,157 +67,163 @@
                                 {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
                                 {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance'))."..."]) !!}
                             </div>
-                        </div>
+						</div>
 
+						<h6>Status</h6>
+						<div class="grid-x grid-padding-x">
+							<div class="cell auto">
+								<ul class="menu vertical">
+									<li>{!! Form::zfCheckbox('concept', 'concept') !!}</li>
+									<li>{!! Form::zfCheckbox('cancelled', 'cancelled') !!}</li>
+									<li>{!! Form::zfCheckbox('offline', 'offline') !!}</li>
+									<li>{!! Form::zfCheckbox('sold_out', 'sold out') !!}</li>
+								</ul>
+							</div>
+							<div class="cell auto">
+								<ul class="menu vertical">
+									<li>{!! Form::zfCheckbox('allotment', 'allotment') !!}</li>
+									<li>{!! Form::zfCheckbox('limited', 'limited') !!}</li>
+									<li>{!! Form::zfCheckbox('no_date_known', 'no date known (NOT IN USE YET)') !!}</li>
+									<li>{!! Form::zfCheckbox('spotlight', 'spotlight') !!}</li>
+								</ul>
+							</div>
+						</div>
 					</div>
-					<div class="small-6 cell">
+					<div class="cell large-6">
                         <div class="grid-x grid-padding-x">
                             <div class="cell auto">
-                                {!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
+                                
                             </div>
                         </div>
 
-						<h6>Status</h6>
-						<div class="media-object">
-							<div class="media-object-section">{!! Form::zfCheckbox('concept', 'concept') !!}</div>
-							<div class="media-object-section">{!! Form::zfCheckbox('offline', 'offline') !!}</div>
-							<div class="media-object-section">{!! Form::zfCheckbox('sold_out', 'sold out') !!}</div>
-						</div>
-						<div class="media-object">
-							<div class="media-object-section">{!! Form::zfCheckbox('cancelled', 'cancelled') !!}</div>
-							<div class="media-object-section">{!! Form::zfCheckbox('limited', 'limited') !!}</div>
-							<div class="media-object-section">{!! Form::zfCheckbox('spotlight', 'spotlight') !!}</div>
+						<div style="padding: 0 0 1.25rem 0;">{!! Form::quill('including', null, $arrangement->including ?? null) !!}</div>
+						<div style="padding: 1.25rem 0;">{!! Form::quill('excluding', null, $arrangement->excluding ?? null) !!}</div>
+					</div>
+				</div>
+			</fieldset>
+            <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
+                <div class="clearfix">
+                    <div class="float-right">
+                        <button class="button" type="submit" style="margin: 1.1rem;">Save</button>
+                    </div>
+                </div>
+            </div>
+		</div>
+	</div>
+
+	<div class="grid-x grid-padding-x grid-padding-y" id="date-and-time" style="border-bottom: 1px solid #cacaca">
+		<div class="cell large-3">
+			<h4 class="subheader">@icon('b-calendar') Date & Time</h4>
+			<p class="lead">Basic information about the trip</p>
+		</div>
+		<div class="cell large-9">
+			<fieldset class="fieldset" style="margin-bottom: 0px;">
+				<div class="grid-x grid-padding-x">
+					<div class="cell auto">
+						<div class="grid-x grid-padding-x large-up-4">
+							<div class="cell">
+								{!! Form::inputWithIcon('date', 'departure_date', ucfirst(__('date of departure')), true, 'b-luggage') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('date', 'homecoming_date', ucfirst(__('date of homecoming')), true, 'b-home') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('date', 'bookable_from_date', ucfirst(__('Bookable from')), true, 'b-calendar') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('date', 'bookable_till_date', ucfirst(__('bookable till')), true, 'b-calendar') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('date', 'deadline', 'Booking deadline', true, 'b-calendar') !!}
+							</div>
 						</div>
 						
-						<div class="media-object">
-							<div class="media-object-section">{!! Form::zfCheckbox('allotment', 'allotment') !!}</div>
-						</div>
-
 					</div>
 				</div>
+			</fieldset>
 
-				<h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>@icon('b-calendar') Date &amp; Time</span></h5>
-				<div class="clearfix">
-					<div class="float-right">
-						{!! Form::zfCheckbox('no_date_known', 'no date known (NOT IN USE YET)') !!}
-					</div>
-					<div class="float-left">
-						<h6 class="subheader">Arrangement range</h6>
-					</div>
-				</div>
-				
+            <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
+                <div class="clearfix">
+                    <div class="float-right">
+                        <button class="button" type="submit" style="margin: 1.1rem;">Save</button>
+                    </div>
+                </div>
+            </div>
+		</div>
+	</div>
+
+	<div class="grid-x grid-padding-x grid-padding-y" id="addresses" style="border-bottom: 1px solid #cacaca">
+		<div class="cell large-3">
+			<h4 class="subheader">@icon('b-map') Addresses</h4>
+			<p class="lead">Basic information about the trip</p>
+		</div>
+		<div class="cell large-9">
+			<fieldset class="fieldset" style="margin-bottom: 0px;">
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
-						{!! Form::inputWithIcon('date', 'departure_date', ucfirst(__('date of departure')), true, 'b-luggage') !!}
+						{!! Form::inputWithIcon('text', 'start_address', 'address start location', true, 'b-map-marker', $arrangement->start_address ?? null) !!}
 					</div>
 					<div class="auto cell">
-						{!! Form::inputWithIcon('date', 'homecoming_date', ucfirst(__('date of homecoming')), true, 'b-home') !!}
-					</div>
-				</div>
-
-				<h6 class="subheader">Bookable range</h6>
-				<div class="grid-x grid-padding-x">
-					<div class="auto cell">
-						{!! Form::inputWithIcon('date', 'bookable_from_date', ucfirst(__('from')), true, 'b-calendar') !!}
-					</div>
-					<div class="auto cell">
-						{!! Form::inputWithIcon('date', 'bookable_till_date', ucfirst(__('till')), true, 'b-calendar') !!}
-					</div>
-				</div>
-
-                <h6 class="subheader">Event dates</h6>
-				<div class="grid-x grid-padding-x">
-					<div class="auto cell callout">
-						{!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar') !!}
-						{!! Form::inputWithIcon('time', 'event_time', 'Time of the event', true, 'b-clock') !!}
-					</div>
-					<div class="auto cell callout">
-						{!! Form::inputWithIcon('date', 'deadline', 'Booking deadline', true, 'b-calendar') !!}
-						{!! Form::inputWithIcon('time', 'time_limit', 'Time limit', true, 'b-clock') !!}
-					</div>
-				</div>
-
-                <h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0;"><span>@icon('b-map') {{ ucfirst(__('adresses')) }}</span></h5>
-
-				<div class="grid-x grid-padding-x">
-					<div class="auto cell">
-						{!! Form::inputWithIcon('text', 'start_address', 'address start location', true, 'b-map-marker', $arrangement->start_adderss ?? null) !!}
-					</div>
-					<div class="auto cell">
-						{!! Form::inputWithIcon('text', 'finish_address', 'address finish location', true, 'b-map-marker', $arrangement->start_adderss ?? null) !!}
+						{!! Form::inputWithIcon('text', 'finish_address', 'address finish location', true, 'b-map-marker', $arrangement->finish_address ?? null) !!}
 					</div>
 				</div>
 
 				{!! Form::inputWithIcon('text', 'expo_address', 'address expo', true, 'b-map-marker') !!}
-
-                <h5 class="type-sidelines soft" style="padding: 1.25rem 0 0 0"><span>@icon('b-initial-letter') Text</span></h5>
-
-				<div style="padding: 0 0 1.25rem 0;">{!! Form::quill('including', null, $arrangement->including ?? null) !!}</div>
-				<div style="padding: 1.25rem 0;">{!! Form::quill('excluding', null, $arrangement->excluding ?? null) !!}</div>
-
-				{!! Form::inputWithIcon('text', 'weather', 'weather', false, 'b-cloud') !!}
-                {!! Form::inputWithIcon('text', 'event_memory', 'event memory', false, 'b-medal') !!}
-                
-                <div style="padding:1.25rem 0">{!! Form::quill('intro', null, $arrangement->intro ?? null) !!}</div>
-                <div style="padding:1.25rem 0">{!! Form::quill('description', null, $arrangement->description ?? null) !!}</div>                
-                <div style="padding:1.25rem 0">{!! Form::quill('pasta', null, $arrangement->pasta ?? null) !!}</div>                
-                <div style="padding:1.25rem 0">{!! Form::quill('expo', null, $arrangement->expo ?? null) !!}</div>                
-                <div style="padding:1.25rem 0 0 0">{!! Form::quill('course', null, $arrangement->course ?? null) !!}</div>                
-
-				<div class="small button-group no-gap" style="margin-top: 35px;">
-					<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
-					{!! Form::button(icon('b-save')." ".__('save'), ['type' => 'submit', 'class' => 'button']) !!}
-				</div>
 			</fieldset>
-			
+
+            <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
+                <div class="clearfix">
+                    <div class="float-right">
+                        <button class="button" type="submit" style="margin: 1.1rem;">Save</button>
+                    </div>
+                </div>
+            </div>
 		</div>
-		<div class="large-6 cell">
-			@isset ($arrangement)
-			<fieldset class="fieldset">
-				<legend>Images</legend>
-				<div class="float-right">
-					<a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('files') }}</a>
-				</div>
-				<h5>Arrangement images</h5>
-				
+	</div>
+
+	<div class="grid-x grid-padding-x grid-padding-y" id="images" style="border-bottom: 1px solid #cacaca;">
+		<div class="cell large-3">
+			<h4 class="subheader">@icon('b-picture') Images</h4>
+			<p class="lead">Basic information about the trip</p>
+			<a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('files') }}</a>
+		</div>
+		<div class="cell large-9">
+			<fieldset class="fieldset" style="margin-bottom: 0px;">
 				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('header')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('header')) }}
 						{!! Form::select('images[header]', $headers, $arrangement->images->header ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('square')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('square')) }}
 						{!! Form::select('images[square]', $squares, $arrangement->images->square ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('card')) }}
 						{!! Form::select('images[spotlight-card]', $cards, $arrangement->images->{"spotlight-card"} ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 				</div>
 				
-				<h5>Information images</h5>
-
-				<div class="grid-x grid-padding-x">
+				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
-						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('course map')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('course map')) }}
 						{!! Form::select('images[coursemap]', $maps, $arrangement->images->coursemap ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label data-tooltip class="top" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('elevation map')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('elevation map')) }}
 						{!! Form::select('images[elevationmap]', $maps, $arrangement->images->elevationmap ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 
 				</div>
 
-				<h5>Slides</h5>
-				<div class="grid-x grid-padding-x">
+				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
-						<label data-tooltip class="top" tabindex="2" title="Hello">@icon('b-picture') {{ ucfirst(__('slides')) }}</label>
+						<label>@icon('b-picture') {{ ucfirst(__('slides')) }}</label>
 						{!! Form::select('slides[]', $slides, $arrangement->slides ?? null, ['class' => 'select2', 'multiple']) !!}
 					</div>
 				</div>
@@ -212,26 +232,81 @@
 				
 				<div class="grid-x grid-padding-x grid-padding-y">
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('display')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('display')) }}
 						{!! Form::select('images[display]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('front')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
 						{!! Form::select('images[front]', $squares, $arrangement->images->front ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 					<div class="cell auto">
-						<label data-tooltip class="top" data-click-open="false" tabindex="2" title="Explanation of this images still needs to be filled in">@icon('b-picture') {{ ucfirst(__('card')) }}
+						<label>@icon('b-picture') {{ ucfirst(__('card')) }}
 							{!! Form::select('images[card]', $cards, $arrangement->images->card ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
 				</div>
 			</fieldset>
-			@endisset			
+
+            <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
+                <div class="clearfix">
+                    <div class="float-right">
+                        <button class="button" type="submit" style="margin: 1.1rem;">Save</button>
+                    </div>
+                </div>
+            </div>
 		</div>
+	</div>
+
+	<div class="grid-x grid-padding-x grid-padding-y" id="content" style="border-bottom: 1px solid #cacaca">
+		<div class="cell large-3">
+			<h4 class="subheader">@icon('b-initial-letter') Content</h4>
+			<p class="lead">Basic information about the trip</p>
+		</div>
+		<div class="cell large-9">
+			<fieldset class="fieldset" style="margin-bottom: 0px;">
+				<div class="grid-x grid-padding-x large-up-2">
+					<div class="cell">{!! Form::inputWithIcon('text', 'weather', 'weather', false, 'b-cloud') !!}</div>
+					<div class="cell">{!! Form::inputWithIcon('text', 'event_memory', 'event memory', false, 'b-medal') !!}</div>
+					<div class="cell">
+						<div style="padding:1.25rem 0">{!! Form::quill('intro', null, $arrangement->intro ?? null) !!}</div>
+					</div>
+					<div class="cell">
+						<div style="padding:1.25rem 0">{!! Form::quill('description', null, $arrangement->description ?? null) !!}</div>
+					</div>
+					<div class="cell">
+						<div style="padding:1.25rem 0">{!! Form::quill('pasta', null, $arrangement->pasta ?? null) !!}</div>
+					</div>
+					<div class="cell">
+						<div style="padding:1.25rem 0">{!! Form::quill('expo', null, $arrangement->expo ?? null) !!}</div>
+					</div>
+					<div class="cell">
+						<div style="padding:1.25rem 0">{!! Form::quill('course', null, $arrangement->course ?? null) !!}</div>
+					</div>
+					<div class="cell">
+						<div style="padding:1.25rem 0">
+							<label for="warming_up">@icon('b-video') Warming up
+								<textarea name="warming_up" id="warming_up" cols="30" rows="7">{{ $arrangement->warming_up ?? null }}</textarea>
+							</label>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+
+            <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
+                <div class="clearfix">
+                    <div class="float-right">
+                        <button class="button" type="submit" style="margin: 1.1rem;">Save</button>
+                    </div>
+                </div>
+            </div>
+		</div>
+	</div>
+
 
 	</div>
+
 {!! Form::close() !!}
 @endsection
 

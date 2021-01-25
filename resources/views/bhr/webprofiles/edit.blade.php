@@ -18,7 +18,7 @@
             <h4 class="subheader">{{ $wp->name }} - {{ $wp->code }} Core</h4>
             <p class="lead">Basic information that this profile will use throughout the website</p>
         </div>
-        <div class="large-9 xlarge-6 cell">
+        <div class="cell large-9">
             <fieldset class="fieldset" style="margin-bottom: 0px;">
                 <h4></h4>
                 <div class="grid-x grid-padding-x">
@@ -69,7 +69,7 @@
             <h4 class="subheader">Header</h4>
             <p class="lead">Buttons available in the header navigation of the website.</p>
         </div>
-        <div class="cell large-9 xlarge-6">
+        <div class="cell large-9">
             <fieldset class="fieldset" style="margin-bottom: 0px;">
             <div id="header-input-container">
                 <fieldset class="header-input-group" id="header_button_0">
@@ -104,7 +104,7 @@
             <h4 class="subheader">Footer</h4>
             <p class="lead">Buttons available in the footer navigation of the website.</p>
         </div>
-        <div class="cell large-9 xlarge-6">
+        <div class="cell large-9">
             <fieldset class="fieldset" style="margin-bottom: 0px;">
                 <div id="footer-input-container">
                     <fieldset class="footer-input-group" id="footer_button_0">
@@ -139,7 +139,7 @@
             <h4 class="subheader">Social media</h4>
             <p class="lead">Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae aliquid est incidunt quas facere accusantium ipsa quod dolor quo temporibus quis vero recusandae molestias fugit, dolores voluptatem consectetur at ullam.</p>
         </div>
-        <div class="cell large-9 xlarge-6">
+        <div class="cell large-9">
             <fieldset class="fieldset" style="margin-bottom: 0px;">
                 <div class="grid-x grid-padding-x grid-padding-y">
                     <div class="cell large-4 xlarge-2">
