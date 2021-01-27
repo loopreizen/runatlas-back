@@ -13,6 +13,7 @@
 		@slot('thead')
 		<th>{{ ucfirst(__('name')) }}</th>
 		<th>{{ ucfirst(__('length')) }}</th>
+		<th>{{ __('short code') }}</th>
 		<th><a href="{{ route('bhr-distances-create', $wp->uuid) }}" class="text success" style="margin-bottom: 0px;">@icon('b-plus') {{ strtoupper(__('create')) }}</a></th>
 		@endslot
 
@@ -21,6 +22,7 @@
 			<tr>
 				<td>{{ $dis->name }}</td>
 				<td>{{ $dis->length }}</td>
+				<td>{{ $dis->short_code }}</td>
 				<td width="300px">
 					<div class="button-group small no-gap">
 						<a href="{{ route('bhr-distances-show', [$wp->uuid, $dis->uuid]) }}" class="button clear">@icon('b-eye') view</a>

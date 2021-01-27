@@ -29,6 +29,11 @@ class DistanceController extends Controller
 
     public function store($wp, Request $request)
     {
+        $this->validate($request, [
+            "name" => "required",
+            "length" => 'required|numeric',
+        ]);
+
     	$dis = new Distance();
 
 		$dis->uuid = Uuid::uuid1()->toString();
@@ -36,7 +41,8 @@ class DistanceController extends Controller
     	$dis->name = $request->name;
     	$dis->cleanname = Str::slug($request->name);
         $dis->concept = $request->concept === 'on' ? true : false ;
-		$dis->offline = $request->offline === 'on' ? true : false ;
+        $dis->offline = $request->offline === 'on' ? true : false ;
+        $dis->short_code = $request->short_code;
     	$dis->length = $request->length;
 
     	$saved = $dis->save();
@@ -53,12 +59,18 @@ class DistanceController extends Controller
 
     public function update($wp, Request $request, Distance $distance)
     {
+        $this->validate($request, [
+            "name" => "required",
+            "length" => 'required|numeric',
+        ]);
+
 		$distance->webprofile_uuid = $wp->uuid;
     	$distance->name = $request->name;
     	$distance->cleanname = Str::slug($request->name);
         $distance->concept = $request->concept === 'on' ? true : false ;
 		$distance->offline = $request->offline === 'on' ? true : false ;
         $distance->length = $request->length;
+        $distance->short_code = $request->short_code;
 
     	$saved = $distance->save();
 
