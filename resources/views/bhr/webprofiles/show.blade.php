@@ -1,7 +1,7 @@
 @extends('bhr.layouts.showview')
 
 @section('title')
-{{ ucfirst(__('view :name', ['name' => $wp->name])) }}
+{{ $wp->name }}
 @endsection
 
 @section('title-navigation')
@@ -19,36 +19,28 @@
 <div class="grid-x grid-padding-x">
 	<div class="large-9 xlarge-6 cell">
 		<fieldset class="fieldset">
-			<legend>{{ ucfirst(__('basic')) }}</legend>
-			<div class="grid-x">
-				<div class="large-6 cell">
-					<dl class="dl">
-						<dt>{{ __('name') }}</dt>
-						<dd>
-							{{ $wp->name }}({{ $wp->code }}) <br>
-							<small class="subheader">{{ $wp->cleanname }}</small>
-						</dd>
-						<dt>{{ __('profile type') }}</dt>
-						<dd>{{ Str::title(str_replace('_', ' ', $wp->type)) }}</dd>
-						@if (!empty($wp->url))
-						<dt>{{ strtoupper(__('url')) }}</dt>
-						<dd>
-							<a href="{{ $wp->url }}" target="_blank">@icon('h-link') link</a>
-						</dd>
-						@endif
-						
-					</dl>
+			<div class="grid-x small-up-3">
+				<div class="cell">
+					<small>{{ __('code') }}</small> <br>
+					{{ $wp->code }} <br>
+					<small class="subheader">slug: {{ $wp->cleanname }}</small>
 				</div>
-				<div class="large-6 cell">
-					<dl class="dl">
-						<dt>{{ __('top five') }}</dt>
-						<dd>
-							{{ $wp->top_five }}
-						</dd>
-						<dt>{{ __('categories') }}</dt>
-						<dd>{{ $wp->categories }}</dd>
-						<dt></dt>
-					</dl>
+				<div class="cell">
+					<small>{{ __('profile type') }}</small> <br>
+					<strong>{{ Str::title(str_replace('_', ' ', $wp->type)) }}</strong>
+				</div>
+				@if (!empty($wp->url))
+				<div class="cell">
+					<small>@icon('h-link') {{ strtoupper(__('url')) }}</small> <br>
+					<a href="{{ $wp->url }}" target="_blank">{{ $wp->url }}</a>
+				</div>
+				@endif
+			</div>
+
+			<div class="grid-x grid-padding-x">
+				<div class="cell auto">
+					<small>logo</small> <br>
+					<img src="http://placehold.it/600x200" alt="">
 				</div>
 			</div>
 		</fieldset>

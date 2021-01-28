@@ -38,4 +38,7 @@ class WebProfileRepository
 		return $this->webprofile->where('cleanname', $cleanname)->get();
 	}
 
+	public function fullDomains(){
+		return $this->webprofile->where('type', 'full_domain')->get();
+	}
 }

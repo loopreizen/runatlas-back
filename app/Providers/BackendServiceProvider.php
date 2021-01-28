@@ -3,11 +3,9 @@
 namespace App\Providers;
 
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Collective\Html\FormFacade as Form;
-use Collective\Html\HtmlFacade as Html;
 
 class BackendServiceProvider extends ServiceProvider
 {
@@ -35,14 +33,6 @@ class BackendServiceProvider extends ServiceProvider
         );
 
         //Dashboard Components
-        /*        
-        Blade::include('bhr.components.input');
-        Blade::include('bhr.components.select');
-        Blade::include('bhr.components.hidden');
-        Blade::include('bhr.components.switchinput');
-        Blade::include('bhr.components.textarea');
-        Blade::include('bhr.components.submit');
-*/
         Blade::aliasComponent('bhr.components.table', 'bhrtable');
         Blade::aliasComponent('bhr.components.hidden', 'hidden');
 

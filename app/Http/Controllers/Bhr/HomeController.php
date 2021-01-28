@@ -3,12 +3,18 @@
 namespace App\Http\Controllers\Bhr;
 
 use App\Http\Controllers\Controller;
+use App\Repositories\Bhr\WebProfileRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
 class HomeController extends Controller
 {
+
+    public function __construct(WebProfileRepository $webprofiles){
+        $this->webprofiles = $webprofiles;
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -18,8 +24,8 @@ class HomeController extends Controller
     {
         // $des = \App\Destination::first();
         // print $des->getKeyName();
-
-        return view('bhr.home.index');
+        $webprofiles = $this->webprofiles->fullDomains();
+        return view('bhr.home.index', compact('webprofiles'));
     }
 
     /**

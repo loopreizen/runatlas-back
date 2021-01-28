@@ -21,7 +21,7 @@
               <li><a href="{{ route('bhr-destinations-home', $wp->uuid) }}">@icon('b-picture') <span class="app-dashboard-sidebar-text">Destinations</span></a></li>
               <li><a href="{{ route('bhr-airports-home', $wp->uuid) }}">@icon('b-map-aerial') <span class="app-dashboard-sidebar-text">Airports</span></a></li>
               <li><a href="{{ route('bhr-distances-home', $wp->uuid) }}">@icon('b-ruler') <span class="app-dashboard-sidebar-text">Distances</span></a></li>
-              <li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-file') <span class="app-dashboard-sidebar-text">Arrangements</span></a></li>
+              <li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-passport') <span class="app-dashboard-sidebar-text">Arrangements</span></a></li>
               <li class="menu-text">{{ $wp->name }} Inhoud</li>
               {{-- <li><a href="{{ route('bhr-contacts-home', $wp->uuid) }}">@icon('b-comments') <span class="app-dashboard-sidebar-text">Contacts</span></a></li> --}}
               <li><a href="{{ route('bhr-ambassadors-home', $wp->uuid) }}">@icon('b-user-family') <span class="app-dashboard-sidebar-text">Ambassadors</span></a></li>

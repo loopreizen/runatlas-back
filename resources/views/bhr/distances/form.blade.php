@@ -39,6 +39,8 @@
 
 				{!! Form::inputWithIcon('text', 'length', 'Length', true, 'b-ruler') !!}
 
+				{!! Form::inputWithIcon('text', 'short_code', 'Short code', true, 'b-code') !!}
+
 				<div class="small button-group no-gap">
 					<a href="{{ url()->previous() }}" class="button clear">{{ __('back') }}</a>
 					{!! Form::button(icon('b-save')." ".__('save'), ['type' => 'submit', 'class' => 'button']) !!}
