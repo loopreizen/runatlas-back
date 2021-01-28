@@ -130,9 +130,9 @@
 							<div class="cell">
 								{!! Form::inputWithIcon('date', 'bookable_from_date', ucfirst(__('Bookable from')), true, 'b-calendar') !!}
 							</div>
-							<div class="cell">
+							{{-- <div class="cell">
 								{!! Form::inputWithIcon('date', 'bookable_till_date', ucfirst(__('bookable till')), true, 'b-calendar') !!}
-							</div>
+							</div> --}}
 							<div class="cell">
 								{!! Form::inputWithIcon('date', 'deadline', 'Booking deadline', true, 'b-calendar') !!}
 							</div>

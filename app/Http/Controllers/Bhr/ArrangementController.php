@@ -24,8 +24,8 @@ class ArrangementController extends Controller
 
     public function index($wp, $d = null)
     {
-    	$arrangements = !is_null($d) ? Arrangement::where('destination_uuid', $d->uuid)->whereNotNull('name')->orderBy('name')->get() : Arrangement::where('webprofile_uuid', $wp->uuid)->whereNotNull('name')->orderBy('destination_uuid')->get() ;
-    	return view('bhr.arrangements.index', compact('wp', 'd', 'arrangements'));
+        $arrangements = !is_null($d) ? Arrangement::where('destination_uuid', $d->uuid)->whereNotNull('name')->orderBy('name')->get() : Arrangement::where('webprofile_uuid', $wp->uuid)->whereNotNull('name')->orderBy('destination_uuid')->get() ;
+        return view('bhr.arrangements.index', compact('wp', 'd', 'arrangements'));
     }
 
     public function show($wp, Arrangement $arrangement)
@@ -84,7 +84,7 @@ class ArrangementController extends Controller
             $slides[$slide->path] = $slide->name;
         }
 
-    	return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection', 'headers', 'squares', 'cards', 'maps', 'slides'));
+        return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection', 'headers', 'squares', 'cards', 'maps', 'slides'));
     }
 
     public function store($wp, Request $request)
@@ -111,7 +111,7 @@ class ArrangementController extends Controller
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
-        $arrangement->bookable_till_date = $request->bookable_till_date;
+        // $arrangement->bookable_till_date = $request->bookable_till_date; #REDACTED
         $arrangement->event_date = Carbon::parse($request->event_date);
         $arrangement->event_time = Carbon::parse($request->event_time)->format("H:i");
         $arrangement->time_limit = Carbon::parse($request->time_limit)->format("H:i");
@@ -157,7 +157,7 @@ class ArrangementController extends Controller
 
         # Redirect back to view
         return redirect()->route('bhr-arrangements-home', [$wp->uuid, 'd' => $request->destination_uuid])
-                         ->with('success', ucfirst(__('arrangement saved').'!'));
+                ->with('success', ucfirst(__('arrangement saved').'!'));
     }
 
     public function edit($wp, Arrangement $arrangement)
@@ -229,7 +229,7 @@ class ArrangementController extends Controller
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
         $arrangement->bookable_from_date = $request->bookable_from_date;
-        $arrangement->bookable_till_date = $request->bookable_till_date;
+        // $arrangement->bookable_till_date = $request->bookable_till_date; #REDACTED
         $arrangement->event_date = Carbon::parse($request->event_date);
         $arrangement->event_time = Carbon::parse($request->event_time)->format("H:i");
         $arrangement->time_limit = Carbon::parse($request->time_limit)->format("H:i");

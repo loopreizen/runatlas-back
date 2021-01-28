@@ -13,23 +13,13 @@
     <button class="dropdown button clear" data-toggle="go-back-option-dropdown">
         @icon('b-arrow-left') {{ __('back') }}
     </button>
-    <button class="dropdown button" data-toggle="go-to-action-dropdown">{{ __('actions') }}</button>
-	<a href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}" class="button warning">@icon('b-pencil') {{ __('edit') }}</a>
+
 </div>
 
 <div class="dropdown-pane" id="go-back-option-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
     <ul class="vertical menu">
         <li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-arrow-left') {{ __('home') }}</a></li>
         <li><a href="{{ route('bhr-arrangements-home', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-arrow-left') {{ __('isolated home') }}</a></li>
-    </ul>
-</div>
-
-<div class="dropdown-pane" id="go-to-action-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
-    <ul class="vertical menu">
-        <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
-        <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
-        <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('go to files') }}</a></li>
-        <li><a href="{{ route('bhr-arrangements-copy', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-copy') {{ __('copy arrangement') }}</a></li>
     </ul>
 </div>
 @endsection
@@ -44,6 +34,23 @@
 @endpush
 
 @section('content')
+
+<div class="grid-x grid-padding-x">
+    <div class="cell auto">
+        <div class="text-right">
+            <p class="lead">Quick menu</p>
+        </div>
+        <ul class="menu align-right">
+            <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
+            <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
+            <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('media') }}</a></li>
+            <li><a href="{{ route('bhr-arrangements-copy', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-copy') {{ __('copy arrangement') }}</a></li>
+
+            <li><a class="button warning" href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-pencil') {{ __('edit') }}</a></li>
+        </ul>
+    </div>
+</div>
+
 <div class="grid-x grid-padding-x grid-padding-y">
 	<div class="large-8 cell">
         <fieldset class="fieldset">
