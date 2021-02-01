@@ -38,34 +38,34 @@ class Media extends Model implements Searchable
     /**
      * Scopes
      */
-    public function scopeHeaders():? Collection
+    public function scopeHeaders($query):? Collection
     {
-        return $this->where('type', 'image')->where('preset', 'header')->get();
+        return $query->where('type', 'image')->where('preset', 'header')->get();
     }
 
-    public function scopeSquares():? Collection
+    public function scopeSquares($query):? Collection
     {
-        return $this->where('type', 'image')->where('preset', 'square')->get();
+        return $query->where('type', 'image')->where('preset', 'square')->get();
     }
 
-    public function scopeCards(): ?Collection
+    public function scopeCards($query):? Collection
     {
-        return $this->where('type', 'image')->where('preset', 'spotlight-card')->get();
+        return $query->where('type', 'image')->where('preset', 'spotlight-card')->get();
     }
 
-    public function scopeDisplay(): ?Collection
+    public function scopeDisplay($query):? Collection
     {
-        return $this->where('type', 'image')->where('preset', 'display-card')->get();
+        return $query->where('type', 'image')->where('preset', 'display-card')->get();
     }
 
-    public function scopeMaps(): ?Collection
+    public function scopeMaps($query):? Collection
     {
-        return $this->where('type', 'image')->where('preset', 'map')->get();
+        return $query->where('type', 'image')->where('preset', 'map')->get();
     }
 
-    public function scopeSlides(): ?Collection
+    public function scopeSlides($query):? Collection
     {
-        return $this->where('type', 'image')->where('preset', 'slide')->get();
+        return $query->where('type', 'image')->where('preset', 'slide')->get();
     }
 
 }

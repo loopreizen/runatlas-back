@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Bhr;
 
 use App\Page;
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Media;
 use Ramsey\Uuid\Uuid;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class PageController extends Controller
 {
@@ -22,7 +23,12 @@ class PageController extends Controller
 
     public function create($wp)
     {
-    	return view('bhr.pages.form', compact('wp'));
+        $headers[] = "Fill the slider...";
+        foreach (Media::where('model', 'pages')->headers() as $header)
+        {
+            $headers[$header->path] = $header->name;
+        }
+    	return view('bhr.pages.form', compact('wp', 'headers'));
     }
 
     public function store($wp, Request $request)
@@ -33,6 +39,7 @@ class PageController extends Controller
         $page->cleanname = \Str::slug($request->name);
         $page->url_slug = \Str::slug($request->type)."/".\Str::slug($request->name);
         $page->type = $request->type;
+        $page->header = $request->header;
         $page->content = $request->content;
         $page->concept = checkbox($request->concept);
         $page->offline = checkbox($request->offline);
@@ -44,7 +51,12 @@ class PageController extends Controller
 
     public function edit($wp, Page $page)
     {
-    	return view('bhr.pages.form', compact('wp', 'page'));
+        $headers[] = "Fill the slider...";
+        foreach (Media::where('model', 'pages')->headers() as $header)
+        {
+            $headers[$header->path] = $header->name;
+        }
+    	return view('bhr.pages.form', compact('wp', 'page', 'headers'));
     }
 
     public function update($wp, Request $request, Page $page)
@@ -53,6 +65,7 @@ class PageController extends Controller
         $page->cleanname = \Str::slug($request->name);
         $page->url_slug = \Str::slug($request->type)."/".\Str::slug($request->name);
         $page->type = $request->type;
+        $page->header = $request->header;
         $page->content = $request->content;
         $page->concept = checkbox($request->concept);
         $page->offline = checkbox($request->offline);
@@ -62,8 +75,9 @@ class PageController extends Controller
         return redirect()->route('bhr-pages-edit', [$wp->uuid, $page->id])->with('success',ucfirst(__('page has been saved'))."!");
     }
 
-    public function destroy()
+    public function destroy(Page $page)
     {
-    	// Do nothing
+        $page->delete();
+        return redirect()->route('bhr-page-home', [$wp->uuid])->with('info', ucfirst(__('page has been removed')));
     }
 }

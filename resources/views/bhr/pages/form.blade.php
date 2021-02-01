@@ -48,6 +48,13 @@
                     </div>
                 </div>
 
+                <div class="grid-x grid-padding-x grid-padding-y">
+					<div class="cell auto">
+						<label>@icon('b-picture') {{ ucfirst(__('headers')) }}</label>
+						{!! Form::select('header[]', $headers, $page->header ?? null, ['class' => 'select2', 'multiple']) !!}
+					</div>
+				</div>
+
                 <textarea name="content" id="editor">
                     {!! $page->content ?? old('content') !!}
                 </textarea>
@@ -65,6 +72,11 @@
 
 @push('scripts')
     <script src="{{ asset('ckeditor/ckeditor.js') }}"></script>
+    <script type="text/javascript">
+        $('.select2').select2({
+            placeholder: "Select an option...",
+        });
+    </script>
     <script>
         ClassicEditor
             .create(document.querySelector('#editor'), {

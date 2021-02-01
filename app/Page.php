@@ -17,6 +17,7 @@ class Page extends Model
 	protected $casts = [
 		'concept' => 'boolean',
 		'offline' => 'boolean',
+		'header' => 'object'
 	];
 
 	public function getRouteKey(){

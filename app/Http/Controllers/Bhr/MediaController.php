@@ -30,6 +30,9 @@ class MediaController extends Controller
         ], 
         "hotel" => [
             "square"
+        ],
+        "pages" => [
+            "header"
         ]];
 
         $this->presets = [
