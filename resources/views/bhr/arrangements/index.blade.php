@@ -23,7 +23,7 @@
 			<th>Event</th>
 			<th>Departure Date</th>
 			<th>Bookable Dates</th>
-			<th>Distances</th>
+			<th>Images</th>
 			<th>Hotels</th>
 			<th>Airports</th>
 			@if (!is_null($d))
@@ -38,6 +38,9 @@
 			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }}>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					<h6 class="dashboard-table-text">{{ $a->name }}</h6>
+					@if ($a->spotlight)
+						<span class="label cta">Spotlight</span>
+					@endif
 					<span class="dashboard-table-timestamp">{{ __('added on') }}: {{ $a->created_at->format('d-m-Y') }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
@@ -60,10 +63,20 @@
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('opens :from_date', ['from_date' => $a->bookable_from_date])) }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					@if (!is_null($a->distance))
-					<span class="label">{{ $a->distance->length }}</span>
+					@if ($a->images->{"spotlight-card"} !== "0")
+					<span class="label">Sp</span>
 					@else
-					<span class="label alert">NO DISTANCE</span>
+					<span class="label secondary">Sp</span>
+					@endif
+					@if ($a->images->square !== "0")
+					<span class="label">Sq</span>
+					@else
+					<span class="label secondary">Sq</span>
+					@endif
+					@if ($a->images->header !== "0")
+					<span class="label">H</span>
+					@else
+					<span class="label secondary">H</span>
 					@endif
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
