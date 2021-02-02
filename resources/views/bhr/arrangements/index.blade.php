@@ -63,17 +63,17 @@
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('opens :from_date', ['from_date' => $a->bookable_from_date])) }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					@if ($a->images->{"spotlight-card"} !== "0")
+					@if (object_image_exists($a->images, 'spotlight-card'))
 					<span class="label">Sp</span>
 					@else
 					<span class="label secondary">Sp</span>
 					@endif
-					@if ($a->images->square !== "0")
+					@if (object_image_exists($a->images, 'square'))
 					<span class="label">Sq</span>
 					@else
 					<span class="label secondary">Sq</span>
 					@endif
-					@if ($a->images->header !== "0")
+					@if (object_image_exists($a->images, 'header'))
 					<span class="label">H</span>
 					@else
 					<span class="label secondary">H</span>

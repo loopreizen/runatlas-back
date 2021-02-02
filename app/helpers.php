@@ -178,6 +178,12 @@ if (!function_exists('is_even')) {
     }
 }
 
+if (!function_exists('object_image_exists')){
+    function object_image_exists($object, $prop)
+    {
+        return (!is_null($object) && property_exists($object, $prop) && $object->{$prop} !== "0");
+    }
+}
 
 if(!function_exists('words')){
     /**
