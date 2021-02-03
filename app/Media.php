@@ -40,32 +40,32 @@ class Media extends Model implements Searchable
      */
     public function scopeHeaders($query):? Collection
     {
-        return $query->where('type', 'image')->where('preset', 'header')->get();
+        return $this->where('type', 'image')->where('preset', 'header')->get();
     }
 
     public function scopeSquares($query):? Collection
     {
-        return $query->where('type', 'image')->where('preset', 'square')->get();
+        return $this->where('type', 'image')->where('preset', 'square')->get();
     }
 
     public function scopeCards($query):? Collection
     {
-        return $query->where('type', 'image')->where('preset', 'spotlight-card')->get();
+        return $this->where('type', 'image')->where('preset', 'spotlight-card')->get();
     }
 
     public function scopeDisplay($query):? Collection
     {
-        return $query->where('type', 'image')->where('preset', 'display-card')->get();
+        return $this->where('type', 'image')->where('preset', 'display-card')->get();
     }
 
     public function scopeMaps($query):? Collection
     {
-        return $query->where('type', 'image')->where('preset', 'map')->get();
+        return $this->where('type', 'image')->where('preset', 'map')->get();
     }
 
     public function scopeSlides($query):? Collection
     {
-        return $query->where('type', 'image')->where('preset', 'slide')->get();
+        return $this->where('type', 'image')->where('preset', 'slide')->get();
     }
 
 }
