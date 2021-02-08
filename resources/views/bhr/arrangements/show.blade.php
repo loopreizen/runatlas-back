@@ -175,7 +175,7 @@
                                                 </g>
                                             </g>
                                         </g>
-                                    </svg> {{ Carbon\Carbon::parse($arrangement->bookable_till_date)->formatLocalized('%a, %d %B %Y') }}
+                                    </svg> {{ Carbon\Carbon::parse($arrangement->deadline)->formatLocalized('%a, %d %B %Y') }}
                                 </li>
                             </ul>
                         </div>
