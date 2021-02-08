@@ -59,7 +59,7 @@
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('homecoming date')) }}: {{ $a->homecoming_date }}, {{ __("$a->duration nights") }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
-					<h6 class="dashboard-table-next">{{ ucfirst(__('closes on'))." ".\Carbon\Carbon::parse($a->bookable_till_date)->formatLocalized('%A, %d %B %Y') }}</h6>
+					<h6 class="dashboard-table-next">{{ ucfirst(__('closes on'))." ".\Carbon\Carbon::parse($a->deadline)->formatLocalized('%A, %d %B %Y') }}</h6>
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('opens :from_date', ['from_date' => $a->bookable_from_date])) }}</span>
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
