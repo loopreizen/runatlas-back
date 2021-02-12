@@ -189,6 +189,21 @@
                             </p>
                         </div>
                     </div>
+
+                    <div class="grid-x grid-padding-x">
+                        <div class="cell auto">
+                            <strong>Checks</strong><br>
+                            <span class="label {{ $arrangement->isPublished() ?: "secondary" }}">Published</span>
+                            <span class="label {{ $arrangement->isOnline() ?: "secondary" }}">Online</span>
+                            <span class="label {{ $arrangement->isSoldOut() ?: "secondary" }}">Sold Out</span>
+                            <span class="label {{ $arrangement->isCancelled() ?: "secondary" }}">Cancelled</span> <br>
+                            <span class="label {{ $arrangement->isBookable() ?: "secondary" }}">Bookable</span>
+                            <span class="label {{ $arrangement->isExpired() ?: "secondary" }}">Expired</span>
+                            <span class="label {{ $arrangement->isPreSignUp() ?: "secondary" }}">Pre Sign Up</span> <br>
+                            <span class="label {{ $arrangement->isSellable() ?: "secondary" }}">Sellable</span>
+                            <span class="label {{ $arrangement->inSpotlight() ?: "secondary" }}">In Spotlight</span> <br>
+                        </div>
+                    </div>
                 </div>
                 <div class="cell large-4">
                     <div class="float-right text-right">
@@ -198,13 +213,13 @@
                         </div>
                         <br>
                         <ul class="menu vertical">
-                            <li><span class="label {!! $arrangement->concept ? "" : "secondary" !!}"> concept</span></li>
+                            <li><span class="label {!! $arrangement->concept ?: "secondary" !!}"> concept</span></li>
                             <li><span class="label {!! $arrangement->offline ? "alert" : "secondary" !!}"> offline</span></li>
                             <li><span class="label {!! $arrangement->sold_out ? "alert" : "secondary" !!}"> sold out</span></li>
                             <li><span class="label {!! $arrangement->cancelled ? "warning" : "secondary" !!}"> cancelled</span></li>
                             <li><span class="label {!! $arrangement->limited ? "warning" : "secondary" !!}"> limited</span></li>
                             <li><span class="label {!! $arrangement->spotlight ? "cta" : "secondary" !!}"> spotlight</span></li>
-                            <li><span class="label {!! $arrangement->allotment ? "" : "secondary" !!}"> allotment</span></li>
+                            <li><span class="label {!! $arrangement->allotment ?: "secondary" !!}"> allotment</span></li>
                         </ul>
                     </div>
                 </div>

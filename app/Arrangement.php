@@ -51,6 +51,14 @@ class Arrangement extends Model implements Searchable
 		'geo_finish' => 'object',
 		'geo_expo' => 'object',
 		'day_by_day' => 'object',
+		'concept' => 'boolean',
+		'offline' => 'boolean',
+		'sold_out' => 'boolean',
+		'cancelled' => 'boolean',
+		'limited' => 'boolean',
+		'spotlight' => 'boolean',
+		'allotment' => 'boolean',
+		'no_date_known' => 'boolean'
 	];
 	protected $appends = [
 		'departure_date_raw',
@@ -256,55 +264,143 @@ class Arrangement extends Model implements Searchable
 	}
 
 	/**
-     * Scopes
-     */
-   	public function scopeOnline($query)
-   	{
-   		return $query->where('offline', false);
-   	}
+	 * Checks
+	 */
 
-   	public function scopeOffline($query)
-   	{
-   		return $query->where('offline', true);
-   	}
+	public function isPublished()
+	{
+		return $this->concept === false;
+	}
+
+	public function isOnline()
+	{
+		return $this->isPublished() &&
+			$this->offline === false &&
+			!is_null($this->creation_method);
+	}
+
+	public function isSoldOut()
+	{
+		return $this->isOnline() &&
+			$this->sold_out === true;
+	}
+
+	public function isCancelled()
+	{
+		return $this->isOnline() &&
+			$this->cancelled === true;
+	}
+
+	public function isSellable()
+	{
+		return !$this->isSoldOut() &&
+			!$this->isCancelled();
+	}
+
+	public function isExpired()
+	{
+		return $this->isOnline() &&
+			Carbon::parse($this->deadline)->isPast();
+	}
+
+	public function isPreSignUp()
+	{
+		return $this->isOnline() &&
+			Carbon::parse($this->bookable_from_date)->isFuture();
+	}
+
+	public function isBookable()
+	{
+		return $this->isSellable() &&
+			!$this->isExpired() &&
+			!$this->isPreSignUp();
+	}
+
+	public function inSpotlight()
+	{
+		return $this->isBookable() &&
+			$this->spotlight === true;
+	}
+
+	/**
+	 * Scopes
+	 */
+	public function scopePublished($query)
+	{
+		return $query->where('concept', false);
+	}
+
+	public function scopeNotPublished($query)
+	{
+		return $query->where('concept', true);
+	}
+
+	public function scopeOnline($query)
+	{
+		return $query->published()->where('offline', false)->whereNotNull('creation_method');
+	}
+
+	public function scopeOffline($query)
+	{
+		return $query->published()->where('offline', true)->whereNotNull('creation_method');
+	}
+
+	public function scopeSoldOut($query)
+	{
+		return $query->online()->where('sold_out', true);
+	}
 
 	public function scopeCancelled($query)
 	{
-		return $query->where('cancelled', true);
+		return $query->online()->where('cancelled', true);
 	}
 
-	public function scopeLimited($query){
-		return $query->where('limited', true);
+	public function scopeSellable($query){
+		return $query->online()->where('cancelled', false)->where('sold_out', false);
 	}
 
-   	public function scopePublished($query)
-   	{
-   		return $query->where('concept', false);
-   	}
+	public function scopeExpired($query)
+	{
+		return $query->sellable()->where('deadline', '<=', cpdate(now())->format('Y-m-d'));
+	}
 
-   	public function scopeConcept($query)
-   	{
-   		return $query->where('concept', false);
-   	}
+	public function scopeNotExpired($query)
+	{
+		return $query->sellable()->where('deadline', '>', cpdate(now())->format('Y-m-d'));
+	}
 
-   	public function scopeActive($query)
-   	{
-   		return $query->where('concept', false)->where('offline', false);
-   	}
+	public function scopePreSignUp($query)
+	{
+		return $query->sellable()->where('bookable_from_date', '>=', cpdate(now())->format('Y-m-d'));
+	}
 
-   	public function scopeWithRaces($query)
-   	{
-   		return $query->has('distances')->get();
-   	}
+	public function scopeNotPreSignUp($query)
+	{
+		return $query->sellable()->where('bookable_from_date', '<', cpdate(now())->format('Y-m-d'));
+	}
 
-   	public function scopeDeparture($query, $departure_date)
-   	{
-   		return $query->where('departure_date', $departure_date)->get();
-   	}
+	public function scopeBookable($query)
+	{
+		return $query->notExpired()->notPreSignUp();
+	}
 
-   /**
-    * Searchable 
-    */
+	public function scopeSpotlight($query)
+	{
+		return $query->bookable()->where('spotlight', true);
+	}
+
+	public function scopeWithRaces($query)
+	{
+		return $query->has('distances')->get();
+	}
+
+	public function scopeDeparture($query, $departure_date)
+	{
+		return $query->where('departure_date', $departure_date)->get();
+	}
+	/**
+     * Searchable 
+     */
 	public function getSearchResult(): SearchResult
 	{
 		// $url = route('bhr-destinations-show', [$this->webprofile_uuid, $this->uuid]);
