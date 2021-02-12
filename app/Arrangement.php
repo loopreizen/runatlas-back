@@ -316,6 +316,12 @@ class Arrangement extends Model implements Searchable
 			!$this->isPreSignUp();
 	}
 
+	public function isLimited()
+	{
+		return $this->isSellable() &&
+			$this->limited === true;
+	}
+
 	public function inSpotlight()
 	{
 		return $this->isBookable() &&
@@ -382,6 +388,11 @@ class Arrangement extends Model implements Searchable
 	public function scopeBookable($query)
 	{
 		return $query->notExpired()->notPreSignUp();
+	}
+
+	public function scopeLimited($query)
+	{
+		return $query->bookable()->where('limited', true);
 	}
 
 	public function scopeSpotlight($query)

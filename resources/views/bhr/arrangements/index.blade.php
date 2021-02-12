@@ -62,6 +62,7 @@
 					<h6 class="dashboard-table-next">{{ ucfirst(__('closes on'))." ".\Carbon\Carbon::parse($a->deadline)->formatLocalized('%A, %d %B %Y') }}</h6>
 					<span class="dashboard-table-timestamp">{{ ucfirst(__('opens :from_date', ['from_date' => $a->bookable_from_date])) }}</span>
 				</td>
+			
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					@if (object_image_exists($a->images, 'spotlight-card'))
 					<span class="label">Sp</span>
@@ -77,6 +78,24 @@
 					<span class="label">H</span>
 					@else
 					<span class="label secondary">H</span>
+					@endif
+					@if (object_image_exists($a->images, 'elevationmap'))
+					<span class="label">EM</span>
+					@else
+					<span class="label secondary">EM</span>
+					@endif
+					@if (object_image_exists($a->images, 'coursemap'))
+					<span class="label">CM</span>
+					@else
+					<span class="label secondary">CM</span>
+					@endif
+					@if (is_array($a->slides))
+					<span class="label">S:{{ count($a->slides) }}</span>
+					@else
+					<span class="label secondary">S</span>
+					@endif
+					@if(!is_null($a->warming_up))
+					<span class="label cta">@icon('b-video')</span>
 					@endif
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
