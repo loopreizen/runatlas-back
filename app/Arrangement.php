@@ -58,7 +58,8 @@ class Arrangement extends Model implements Searchable
 		'limited' => 'boolean',
 		'spotlight' => 'boolean',
 		'allotment' => 'boolean',
-		'no_date_known' => 'boolean'
+		'no_date_known' => 'boolean',
+		'pre_sign_up' => 'boolean'
 	];
 	protected $appends = [
 		'departure_date_raw',
@@ -267,14 +268,14 @@ class Arrangement extends Model implements Searchable
 	 * Checks
 	 */
 
-	public function isPublished()
+	public function isInConcept()
 	{
-		return $this->concept === false;
+		return $this->concept === true;
 	}
 
 	public function isOnline()
 	{
-		return $this->isPublished() &&
+		return !$this->isInConcept() &&
 			$this->offline === false &&
 			!is_null($this->creation_method);
 	}
@@ -293,7 +294,8 @@ class Arrangement extends Model implements Searchable
 
 	public function isSellable()
 	{
-		return !$this->isSoldOut() &&
+		return $this->isOnline() &&
+			!$this->isSoldOut() &&
 			!$this->isCancelled();
 	}
 
@@ -306,7 +308,7 @@ class Arrangement extends Model implements Searchable
 	public function isPreSignUp()
 	{
 		return $this->isOnline() &&
-			Carbon::parse($this->bookable_from_date)->isFuture();
+			$this->pre_sign_up === true;
 	}
 
 	public function isBookable()
@@ -318,7 +320,7 @@ class Arrangement extends Model implements Searchable
 
 	public function isLimited()
 	{
-		return $this->isSellable() &&
+		return $this->isBookable() &&
 			$this->limited === true;
 	}
 
@@ -336,7 +338,7 @@ class Arrangement extends Model implements Searchable
 		return $query->where('concept', false);
 	}
 
-	public function scopeNotPublished($query)
+	public function scopeInConcept($query)
 	{
 		return $query->where('concept', true);
 	}
@@ -377,12 +379,12 @@ class Arrangement extends Model implements Searchable
 
 	public function scopePreSignUp($query)
 	{
-		return $query->sellable()->where('bookable_from_date', '>=', cpdate(now())->format('Y-m-d'));
+		return $query->sellable()->where('pre_sign_up', true);
 	}
 
 	public function scopeNotPreSignUp($query)
 	{
-		return $query->sellable()->where('bookable_from_date', '<', cpdate(now())->format('Y-m-d'));
+		return $query->sellable()->where('pre_sign_up', false);
 	}
 
 	public function scopeBookable($query)

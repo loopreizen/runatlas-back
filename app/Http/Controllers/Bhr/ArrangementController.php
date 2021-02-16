@@ -110,7 +110,7 @@ class ArrangementController extends Controller
 
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
-        $arrangement->bookable_from_date = $request->bookable_from_date;
+        // $arrangement->bookable_from_date = $request->bookable_from_date;
         // $arrangement->bookable_till_date = $request->bookable_till_date; #REDACTED
         $arrangement->event_date = Carbon::parse($request->event_date);
         $arrangement->event_time = Carbon::parse($request->event_time)->format("H:i");
@@ -125,6 +125,8 @@ class ArrangementController extends Controller
         $arrangement->limited = checkbox($request->limited);
         $arrangement->allotment = checkbox($request->allotment);
         $arrangement->spotlight = checkbox($request->spotlight);
+        $arrangement->no_date_known = checkbox($request->no_date_known);
+        $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
 
         $arrangement->intro = $request->intro;
         $arrangement->description = $request->description;
@@ -228,7 +230,7 @@ class ArrangementController extends Controller
 
         $arrangement->departure_date = $request->departure_date;
         $arrangement->homecoming_date = $request->homecoming_date;
-        $arrangement->bookable_from_date = $request->bookable_from_date;
+        // $arrangement->bookable_from_date = $request->bookable_from_date;
         // $arrangement->bookable_till_date = $request->bookable_till_date; #REDACTED
         $arrangement->event_date = Carbon::parse($request->event_date);
         $arrangement->event_time = Carbon::parse($request->event_time)->format("H:i");
@@ -243,6 +245,8 @@ class ArrangementController extends Controller
         $arrangement->limited = checkbox($request->limited);
         $arrangement->allotment = checkbox($request->allotment);
         $arrangement->spotlight = checkbox($request->spotlight);
+        $arrangement->no_date_known = checkbox($request->no_date_known);
+        $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
 
         $arrangement->intro = $request->intro;
         $arrangement->description = $request->description;
@@ -356,6 +360,8 @@ class ArrangementController extends Controller
         $copy->limited = false;
         $copy->allotment = false;
         $copy->spotlight = false;
+        $copy->no_date_known = false;
+        $copy->pre_sign_up = false;
 
         $copy->intro = $arrangement->intro;
         $copy->description = $arrangement->description;

@@ -76,6 +76,7 @@
 									<li>{!! Form::zfCheckbox('concept', 'concept') !!}</li>
 									<li>{!! Form::zfCheckbox('cancelled', 'cancelled') !!}</li>
 									<li>{!! Form::zfCheckbox('offline', 'offline') !!}</li>
+									<li>{!! Form::zfCheckbox('pre_sign_up', 'pre sign-up') !!}</li>
 									<li>{!! Form::zfCheckbox('sold_out', 'sold out') !!}</li>
 								</ul>
 							</div>
@@ -127,9 +128,9 @@
 							<div class="cell">
 								{!! Form::inputWithIcon('date', 'homecoming_date', ucfirst(__('date of homecoming')), true, 'b-home') !!}
 							</div>
-							<div class="cell">
+{{-- 							<div class="cell">
 								{!! Form::inputWithIcon('date', 'bookable_from_date', ucfirst(__('Bookable from')), true, 'b-calendar') !!}
-							</div>
+							</div> --}}
 							{{-- <div class="cell">
 								{!! Form::inputWithIcon('date', 'bookable_till_date', ucfirst(__('bookable till')), true, 'b-calendar') !!}
 							</div> --}}
