@@ -141,6 +141,18 @@ Breadcrumbs::for('bhr-arrangements-hotel-edit', function($trail, $arrangement){
 
 /**
 | -------------------------------------------------------------------------
+| Booking 
+| -------------------------------------------------------------------------
+*/
+
+Breadcrumbs::for('bhr-booking-home', function($trail, $webprofile){
+    $trail->parent('bhr-webprofile-show', $webprofile);
+    $trail->push(Str::title(__('bookings')), route('bhr-booking-home', $webprofile->uuid));
+});
+
+
+/**
+| -------------------------------------------------------------------------
 | Arrangements Children (Distance)
 | -------------------------------------------------------------------------
 */

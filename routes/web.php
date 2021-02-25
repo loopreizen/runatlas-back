@@ -106,6 +106,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/airports', 'CopyController@airports')->name('airports');
 		});
 
+		# Bookings section
+		Route::prefix('booking')->name('booking-')->group(function($wp){
+			Route::get('/', 'BookingController@index')->name('home');
+		});
+
 		# Arrangement Section
 		Route::prefix('arrangements')->name('arrangements-')->group(function($wp){
 			Route::get('/create/{d?}', 'ArrangementController@create')->name('create');
