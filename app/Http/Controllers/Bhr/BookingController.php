@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Bhr;
 
 use App\Http\Controllers\Controller;
 use App\Booking;
-use App\BookingCore;
+use App\Models\Booking\Core;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -16,7 +16,7 @@ class BookingController extends Controller
      */
     public function index($wp)
     {
-        $bookings = BookingCore::where('code', 'LIKE', "$wp->code%")->whereNotNull('email')->orderBy('created_at')->get() ;
+        $bookings = Core::where('code', 'LIKE', "$wp->code%")->whereNotNull('email')->orderBy('created_at')->get() ;
         return view('bhr.bookings.index', compact('wp', 'bookings'));
     }
 
@@ -47,7 +47,7 @@ class BookingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($wp, BookingCore $booking)
+    public function show($wp, Core $booking)
     {
         return view('bhr.bookings.show', compact('wp', 'booking'));
     }

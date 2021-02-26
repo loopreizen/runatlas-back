@@ -121,7 +121,7 @@
                     <div class="grid-x grid-padding-x">
                         <div class="cell auto">
                             <br>
-                            <strong>Link to booking</strong>
+                            <strong>Link to arrangment</strong>
                             <p>
                                 @icon('b-link') <a href="{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights" target="_blank">{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights</a>
                             </p>
@@ -208,53 +208,44 @@
         <div class="grid-x grid-padding-x grid-padding-y">
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('hotels')) }}</span></h4>
-                @foreach ($booking->travelers as $traveler)
-                    @dd($traveler->core)
-                @endforeach
-                    {{-- @if ($booking->destination->hotels->count() === 0)
+                    {{-- @if ($booking->hotels->count() === 0)
                         {{ ucfirst(__('this destination has no hotels')) }}
                         <a href="{{ route('bhr-hotels-create', $booking->destination->uuid) }}" class="button success">@icon('b-plus') {{ __('create one first') }}!</a>
                     @else --}}
                 @bhrtable
                     @slot('thead')
                     <th>{{ ucfirst(__('name')) }}</th>
-                    <th>{{ ucfirst(__('price package')) }}</th>
+                    {{-- <th>{{ ucfirst(__('price package')) }}</th> --}}
                     {{-- <th>{{ ucfirst(__('single room fee')) }}</th> --}}
-                    <th>{{ ucfirst(__('profit')) }}</th>
-                    {{-- <th><a href="{{ route('bhr-bookings-hotels-add', [$wp->uuid, $booking->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th> --}}
+                    <th>{{ ucfirst(__('Total Price')) }}</th>
+                    <th>{{ ucfirst(__('Actions')) }}</th>
                     @endslot
-                    
-                    {{-- @if ($booking->hotels->count() > 0) --}}
-                        {{-- @foreach ($booking->hotels as $hotel) --}}
+                        @foreach ($booking->hotel_rooms as $room)
                         {{-- <tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}"> --}}
-                            {{-- <td>{{ $hotel->name }}</td> --}}
+                            <td>{{ $room->hotel->name }}</td>
                             {{-- <td>{{ $hotel->package->pretty_price }}</td> --}}
                             {{-- <td>{{ $hotel->package->pretty_single_room_fee }}</td> --}}
-                            {{-- <td>{{ $hotel->package->pretty_profit }}</td>
-                            <td>
-                                <div class="button-group">
-                                    <a href="{{ route('bhr-bookings-hotels-edit', [$wp->uuid, $booking->uuid, $hotel->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
-                                    <a href="{{ route('bhr-bookings-hotels-remove', [$wp->uuid, $booking->uuid, $hotel->uuid]) }}" class="button clear alert">@icon('b-bin')</a>
-                                </div>
-                            </td>
+                            <td>€ {{ price($room->truetotal, true) }}</td>
+                            <td><a href="#" class="button clear alert">@icon('b-bin')</a></td>
                         </tr>
-                        @endforeach --}}
-                    {{-- @else
-                        <tr>
+                        @endforeach
+                        {{-- <tr>
                             <td colspan="4" class="text-center">
                                 {{ ucfirst(__('no hotels found. add an hotel to this booking')) }}!
                             </td>
-                        </tr>
-                    @endif --}}
+                        </tr> --}}
                 @endbhrtable
                 {{-- @endif --}}
             </div>
             <div class="cell small-12">
-                <h4 class="type-sidelines soft"><span>{{ ucfirst(__('airports')) }}</span></h4>
+                <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Transport')) }}</span></h4>
                 @bhrtable
                     @slot('thead')
-                    <th>{{ ucfirst(__('name')) }}</th>
+                    <th>{{ ucfirst(__('flight')) }}</th>
+                    <th>{{ ucfirst(__('departure')) }}</th>
+                    <th>{{ ucfirst(__('homecoming')) }}</th>
                     <th>{{ ucfirst(__('price')) }}</th>
+                    <th>{{ ucfirst(__('transfer price')) }}</th>
                     {{-- <th><a href="{{ route('bhr-bookings-airports-add', [$wp->uuid, $booking->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th> --}}
                     @endslot
 
@@ -281,6 +272,27 @@
                             </td>
                         </tr>
                     @endif --}}
+
+                    @foreach ($booking->transports as $transport)
+                    <tr>
+                        <td>
+                            <h6 class="dashboard-table-text">{{ $transport->organizer }}</h6>
+                            <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span>
+
+                        </td>
+                        <td>
+                            <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->departure_from_date)->formatLocalized('%d %b %Y') }}</h6>
+                            <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->departure_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->departure_till_date)->format('H:i') }}</span>
+                        </td>
+                        <td>{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</td>
+                        <td>€ {{ price($transport->price, true) }}</td>
+                        @if ($transport->transfer_price != NULL)
+                            <td>€ {{ price($transport->transfer_price, true) }}</td>
+                        @else
+                            <td>NO TRANSFER</td>
+                        @endif
+                    </tr>
+                    @endforeach
                 @endbhrtable
             </div>
         </div>
