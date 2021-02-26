@@ -26,7 +26,7 @@
 
 		@if ($bookings->count() > 0)
 			@foreach ($bookings as $a)
-			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }} onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'">
+			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }} onclick="window.location.href='{{ route('bhr-booking-show', [$wp->uuid, $a->uuid]) }}'">
 				<td style="cursor: pointer;">
 					<h6 class="dashboard-table-text">{{ $a->first_name }} {{ $a->last_name }}</h6>
 					<span class="dashboard-table-timestamp">{{ __('booked on') }}: {{ $a->created_at->format('d-m-Y') }}</span>

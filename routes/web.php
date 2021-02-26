@@ -109,6 +109,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		# Bookings section
 		Route::prefix('booking')->name('booking-')->group(function($wp){
 			Route::get('/', 'BookingController@index')->name('home');
+			Route::get('/show/{booking}', 'BookingController@show')->name('show');
 		});
 
 		# Arrangement Section

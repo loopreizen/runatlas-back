@@ -150,6 +150,11 @@ Breadcrumbs::for('bhr-booking-home', function($trail, $webprofile){
     $trail->push(Str::title(__('bookings')), route('bhr-booking-home', $webprofile->uuid));
 });
 
+Breadcrumbs::for('bhr-booking-show', function($trail, $booking){
+    $trail->parent('bhr-booking-home', $booking->code);
+    $trail->push(Str::title(__('booking')), route('bhr-booking-show', [$booking->uuid]));
+});
+
 
 /**
 | -------------------------------------------------------------------------

@@ -47,9 +47,9 @@ class BookingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($wp, BookingCore $booking)
     {
-        //
+        return view('bhr.bookings.show', compact('wp', 'booking'));
     }
 
     /**

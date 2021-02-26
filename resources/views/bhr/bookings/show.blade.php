@@ -1,12 +1,12 @@
 @extends('bhr.layouts.showview')
 
 @section('title')
-    {{ ucfirst(__('view')) }} {{$wp->name}} > <a href="{{ $wp->url }}/{{ $arrangement->url_slug }}/{{ \Carbon\Carbon::parse($arrangement->event_date)->format('j-M-Y') }}/{{ $arrangement->duration }}-nights" target="_blank">{{ "{$arrangement->destination->name}" }} {{ $arrangement->distance->name ?? "not set yet"}}</a>
+    {{ ucfirst(__('view')) }}
 @endsection
 
-@section('breadcrumbs')
-    {{ Breadcrumbs::render('bhr-arrangements-show', $arrangement) }}	
-@endsection
+{{-- @section('breadcrumbs')
+    {{ Breadcrumbs::render('bhr-booking-show', $booking) }}	
+@endsection --}}
 
 @section('title-navigation')
 <div class="button-group small">
@@ -18,8 +18,8 @@
 
 <div class="dropdown-pane" id="go-back-option-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
     <ul class="vertical menu">
-        <li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-arrow-left') {{ __('home') }}</a></li>
-        <li><a href="{{ route('bhr-arrangements-home', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-arrow-left') {{ __('isolated home') }}</a></li>
+        <li><a href="{{ route('bhr-booking-home', $wp->uuid) }}">@icon('b-arrow-left') {{ __('home') }}</a></li>
+        <li><a href="{{ route('bhr-booking-home', [$wp->uuid, $booking->uuid]) }}">@icon('b-arrow-left') {{ __('isolated home') }}</a></li>
     </ul>
 </div>
 @endsection
@@ -41,12 +41,12 @@
             <p class="lead">Quick menu</p>
         </div>
         <ul class="menu align-right">
-            <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $arrangement->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
-            <li><a href="{{ route('bhr-arrangements-daybyday', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
+            {{-- <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $booking->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
+            <li><a href="{{ route('bhr-bookings-daybyday', [$wp->uuid, $booking->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
             <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('media') }}</a></li>
-            <li><a href="{{ route('bhr-arrangements-copy', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-copy') {{ __('copy arrangement') }}</a></li>
+            <li><a href="{{ route('bhr-bookings-copy', [$wp->uuid, $booking->uuid]) }}">@icon('b-copy') {{ __('copy booking') }}</a></li> --}}
 
-            <li><a class="button warning" href="{{ route('bhr-arrangements-edit', [$wp->uuid, $arrangement->uuid]) }}">@icon('b-pencil') {{ __('edit') }}</a></li>
+            {{-- <li><a class="button warning" href="{{ route('bhr-bookings-edit', [$wp->uuid, $booking->uuid]) }}">@icon('b-pencil') {{ __('edit') }}</a></li> --}}
         </ul>
     </div>
 </div>
@@ -59,7 +59,7 @@
                     <div class="grid-x grid-padding-x">
                         <div class="cell auto">
                             <ul class="menu vertical">
-                                <li><h5>{{ ucfirst(__('duration')) }}: {{ $arrangement->duration }} nights</h5></li>
+                                <li><h5>{{ ucfirst(__('duration')) }}: {{ $booking->duration }} nights</h5></li>
                                 <li>
                                     <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
                                         width="1.5rem" height="1.5rem" viewBox="0 0 371.656 371.656" style="enable-background:new 0 0 371.656 371.656; vertical-align: sub;"
@@ -79,7 +79,7 @@
                                                 </g>
                                             </g>
                                         </g>
-                                    </svg> {{ Carbon\Carbon::parse($arrangement->departure_date)->formatLocalized('%a, %d %B %Y') }} 
+                                    </svg> {{ Carbon\Carbon::parse($booking->departure_date)->formatLocalized('%a, %d %B %Y') }} 
                                 </li>
                                 <li>
                                     <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
@@ -100,93 +100,48 @@
                                                 </g>
                                             </g>
                                         </g>
-                                    </svg> {{ Carbon\Carbon::parse($arrangement->homecoming_date)->formatLocalized('%a, %d %B %Y') }}
+                                    </svg> {{ Carbon\Carbon::parse($booking->homecoming_date)->formatLocalized('%a, %d %B %Y') }}
                                 </li>
                             </ul>
                         </div>
+
                         <div class="cell auto">
                             <ul class="menu vertical">
-                                <li><h5>{{ ucfirst(__('deadline')) }}</h5></li>
+                                <li><h5>{{ ucfirst(__('contact info')) }}</h5></li>
                                 <li>
-                                    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-                                        viewBox="0 0 463 463" width="2.5rem" style="enable-background:new 0 0 463 463; vertical-align: bottom;" xml:space="preserve">
-                                        <g>
-                                            <g>
-                                                <g>
-                                                    <path d="M431.5,220h-28.893L252.546,69.939C254.113,66.792,255,63.248,255,59.5c0-12.958-10.542-23.5-23.5-23.5
-                                                        S208,46.542,208,59.5c0,3.748,0.887,7.292,2.454,10.439L60.393,220H31.5C14.131,220,0,234.131,0,251.5v144
-                                                        C0,412.869,14.131,427,31.5,427h400c17.369,0,31.5-14.131,31.5-31.5v-144C463,234.131,448.869,220,431.5,220z M231.5,51
-                                                        c4.687,0,8.5,3.813,8.5,8.5s-3.813,8.5-8.5,8.5s-8.5-3.813-8.5-8.5S226.813,51,231.5,51z M221.061,80.546
-                                                        C224.208,82.113,227.752,83,231.5,83s7.292-0.887,10.439-2.454L381.393,220H81.607L221.061,80.546z M448,395.5
-                                                        c0,9.099-7.402,16.5-16.5,16.5h-400c-9.098,0-16.5-7.401-16.5-16.5v-144c0-9.099,7.402-16.5,16.5-16.5h400
-                                                        c9.098,0,16.5,7.401,16.5,16.5V395.5z"/>
-                                                    <path d="M63.5,291c6.991,0,13.248,4.427,15.569,11.017c1.376,3.905,5.661,5.956,9.565,4.582c3.907-1.377,5.958-5.659,4.582-9.566
-                                                        C88.785,284.452,76.843,276,63.5,276C46.131,276,32,290.131,32,307.5v32c0,17.369,14.131,31.5,31.5,31.5
-                                                        c13.327,0,25.265-8.438,29.705-20.998c1.38-3.905-0.666-8.19-4.571-9.571c-3.905-1.379-8.19,0.666-9.571,4.571
-                                                        C76.737,351.58,70.483,356,63.5,356c-9.098,0-16.5-7.402-16.5-16.5v-32C47,298.402,54.402,291,63.5,291z"/>
-                                                    <path d="M151.5,356H119v-72.5c0-4.143-3.358-7.5-7.5-7.5c-4.142,0-7.5,3.357-7.5,7.5v80c0,4.143,3.358,7.5,7.5,7.5h40
-                                                        c4.142,0,7.5-3.357,7.5-7.5S155.642,356,151.5,356z"/>
-                                                    <path d="M191.5,276c-17.369,0-31.5,14.131-31.5,31.5v32c0,17.369,14.131,31.5,31.5,31.5s31.5-14.131,31.5-31.5v-32
-                                                        C223,290.131,208.869,276,191.5,276z M208,339.5c0,9.098-7.402,16.5-16.5,16.5s-16.5-7.402-16.5-16.5v-32
-                                                        c0-9.098,7.402-16.5,16.5-16.5s16.5,7.402,16.5,16.5V339.5z"/>
-                                                    <path d="M263.5,316c-8.944,0-16.5-5.725-16.5-12.5c0-6.775,7.556-12.5,16.5-12.5c7.839,0,14.819,4.425,16.237,10.292
-                                                        c0.973,4.025,5.023,6.5,9.052,5.528c4.026-0.973,6.501-5.025,5.528-9.052C291.27,285.155,278.309,276,263.5,276
-                                                        c-17.369,0-31.5,12.337-31.5,27.5c0,15.163,14.131,27.5,31.5,27.5c8.944,0,16.5,5.725,16.5,12.5c0,6.775-7.556,12.5-16.5,12.5
-                                                        c-7.839,0-14.819-4.425-16.237-10.292c-0.973-4.027-5.026-6.51-9.052-5.528c-4.026,0.973-6.501,5.025-5.528,9.052
-                                                        C235.73,361.845,248.691,371,263.5,371c17.369,0,31.5-12.337,31.5-27.5C295,328.337,280.869,316,263.5,316z"/>
-                                                    <path d="M351.5,291c4.142,0,7.5-3.357,7.5-7.5s-3.358-7.5-7.5-7.5h-40c-4.142,0-7.5,3.357-7.5,7.5v80c0,4.143,3.358,7.5,7.5,7.5
-                                                        h40c4.142,0,7.5-3.357,7.5-7.5s-3.358-7.5-7.5-7.5H319v-25h24.5c4.142,0,7.5-3.357,7.5-7.5s-3.358-7.5-7.5-7.5H319v-25H351.5z"/>
-                                                    <path d="M383.5,276h-8c-4.142,0-7.5,3.357-7.5,7.5v80c0,4.143,3.358,7.5,7.5,7.5h8c26.191,0,47.5-21.309,47.5-47.5
-                                                        C431,297.309,409.691,276,383.5,276z M383.5,356H383v-65h0.5c17.92,0,32.5,14.579,32.5,32.5C416,341.421,401.42,356,383.5,356z"
-                                                        />
-                                                </g>
-                                            </g>
-                                        </g>
-                                    </svg> {{ Carbon\Carbon::parse($arrangement->deadline)->formatLocalized('%a, %d %B %Y') }}
+                                     {{ $booking->email }}
                                 </li>
+                                <li>
+                                    {{ $booking->phone }}
+                               </li>
                             </ul>
                         </div>
-                        <div class="cell auto">
-                            <strong>Checks</strong><br>
-                            <span class="label {{ $arrangement->isInConcept() ?: "secondary" }}">In Concept</span>
-                            <span class="label {{ $arrangement->isOnline() ?: "secondary" }}">Online</span> <br />
-                            <span class="label {{ $arrangement->isSoldOut() ?: "secondary" }}">Sold Out</span>
-                            <span class="label {{ $arrangement->isCancelled() ?: "secondary" }}">Cancelled</span>
-                            <span class="label {{ $arrangement->isExpired() ? "warning" : "secondary" }}">Expired</span>
-                            <span class="label {{ $arrangement->isPreSignUp() ?: "secondary" }}">Pre Sign Up</span> <br />
-                            <span class="label {{ $arrangement->isBookable() ? "cta" : "secondary" }}">Bookable</span>
-                            <span class="label {{ $arrangement->inSpotlight() ?: "secondary" }}">In Spotlight</span>
-                            <span class="label {{ $arrangement->isLimited() ?: "secondary" }}">Limited</span>
-                        </div>
                     </div>
 
                     <div class="grid-x grid-padding-x">
                         <div class="cell auto">
-                            <strong>Link to arrangement</strong>
+                            <br>
+                            <strong>Link to booking</strong>
                             <p>
-                                @icon('b-link') <a href="{{ $wp->url }}/{{ $arrangement->url_slug }}/{{ \Carbon\Carbon::parse($arrangement->event_date)->format('j-M-Y') }}/{{ $arrangement->duration }}-nights" target="_blank">{{ $wp->url }}/{{ $arrangement->url_slug }}/{{ \Carbon\Carbon::parse($arrangement->event_date)->format('j-M-Y') }}/{{ $arrangement->duration }}-nights</a>
+                                @icon('b-link') <a href="{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights" target="_blank">{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights</a>
                             </p>
                         </div>
-                    </div>
-
-                    <div class="grid-x grid-padding-x">
-
                     </div>
                 </div>
                 <div class="cell large-4">
                     <div class="float-right text-right">
-                        Price bib
+                        Total Price
                         <div class="stat">
-                            € {{ price($arrangement->price, true) }}
+                            € {{ price($booking->price_total, true) }}
                         </div>
                         <br>
                         <ul class="menu vertical">
-                            <li><span class="label {!! $arrangement->offline ? "alert" : "secondary" !!}">offline</span></li>
-                            <li><span class="label {!! $arrangement->limited ? "warning" : "secondary" !!}">limited</span></li>
-                            <li><span class="label {!! $arrangement->spotlight ? "cta" : "secondary" !!}">spotlight</span></li>
-                            <li><span class="label {!! $arrangement->pre_sign_up ? "cta" : "secondary" !!}">pre sign-up</span></li>
-                            <li><span class="label {!! $arrangement->no_date_known ?: "secondary" !!}">No Date Known</span></li>
-                            {{-- <li><span class="label {!! $arrangement->allotment ?: "secondary" !!}"> allotment</span></li> --}}
+                            {{-- <li><span class="label {!! $booking->offline ? "alert" : "secondary" !!}">offline</span></li>
+                            <li><span class="label {!! $booking->limited ? "warning" : "secondary" !!}">limited</span></li>
+                            <li><span class="label {!! $booking->spotlight ? "cta" : "secondary" !!}">spotlight</span></li>
+                            <li><span class="label {!! $booking->pre_sign_up ? "cta" : "secondary" !!}">pre sign-up</span></li>
+                            <li><span class="label {!! $booking->no_date_known ?: "secondary" !!}">No Date Known</span></li> --}}
+                            {{-- <li><span class="label {!! $booking->allotment ?: "secondary" !!}"> allotment</span></li> --}}
                         </ul>
                     </div>
                 </div>
@@ -199,17 +154,17 @@
                 <div class="grid-x grid-padding-x">
                     <div class="cell large-4">
                         <strong>Including</strong>
-                        <p>{!! $arrangement->including !!}</p>
+                        {{-- <p>{!! $booking->including !!}</p> --}}
                     </div>
                     <div class="cell large-4">
                         <strong>Excluding</strong>
-                        <p>{!! $arrangement->excluding !!}</p>
+                        <p>{!! $booking->excluding !!}</p>
                     </div>
                     <div class="cell large-4">
                         <strong>@icon('b-cloud') weather</strong>
-                        <p>{{ $arrangement->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
+                        <p>{{ $booking->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
                         <strong>@icon('b-medal') reminder</strong>
-                        <p>{{ $arrangement->event_memory ?? "NO REMINDER FOUND" }}</p>
+                        <p>{{ $booking->event_memory ?? "NO REMINDER FOUND" }}</p>
                     </div>
                 </div>
                 </fieldset>
@@ -217,15 +172,15 @@
                     <div class="grid-x grid-padding-x large-up-3">
                         <div class="cell">
                             <strong>Intro text</strong>
-                            <p>{!! words($arrangement->intro, 40) ?? "NO INTRO TEXT FOUND" !!}</p>
+                            <p>{!! words($booking->intro, 40) ?? "NO INTRO TEXT FOUND" !!}</p>
                         </div>
                         <div class="cell">
                             <strong>Description</strong>
-                            <p>{!! words($arrangement->description, 40) ?? "NO DESCRIPTION FOUND" !!}</p>
+                            <p>{!! words($booking->description, 40) ?? "NO DESCRIPTION FOUND" !!}</p>
                         </div>
                         <div class="cell">
                             <strong>Pasta party</strong>
-                            <p>{!! words($arrangement->pasta, 40) ?? "NO PASTA PARTY TEXT FOUND" !!}</p>
+                            <p>{!! words($booking->pasta, 40) ?? "NO PASTA PARTY TEXT FOUND" !!}</p>
                         </div>
                     </div>
                 </fieldset>
@@ -234,15 +189,15 @@
                     <div class="grid-x grid-padding-x large-up-2">
                         <div class="cell">
                             <strong>Expo</strong>
-                            {!! words($arrangement->expo, 40) ?? "NO EXPO TEXT FOUND" !!}
+                            {!! words($booking->expo, 40) ?? "NO EXPO TEXT FOUND" !!}
                         </div>
                         <div class="cell">
                             <strong>Course</strong>
-                            {!! words($arrangement->course, 40) ?? "NO COURSE TEXT FOUND" !!}
+                            {!! words($booking->course, 40) ?? "NO COURSE TEXT FOUND" !!}
                         </div>
                         <div class="cell">
                             <strong>Warming Up video</strong>
-                            {!! $arrangement->warming_up !!}
+                            {!! $booking->warming_up !!}
                         </div>
                     </div>
                 </fieldset>
@@ -253,43 +208,43 @@
         <div class="grid-x grid-padding-x grid-padding-y">
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('hotels')) }}</span></h4>
-                    @if ($arrangement->destination->hotels->count() === 0)
+                    {{-- @if ($booking->destination->hotels->count() === 0)
                         {{ ucfirst(__('this destination has no hotels')) }}
-                        <a href="{{ route('bhr-hotels-create', $arrangement->destination->uuid) }}" class="button success">@icon('b-plus') {{ __('create one first') }}!</a>
-                    @else
+                        <a href="{{ route('bhr-hotels-create', $booking->destination->uuid) }}" class="button success">@icon('b-plus') {{ __('create one first') }}!</a>
+                    @else --}}
                 @bhrtable
                     @slot('thead')
                     <th>{{ ucfirst(__('name')) }}</th>
                     <th>{{ ucfirst(__('price package')) }}</th>
                     {{-- <th>{{ ucfirst(__('single room fee')) }}</th> --}}
                     <th>{{ ucfirst(__('profit')) }}</th>
-                    <th><a href="{{ route('bhr-arrangements-hotels-add', [$wp->uuid, $arrangement->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th>
+                    {{-- <th><a href="{{ route('bhr-bookings-hotels-add', [$wp->uuid, $booking->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th> --}}
                     @endslot
                     
-                    @if ($arrangement->hotels->count() > 0)
-                        @foreach ($arrangement->hotels as $hotel)
-                        <tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}">
-                            <td>{{ $hotel->name }}</td>
-                            <td>{{ $hotel->package->pretty_price }}</td>
+                    {{-- @if ($booking->hotels->count() > 0) --}}
+                        {{-- @foreach ($booking->hotels as $hotel) --}}
+                        {{-- <tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}"> --}}
+                            {{-- <td>{{ $hotel->name }}</td> --}}
+                            {{-- <td>{{ $hotel->package->pretty_price }}</td> --}}
                             {{-- <td>{{ $hotel->package->pretty_single_room_fee }}</td> --}}
-                            <td>{{ $hotel->package->pretty_profit }}</td>
+                            {{-- <td>{{ $hotel->package->pretty_profit }}</td>
                             <td>
                                 <div class="button-group">
-                                    <a href="{{ route('bhr-arrangements-hotels-edit', [$wp->uuid, $arrangement->uuid, $hotel->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
-                                    <a href="{{ route('bhr-arrangements-hotels-remove', [$wp->uuid, $arrangement->uuid, $hotel->uuid]) }}" class="button clear alert">@icon('b-bin')</a>
+                                    <a href="{{ route('bhr-bookings-hotels-edit', [$wp->uuid, $booking->uuid, $hotel->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
+                                    <a href="{{ route('bhr-bookings-hotels-remove', [$wp->uuid, $booking->uuid, $hotel->uuid]) }}" class="button clear alert">@icon('b-bin')</a>
                                 </div>
                             </td>
                         </tr>
-                        @endforeach
-                    @else
+                        @endforeach --}}
+                    {{-- @else
                         <tr>
                             <td colspan="4" class="text-center">
-                                {{ ucfirst(__('no hotels found. add an hotel to this arrangement')) }}!
+                                {{ ucfirst(__('no hotels found. add an hotel to this booking')) }}!
                             </td>
                         </tr>
-                    @endif
+                    @endif --}}
                 @endbhrtable
-                @endif
+                {{-- @endif --}}
             </div>
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('airports')) }}</span></h4>
@@ -297,11 +252,11 @@
                     @slot('thead')
                     <th>{{ ucfirst(__('name')) }}</th>
                     <th>{{ ucfirst(__('price')) }}</th>
-                    <th><a href="{{ route('bhr-arrangements-airports-add', [$wp->uuid, $arrangement->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th>
+                    {{-- <th><a href="{{ route('bhr-bookings-airports-add', [$wp->uuid, $booking->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th> --}}
                     @endslot
 
-                    @if ($arrangement->airports->count() > 0)
-                        @foreach ($arrangement->airports as $airport)
+                    {{-- @if ($booking->airports->count() > 0)
+                        @foreach ($booking->airports as $airport)
                             <tr>
                                 <td>
                                     <h6 class="dashboard-table-text">{{ $airport->package->organizer }}</h6>
@@ -310,8 +265,8 @@
                                 <td>&euro; {{ $airport->package->price }}</td>
                                 <td>
                                     <div class="button-group">
-                                        <a href="{{ route('bhr-arrangements-airports-edit', [$wp->uuid, $arrangement->uuid, $airport->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
-                                        <a href="{{ route('bhr-arrangements-airports-remove', [$wp->uuid, $arrangement->uuid, $airport->uuid, $airport->package->organizer]) }}" class="button clear alert">@icon('b-bin')</a>
+                                        <a href="{{ route('bhr-bookings-airports-edit', [$wp->uuid, $booking->uuid, $airport->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
+                                        <a href="{{ route('bhr-bookings-airports-remove', [$wp->uuid, $booking->uuid, $airport->uuid, $airport->package->organizer]) }}" class="button clear alert">@icon('b-bin')</a>
                                     </div>
                                 </td>
                             </tr>
@@ -319,10 +274,10 @@
                     @else
                         <tr>
                             <td colspan="4" class="text-center">
-                                {{ ucfirst(__('no airports found. add an airport to this arrangement')) }}!
+                                {{ ucfirst(__('no airports found. add an airport to this booking')) }}!
                             </td>
                         </tr>
-                    @endif
+                    @endif --}}
                 @endbhrtable
             </div>
         </div>
