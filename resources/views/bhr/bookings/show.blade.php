@@ -208,6 +208,9 @@
         <div class="grid-x grid-padding-x grid-padding-y">
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('hotels')) }}</span></h4>
+                @foreach ($booking->travelers as $traveler)
+                    @dd($traveler->core)
+                @endforeach
                     {{-- @if ($booking->destination->hotels->count() === 0)
                         {{ ucfirst(__('this destination has no hotels')) }}
                         <a href="{{ route('bhr-hotels-create', $booking->destination->uuid) }}" class="button success">@icon('b-plus') {{ __('create one first') }}!</a>
