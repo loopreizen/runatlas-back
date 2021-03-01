@@ -45,7 +45,7 @@
 				</td>
 				<td onclick="window.location.href='{{ route('bhr-arrangements-show', [$wp->uuid, $a->uuid]) }}'" style="cursor: pointer;">
 					@if (!is_null($a->distance))
-						<h6 class="dashboard-table-text">{{ $a->distance->name }} {{ $a->destination->name }}</h6>
+						<h6 class="dashboard-table-text">{{ $a->distance->name }} {{ $a->destination->name ?? "[DELETED]" }}</h6>
 					@else
 						<h6 class="dashboard-table-text">NO DISTANCE</h6>
 					@endif
@@ -120,7 +120,7 @@
 							@csrf @method('DELETE')
 							<input type="hidden" name="arrangement" value="{{ $a->uuid }}">
 						</form>
-						@if (is_null($d))
+						@if (is_null($d) && !is_null($a->destination))
 						<a class="button clear" href="{{ route('bhr-arrangements-home', [$wp->uuid, $a->destination->uuid]) }}">{{ __('isolate') }}</a>
 						@endif
 					</div>

@@ -157,8 +157,13 @@ class DestinationController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($wp, Destination $destination)
     {
-        //
+        if(!$destination->arrangements->count() > 0 && !$destination->hotels->count() > 0){
+            $destination->delete();
+            return redirect()->route('bhr-destinations-home', [$wp->uuid])->with('info', ucfirst(__('destination deleted') . '!'));
+        }
+
+        return redirect()->route('bhr-destinations-home', [$wp->uuid])->with('warning', ucfirst(__('Destination can not be deleted.. because it still has arrangements|hotels linked to them')));
     }
 }
