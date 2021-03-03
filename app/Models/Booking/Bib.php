@@ -4,7 +4,9 @@ namespace App\Models\Booking;
 
 use App\Model;
 
-class Bibs extends Model
+use App\Models\Booking\Traveler;
+
+class Bib extends Model
 {
     protected $table = 'booking_bibs';
     public $incrementing = false;
@@ -22,5 +24,10 @@ class Bibs extends Model
     public function arrangement()
     {
         return $this->belongsTo("App\Arrangement");
+    }
+
+    public function traveler()
+    {
+        return $this->belongsTo(Traveler::class, 'booking_traveler_uuid', 'uuid');
     }
 }

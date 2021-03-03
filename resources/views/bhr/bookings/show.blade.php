@@ -52,7 +52,7 @@
 </div>
 
 <div class="grid-x grid-padding-x grid-padding-y">
-	<div class="large-8 cell">
+	<div class="large-6 cell">
         <fieldset class="fieldset">
             <div class="grid-x grid-padding-x">
                 <div class="cell large-8">
@@ -214,19 +214,19 @@
                     @else --}}
                 @bhrtable
                     @slot('thead')
-                    <th>{{ ucfirst(__('name')) }}</th>
-                    {{-- <th>{{ ucfirst(__('price package')) }}</th> --}}
-                    {{-- <th>{{ ucfirst(__('single room fee')) }}</th> --}}
+                    <th>{{ ucfirst(__('hotel name')) }}</th>
+                    <th>{{ ucfirst(__('roomtype')) }}</th>
+                    <th>{{ ucfirst(__('nights')) }}</th>
                     <th>{{ ucfirst(__('Total Price')) }}</th>
-                    <th>{{ ucfirst(__('Actions')) }}</th>
                     @endslot
                         @foreach ($booking->hotel_rooms as $room)
                         {{-- <tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}"> --}}
                             <td>{{ $room->hotel->name }}</td>
-                            {{-- <td>{{ $hotel->package->pretty_price }}</td> --}}
+                            <td>{{ $room->room_type }}</td>
+                            <td>{{ $room->travelers }}</td>
+                            <td>{{ $room->booked_nights }}</td>
                             {{-- <td>{{ $hotel->package->pretty_single_room_fee }}</td> --}}
                             <td>€ {{ price($room->truetotal, true) }}</td>
-                            <td><a href="#" class="button clear alert">@icon('b-bin')</a></td>
                         </tr>
                         @endforeach
                         {{-- <tr>
@@ -241,6 +241,7 @@
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Transport')) }}</span></h4>
                 @bhrtable
                     @slot('thead')
+                    <th>{{ ucfirst(__('traveler')) }}</th>
                     <th>{{ ucfirst(__('flight')) }}</th>
                     <th>{{ ucfirst(__('departure')) }}</th>
                     <th>{{ ucfirst(__('homecoming')) }}</th>
@@ -249,6 +250,10 @@
                     @endslot
                     @foreach ($booking->transports as $transport)
                     <tr>
+                        <td>
+                            <h6 class="dashboard-table-text">{{ $transport->traveler->first_name }}</h6>
+                            <span class="dashboard-table-timestamp">{{ $transport->traveler->last_name }}</span>
+                        </td>
                         <td>
                             <h6 class="dashboard-table-text">{{ $transport->organizer }}</h6>
                             <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span>
@@ -276,30 +281,27 @@
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Bibs')) }}</span></h4>
                 @bhrtable
                     @slot('thead')
-                    <th>{{ ucfirst(__('flight')) }}</th>
-                    <th>{{ ucfirst(__('departure')) }}</th>
-                    <th>{{ ucfirst(__('homecoming')) }}</th>
+                    <th>{{ ucfirst(__('traveler')) }}</th>
+                    <th>{{ ucfirst(__('type')) }}</th> 
+                    <th>{{ ucfirst(__('finish time')) }}</th>
+                    <th>{{ ucfirst(__('shirt size')) }}</th>
                     <th>{{ ucfirst(__('price')) }}</th>
-                    <th>{{ ucfirst(__('transfer price')) }}</th>
+
                     @endslot
-                    @foreach ($booking->bibs as $bibs)
+
+                    @foreach ($booking->bibs as $bib)                    
                     <tr>
                         <td>
-                            {{-- <h6 class="dashboard-table-text">{{ $bibs->arrangement->cleanname }}</h6> --}}
-                            {{-- <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span> --}}
-
+                            <h6 class="dashboard-table-text">{{ $bib->traveler->first_name }}</h6>
+                            <span class="dashboard-table-timestamp">{{ $bib->traveler->last_name }}</span>
                         </td>
                         <td>
-                            {{-- <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->departure_from_date)->formatLocalized('%d %b %Y') }}</h6> --}}
-                            {{-- <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->departure_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->departure_till_date)->format('H:i') }}</span> --}}
+                            <h6 class="dashboard-table-text">{{ $bib->arrangement->name }}</h6>
+                            <span class="dashboard-table-timestamp">{{ $bib->arrangement->url_slug }}</span>
                         </td>
-                        {{-- <td>{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</td> --}}
-                        <td>€ {{ price($bibs->price, true) }}</td>
-                        {{-- @if ($transport->transfer_price != NULL) --}}
-                            {{-- <td>€ {{ price($transport->transfer_price, true) }}</td> --}}
-                        {{-- @else --}}
-                            <td>NO TRANSFER</td>
-                        {{-- @endif --}}
+                        <td>{{ $bib->traveler->finish_time }}</td>
+                        <td>{{ $bib->traveler->shirt_size }}</td>
+                        <td>€ {{ price($bib->price, true) }}</td>                 {{-- @endif --}}
                     </tr>
                     @endforeach
                 @endbhrtable

@@ -3,6 +3,7 @@
 namespace App\Models\Booking;
 
 use App\Model;
+use App\Models\Booking\Bib;
 
 class Traveler extends Model
 {
@@ -18,5 +19,10 @@ class Traveler extends Model
     public function core()
     {
         return $this->belongsTo(Core::class, 'uuid', 'booking_core_uuid');
+    }
+
+    public function bibs()
+    {
+        return $this->hasMany(Bib::class, 'booking_traveler_uuid');
     }
 }

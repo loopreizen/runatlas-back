@@ -4,7 +4,7 @@ namespace App\Models\Booking;
 
 use App\Model;
 use App\Arrangement;
-use App\Models\Booking\Bibs;
+use App\Models\Booking\Bib;
 use App\Models\Booking\Traveler;
 use App\Models\Booking\HotelRoom;
 use App\Models\Booking\Transport;
@@ -26,12 +26,12 @@ class Core extends Model
 
 	public function travelers()
 	{
-		return $this->hasMany(Traveler::class, 'uuid');
+		return $this->hasMany(Traveler::class, 'booking_core_uuid');
 	}
 
 	public function hotel_rooms()
 	{
-		return $this->hasMany(HotelRoom::class, 'id');
+		return $this->hasMany(HotelRoom::class, 'booking_core_uuid');
 	}
 
 	public function transports()
@@ -41,7 +41,7 @@ class Core extends Model
 
 	public function bibs() 
 	{
-		return $this->hasMany(Bibs::class, 'id');
+		return $this->hasMany(Bib::class, 'booking_core_uuid');
 	}
 
 	#arrangement

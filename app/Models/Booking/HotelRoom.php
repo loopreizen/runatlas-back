@@ -3,6 +3,7 @@
 namespace App\Models\Booking;
 
 use App\Model;
+use App\Models\Booking\Traveler;
 
 class HotelRoom extends Model
 {
@@ -22,5 +23,10 @@ class HotelRoom extends Model
     public function hotel()
     {
         return $this->belongsTo("App\Hotel");
+    }
+
+    public function traveler()
+    {
+        return $this->belongsTo(Traveler::class, 'travelers', 'uuid');
     }
 }
