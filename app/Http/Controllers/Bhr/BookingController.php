@@ -48,7 +48,6 @@ class BookingController extends Controller
      */
     public function show($wp, Core $booking)
     {
-        dd($booking);
         return view('bhr.bookings.show', compact('wp', 'booking'));
     }
 

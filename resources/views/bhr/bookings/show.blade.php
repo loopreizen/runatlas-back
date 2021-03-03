@@ -1,5 +1,3 @@
-@dd($booking->transports)
-
 @extends('bhr.layouts.showview')
 
 @section('title')

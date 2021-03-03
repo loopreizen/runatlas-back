@@ -3,10 +3,11 @@
 namespace App\Models\Booking;
 
 use App\Model;
+use App\Arrangement;
+use App\Models\Booking\Bibs;
 use App\Models\Booking\Traveler;
 use App\Models\Booking\HotelRoom;
 use App\Models\Booking\Transport;
-use App\Models\Booking\Bibs;
 
 class Core extends Model
 {
@@ -17,6 +18,11 @@ class Core extends Model
 	/**
 	 * Relationships
 	 */
+
+	public function arrangement()
+	{
+		return $this->belongsTo(Arrangement::class);
+	}
 
 	public function travelers()
 	{
@@ -30,7 +36,7 @@ class Core extends Model
 
 	public function transports()
 	{
-		return $this->hasMany(Transport::class, 'id');
+		return $this->hasMany(Transport::class, 'booking_core_uuid');
 	}
 
 	public function bibs() 
