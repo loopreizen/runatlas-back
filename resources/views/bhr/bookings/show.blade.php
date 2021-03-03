@@ -246,37 +246,46 @@
                     <th>{{ ucfirst(__('homecoming')) }}</th>
                     <th>{{ ucfirst(__('price')) }}</th>
                     <th>{{ ucfirst(__('transfer price')) }}</th>
-                    {{-- <th><a href="{{ route('bhr-bookings-airports-add', [$wp->uuid, $booking->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('add')) }}</a></th> --}}
                     @endslot
-
-                    {{-- @if ($booking->airports->count() > 0)
-                        @foreach ($booking->airports as $airport)
-                            <tr>
-                                <td>
-                                    <h6 class="dashboard-table-text">{{ $airport->package->organizer }}</h6>
-                                    <span class="dashboard-table-timestamp">{{ $airport->name }}</span>
-                                </td>
-                                <td>&euro; {{ $airport->package->price }}</td>
-                                <td>
-                                    <div class="button-group">
-                                        <a href="{{ route('bhr-bookings-airports-edit', [$wp->uuid, $booking->uuid, $airport->uuid]) }}" class="button clear warning">@icon('b-pencil')</a>
-                                        <a href="{{ route('bhr-bookings-airports-remove', [$wp->uuid, $booking->uuid, $airport->uuid, $airport->package->organizer]) }}" class="button clear alert">@icon('b-bin')</a>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    @else
-                        <tr>
-                            <td colspan="4" class="text-center">
-                                {{ ucfirst(__('no airports found. add an airport to this booking')) }}!
-                            </td>
-                        </tr>
-                    @endif --}}
-
                     @foreach ($booking->transports as $transport)
                     <tr>
                         <td>
                             <h6 class="dashboard-table-text">{{ $transport->organizer }}</h6>
+                            <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span>
+
+                        </td>
+                        <td>
+                            <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->departure_from_date)->formatLocalized('%d %b %Y') }}</h6>
+                            <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->departure_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->departure_till_date)->format('H:i') }}</span>
+                        </td>
+                        <td>
+                            <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->arival_from_date)->formatLocalized('%d %b %Y') }}</h6>
+                            <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->arrival_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->arrival_till_date)->format('H:i') }}</span>
+                        </td>
+                        <td>€ {{ price($transport->price, true) }}</td>
+                        @if ($transport->transfer_price != NULL)
+                            <td>€ {{ price($transport->transfer_price, true) }}</td>
+                        @else
+                            <td>NO TRANSFER</td>
+                        @endif
+                    </tr>
+                    @endforeach
+                @endbhrtable
+            </div>
+            <div class="cell small-12">
+                <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Bibs')) }}</span></h4>
+                @bhrtable
+                    @slot('thead')
+                    <th>{{ ucfirst(__('flight')) }}</th>
+                    <th>{{ ucfirst(__('departure')) }}</th>
+                    <th>{{ ucfirst(__('homecoming')) }}</th>
+                    <th>{{ ucfirst(__('price')) }}</th>
+                    <th>{{ ucfirst(__('transfer price')) }}</th>
+                    @endslot
+                    @foreach ($booking->bibs as $bibs)
+                    <tr>
+                        <td>
+                            <h6 class="dashboard-table-text">{{ $bibs->arrangement->cleanname }}</h6>
                             <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span>
 
                         </td>

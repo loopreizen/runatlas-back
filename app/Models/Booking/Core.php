@@ -6,6 +6,7 @@ use App\Model;
 use App\Models\Booking\Traveler;
 use App\Models\Booking\HotelRoom;
 use App\Models\Booking\Transport;
+use App\Models\Booking\Bibs;
 
 class Core extends Model
 {
@@ -22,12 +23,19 @@ class Core extends Model
 		return $this->hasMany(Traveler::class, 'uuid');
 	}
 
-	public function hotel_rooms(){
+	public function hotel_rooms()
+	{
 		return $this->hasMany(HotelRoom::class, 'id');
 	}
 
-	public function transports(){
+	public function transports()
+	{
 		return $this->hasMany(Transport::class, 'id');
+	}
+
+	public function bibs() 
+	{
+		return $this->hasMany(Bibs::class, 'id');
 	}
 
 	#arrangement
