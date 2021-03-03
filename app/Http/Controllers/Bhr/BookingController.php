@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Bhr;
 
 use App\Http\Controllers\Controller;
-use App\Booking;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
 
@@ -49,6 +48,7 @@ class BookingController extends Controller
      */
     public function show($wp, Core $booking)
     {
+        dd($booking);
         return view('bhr.bookings.show', compact('wp', 'booking'));
     }
 

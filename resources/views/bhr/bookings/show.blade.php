@@ -1,3 +1,5 @@
+@dd($booking->transports)
+
 @extends('bhr.layouts.showview')
 
 @section('title')
@@ -259,8 +261,8 @@
                             <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->departure_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->departure_till_date)->format('H:i') }}</span>
                         </td>
                         <td>
-                            <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->arival_from_date)->formatLocalized('%d %b %Y') }}</h6>
-                            <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->arrival_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->arrival_till_date)->format('H:i') }}</span>
+                            <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->homecoming_from_date)->formatLocalized('%d %b %Y') }}</h6>
+                            <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->homecoming_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->homecoming_till_date)->format('H:i') }}</span>
                         </td>
                         <td>€ {{ price($transport->price, true) }}</td>
                         @if ($transport->transfer_price != NULL)
@@ -285,21 +287,21 @@
                     @foreach ($booking->bibs as $bibs)
                     <tr>
                         <td>
-                            <h6 class="dashboard-table-text">{{ $bibs->arrangement->cleanname }}</h6>
-                            <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span>
+                            {{-- <h6 class="dashboard-table-text">{{ $bibs->arrangement->cleanname }}</h6> --}}
+                            {{-- <span class="dashboard-table-timestamp">{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</span> --}}
 
                         </td>
                         <td>
-                            <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->departure_from_date)->formatLocalized('%d %b %Y') }}</h6>
-                            <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->departure_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->departure_till_date)->format('H:i') }}</span>
+                            {{-- <h6 class="dashboard-table-text">{{ Carbon\Carbon::parse($transport->departure_from_date)->formatLocalized('%d %b %Y') }}</h6> --}}
+                            {{-- <span class="dashboard-table-timestamp">{{ Carbon\Carbon::parse($transport->departure_from_date)->format('H:i') }} @icon('b-arrow-right') {{ Carbon\Carbon::parse($transport->departure_till_date)->format('H:i') }}</span> --}}
                         </td>
-                        <td>{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</td>
-                        <td>€ {{ price($transport->price, true) }}</td>
-                        @if ($transport->transfer_price != NULL)
-                            <td>€ {{ price($transport->transfer_price, true) }}</td>
-                        @else
+                        {{-- <td>{{ $transport->base_haven }} @icon('b-arrow-right') {{ $transport->foreign_haven }}</td> --}}
+                        <td>€ {{ price($bibs->price, true) }}</td>
+                        {{-- @if ($transport->transfer_price != NULL) --}}
+                            {{-- <td>€ {{ price($transport->transfer_price, true) }}</td> --}}
+                        {{-- @else --}}
                             <td>NO TRANSFER</td>
-                        @endif
+                        {{-- @endif --}}
                     </tr>
                     @endforeach
                 @endbhrtable
