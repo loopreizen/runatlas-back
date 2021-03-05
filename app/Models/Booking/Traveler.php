@@ -10,6 +10,10 @@ class Traveler extends Model
     protected $table = 'booking_travelers';
     public $incrementing = false;
     protected $publicKey = "uuid";
+    
+    protected $casts = [
+        'travelers' => 'object'
+    ];
 
 
     /**

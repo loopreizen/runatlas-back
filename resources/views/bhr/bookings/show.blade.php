@@ -151,24 +151,50 @@
         <div class="grid-x grid-padding-x">
             <div class="cell auto">
                 <fieldset class="fieldset">
+                <legend class="h5">In Case of Emergency</legend>
                 <div class="grid-x grid-padding-x">
                     <div class="cell large-4">
-                        <strong>Including</strong>
-                        {{-- <p>{!! $booking->including !!}</p> --}}
+                        <strong>Name</strong>
+                        <p>{{ ucfirst($booking->ice_title) }} {{ ucfirst($booking->ice_first_name) }} {{ ucfirst($booking->ice_last_name) }}</p>
                     </div>
-                    <div class="cell large-4">
-                        <strong>Excluding</strong>
-                        <p>{!! $booking->excluding !!}</p>
+                    <div class="cell auto">
+                        <strong>E-Mail</strong>
+                        @if ($booking->ice_email != null)
+                        <a href="mailto:{!! $booking->ice_email !!}">{{ ucfirst($booking->ice_email) }}</a>
+                        @else
+                        <p style="font-weight: bold; color: #cc4b37">NO EMAIL</p>
+                        @endif
                     </div>
-                    <div class="cell large-4">
-                        <strong>@icon('b-cloud') weather</strong>
-                        <p>{{ $booking->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
-                        <strong>@icon('b-medal') reminder</strong>
-                        <p>{{ $booking->event_memory ?? "NO REMINDER FOUND" }}</p>
+                    <div class="cell auto">
+                        <strong>@icon('b-cloud') Phonenumber</strong>
+                        @if ($booking->ice_phone != null)
+                        <a href="mailto:{!! $booking->ice_phone !!}">{{ ucfirst($booking->ice_phone) }}</a>
+                        @else
+                        <p style="font-weight: bold; color: #cc4b37">NO EMAIL</p>
+                        @endif
                     </div>
                 </div>
                 </fieldset>
                 <fieldset class="fieldset">
+                    <legend class="h5">Travelers</legend>
+                    <div class="grid-x grid-padding-x">
+                        <div class="cell large-4">
+                            <strong>Including</strong>
+                            <p>{!! $booking->including !!}</p>
+                        </div>
+                        <div class="cell large-4">
+                            <strong>Excluding</strong>
+                            <p></p>
+                        </div>
+                        <div class="cell large-4">
+                            <strong>@icon('b-cloud') weather</strong>
+                            <p>{{ $booking->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
+                            {{-- <strong>@icon('b-medal') reminder</strong>
+                            <p>{{ $booking->event_memory ?? "NO REMINDER FOUND" }}</p> --}}
+                        </div>
+                    </div>
+                    </fieldset>
+                {{-- <fieldset class="fieldset">
                     <div class="grid-x grid-padding-x large-up-3">
                         <div class="cell">
                             <strong>Intro text</strong>
@@ -183,9 +209,9 @@
                             <p>{!! words($booking->pasta, 40) ?? "NO PASTA PARTY TEXT FOUND" !!}</p>
                         </div>
                     </div>
-                </fieldset>
+                </fieldset> --}}
 
-                <fieldset class="fieldset">
+                {{-- <fieldset class="fieldset">
                     <div class="grid-x grid-padding-x large-up-2">
                         <div class="cell">
                             <strong>Expo</strong>
@@ -200,7 +226,7 @@
                             {!! $booking->warming_up !!}
                         </div>
                     </div>
-                </fieldset>
+                </fieldset> --}}
             </div>
         </div>
 	</div>
@@ -216,6 +242,7 @@
                     @slot('thead')
                     <th>{{ ucfirst(__('hotel name')) }}</th>
                     <th>{{ ucfirst(__('roomtype')) }}</th>
+                    <th>{{ ucfirst(__('travelers')) }}</th>
                     <th>{{ ucfirst(__('nights')) }}</th>
                     <th>{{ ucfirst(__('Total Price')) }}</th>
                     @endslot
@@ -223,7 +250,12 @@
                         {{-- <tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}"> --}}
                             <td>{{ $room->hotel->name }}</td>
                             <td>{{ $room->room_type }}</td>
-                            <td>{{ $room->travelers }}</td>
+                            <td>
+                            @foreach ($room->travelers as $traveler)
+                                {{ $traveler->first_name }}
+                            @endforeach
+                            </td>
+                            {{-- <td>{{ $room->travelers }}</td> --}}
                             <td>{{ $room->booked_nights }}</td>
                             {{-- <td>{{ $hotel->package->pretty_single_room_fee }}</td> --}}
                             <td>€ {{ price($room->truetotal, true) }}</td>
@@ -271,7 +303,7 @@
                         @if ($transport->transfer_price != NULL)
                             <td>€ {{ price($transport->transfer_price, true) }}</td>
                         @else
-                            <td>NO TRANSFER</td>
+                            <td style="font-weight: bold; color: #cc4b37">NO TRANSFER</td>
                         @endif
                     </tr>
                     @endforeach
@@ -299,8 +331,16 @@
                             <h6 class="dashboard-table-text">{{ $bib->arrangement->name }}</h6>
                             <span class="dashboard-table-timestamp">{{ $bib->arrangement->url_slug }}</span>
                         </td>
-                        <td>{{ $bib->traveler->finish_time }}</td>
-                        <td>{{ $bib->traveler->shirt_size }}</td>
+                        @if ($bib->traveler->finish_time != null)
+                            <td>{{ $bib->traveler->finish_time }}</td>
+                        @else
+                            <td style="font-weight: bold; color: #cc4b37">NO FINISH TIME</td>
+                        @endif
+                        @if ($bib->traveler->shirt_size != null)
+                            <td>{{ $bib->traveler->shirt_size }}</td>
+                        @else
+                            <td style="font-weight: bold; color: #cc4b37">NO SHIRT SIZE</td>
+                        @endif
                         <td>€ {{ price($bib->price, true) }}</td>                 {{-- @endif --}}
                     </tr>
                     @endforeach
