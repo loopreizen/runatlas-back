@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use PDF;
 use App\Http\Controllers\Controller;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
@@ -15,7 +16,7 @@ class BookingController extends Controller
      */
     public function index($wp)
     {
-        $bookings = Core::where('code', 'LIKE', "$wp->code%")->whereNotNull('email')->orderBy('created_at')->get() ;
+        $bookings = Core::where('code', 'LIKE', "$wp->code%")->whereNotNull('email')->orderBy('created_at')->get();
         return view('bhr.bookings.index', compact('wp', 'bookings'));
     }
 
@@ -28,6 +29,19 @@ class BookingController extends Controller
     {
         //
     }
+
+    // Generate PDF
+    public function createPDF($wp, Core $booking) {
+        // retreive all records from db
+        $booking = Core::where('uuid', 'LIKE', "$booking->uuid")->firstOrFail();
+  
+        // share data to view
+        view()->share('booking', $booking);
+        $pdf = PDF::loadView('pdf_view', $booking);
+  
+        // download PDF file with download method
+        return $pdf->download('booking.pdf');
+      }
 
     /**
      * Store a newly created resource in storage.

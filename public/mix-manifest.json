@@ -1,6 +1,7 @@
 {
     "/js/app.js": "/js/app.js",
     "/css/app.css": "/css/app.css",
+    "/css/pdf.css": "/css/pdf.css",
     "/js/glide.min.js": "/js/glide.min.js",
     "/js/slider.js": "/js/slider.js",
     "/spritemap.js": "/spritemap.js",

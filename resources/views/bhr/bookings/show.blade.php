@@ -41,8 +41,8 @@
             <p class="lead">Quick menu</p>
         </div>
         <ul class="menu align-right">
-            {{-- <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $booking->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
-            <li><a href="{{ route('bhr-bookings-daybyday', [$wp->uuid, $booking->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
+            <li><a href="{{ route('bhr-booking-pdf', [$wp->uuid, $booking->uuid]) }}">@icon('b-copy') {{ __('to pdf') }}</a></li>
+            {{-- <li><a href="{{ route('bhr-bookings-daybyday', [$wp->uuid, $booking->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
             <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('media') }}</a></li>
             <li><a href="{{ route('bhr-bookings-copy', [$wp->uuid, $booking->uuid]) }}">@icon('b-copy') {{ __('copy booking') }}</a></li> --}}
 
@@ -141,7 +141,6 @@
                             <li><span class="label {!! $booking->spotlight ? "cta" : "secondary" !!}">spotlight</span></li>
                             <li><span class="label {!! $booking->pre_sign_up ? "cta" : "secondary" !!}">pre sign-up</span></li>
                             <li><span class="label {!! $booking->no_date_known ?: "secondary" !!}">No Date Known</span></li> --}}
-                            {{-- <li><span class="label {!! $booking->allotment ?: "secondary" !!}"> allotment</span></li> --}}
                         </ul>
                     </div>
                 </div>
@@ -160,7 +159,7 @@
                     <div class="cell auto">
                         <strong>E-Mail</strong>
                         @if ($booking->ice_email != null)
-                        <a href="mailto:{!! $booking->ice_email !!}">{{ ucfirst($booking->ice_email) }}</a>
+                        <p>{{ ucfirst($booking->ice_email) }}</p>
                         @else
                         <p style="font-weight: bold; color: #cc4b37">NO EMAIL</p>
                         @endif
@@ -168,7 +167,7 @@
                     <div class="cell auto">
                         <strong>Phonenumber</strong>
                         @if ($booking->ice_phone != null)
-                        <a href="mailto:{!! $booking->ice_phone !!}">{{ ucfirst($booking->ice_phone) }}</a>
+                        <p>{{ ucfirst($booking->ice_phone) }}</p>
                         @else
                         <p style="font-weight: bold; color: #cc4b37">NO EMAIL</p>
                         @endif
@@ -260,7 +259,7 @@
                     <th>{{ ucfirst(__('Total Price')) }}</th>
                     @endslot
                         @foreach ($booking->hotel_rooms as $room)
-                        {{-- <tr class="{{ $hotel->package->sold_out ? "sold-out" : "" }}"> --}}
+                        <tr> 
                             <td>{{ $room->hotel->name }}</td>
                             <td>{{ $room->room_type }}</td>
                             <td>
@@ -282,7 +281,9 @@
                 @endbhrtable
                 {{-- @endif --}}
             </div>
-            @if ($booking->transports != null)
+
+            {{-- TODO: Een check uitvoeren om te kijken of er transport aanwezig is, ander niks laten zien. --}}
+            @if (!$booking->transports->isEmpty())
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Transport')) }}</span></h4>
                 @bhrtable
@@ -324,6 +325,7 @@
                 @endbhrtable
             </div>
             @endif
+
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Bibs')) }}</span></h4>
                 @bhrtable

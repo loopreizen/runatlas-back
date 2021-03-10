@@ -54,3 +54,8 @@ mix.webpackConfig({
    .sass('resources/sass/app.scss', 'public/css')
    .copy('resources/icons/svg/icons.svg', 'public/images/icons')
    .copyDirectory('resources/fonts', 'public/fonts');
+	mix.postCss('resources/css/pdf.css', 'public/css', [
+		require('tailwindcss'),
+	]);
+
+
