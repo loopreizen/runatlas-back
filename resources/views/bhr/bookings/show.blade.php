@@ -166,7 +166,7 @@
                         @endif
                     </div>
                     <div class="cell auto">
-                        <strong>@icon('b-cloud') Phonenumber</strong>
+                        <strong>Phonenumber</strong>
                         @if ($booking->ice_phone != null)
                         <a href="mailto:{!! $booking->ice_phone !!}">{{ ucfirst($booking->ice_phone) }}</a>
                         @else
@@ -175,25 +175,38 @@
                     </div>
                 </div>
                 </fieldset>
+
                 <fieldset class="fieldset">
                     <legend class="h5">Travelers</legend>
                     <div class="grid-x grid-padding-x">
-                        <div class="cell large-4">
-                            <strong>Including</strong>
-                            <p>{!! $booking->including !!}</p>
+                        @foreach ($booking->travelers as $traveler)
+                        <div class="cell large-3">
+                            <strong>Name</strong>
+                            <p>{!! $traveler->first_name !!} {!! $traveler->last_name !!}</p>
                         </div>
-                        <div class="cell large-4">
-                            <strong>Excluding</strong>
-                            <p></p>
+                        <div class="cell large-3">
+                            <strong>Date of Birth</strong>
+                            <p>{!! Carbon\Carbon::parse($traveler->date_of_birth)->formatLocalized('%d %b %Y') !!}</p>
                         </div>
-                        <div class="cell large-4">
-                            <strong>@icon('b-cloud') weather</strong>
-                            <p>{{ $booking->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
-                            {{-- <strong>@icon('b-medal') reminder</strong>
-                            <p>{{ $booking->event_memory ?? "NO REMINDER FOUND" }}</p> --}}
+                        <div class="cell large-3">
+                            <strong>Phonenumber</strong>
+                            @if ($traveler->phone != null)
+                                <p>{!! $traveler->phone !!}</p>
+                            @else
+                                <p style="font-weight: bold; color: #cc4b37">NO PHONE</p>
+                            @endif
                         </div>
+                        <div class="cell large-3">
+                            <strong>Email</strong>
+                            @if ($traveler->email != null)
+                                <p>{{ $traveler->email ?? "NO INFO" }}</p>
+                            @else
+                                <p style="font-weight: bold; color: #cc4b37">NO EMAIL</p>
+                            @endif
+                        </div>
+                        @endforeach
                     </div>
-                    </fieldset>
+                </fieldset>
                 {{-- <fieldset class="fieldset">
                     <div class="grid-x grid-padding-x large-up-3">
                         <div class="cell">
@@ -269,6 +282,7 @@
                 @endbhrtable
                 {{-- @endif --}}
             </div>
+            @if ($booking->transports != null)
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Transport')) }}</span></h4>
                 @bhrtable
@@ -309,6 +323,7 @@
                     @endforeach
                 @endbhrtable
             </div>
+            @endif
             <div class="cell small-12">
                 <h4 class="type-sidelines soft"><span>{{ ucfirst(__('Bibs')) }}</span></h4>
                 @bhrtable
