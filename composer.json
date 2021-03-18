@@ -14,6 +14,7 @@
         "doctrine/dbal": "^2.9",
         "fideloper/proxy": "^4.0",
         "laravel/framework": "^7.0",
+        "laravel/scout": "^8.6",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^2.0",
         "laravelcollective/html": "^6.0",
@@ -26,6 +27,7 @@
         "spatie/laravel-honeypot": "^1.4",
         "spatie/laravel-searchable": "^1.4",
         "spatie/laravel-sitemap": "^5.5",
+        "teamtnt/laravel-scout-tntsearch-driver": "^11.2",
         "toin0u/geocoder-laravel": "^4.2",
         "whichbrowser/parser": "^2.0",
         "yajra/laravel-datatables-oracle": "~9.0"

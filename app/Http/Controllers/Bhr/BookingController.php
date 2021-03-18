@@ -6,6 +6,7 @@ use PDF;
 use App\Http\Controllers\Controller;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
+use TeamTNT\TNTSearch\TNTSearch;
 
 class BookingController extends Controller
 {
@@ -14,10 +15,17 @@ class BookingController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($wp)
+    public function index()
     {
-        $bookings = Core::where('code', 'LIKE', "$wp->code%")->whereNotNull('email')->orderBy('created_at')->get();
-        return view('bhr.bookings.index', compact('wp', 'bookings'));
+        if(request()->get('q'))
+        {
+            $tnt = new TNTSearch;
+            $bookings = Core::search(request()->get('q'))->get();   
+        } else {
+            $bookings = Core::whereNotNull('email')->get();
+        }
+
+        return view('bhr.bookings.index', compact('bookings'));
     }
 
     /**
@@ -37,7 +45,7 @@ class BookingController extends Controller
   
         // share data to view
         view()->share('booking', $booking);
-        $pdf = PDF::loadView('pdf_view', $booking);
+        $pdf = PDF::loadView('booking_pdf', $booking);
   
         // download PDF file with download method
         return $pdf->download('booking.pdf');
@@ -60,9 +68,9 @@ class BookingController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($wp, Core $booking)
+    public function show(Core $booking)
     {
-        return view('bhr.bookings.show', compact('wp', 'booking'));
+        return view('bhr.bookings.show', compact('booking'));
     }
 
     /**

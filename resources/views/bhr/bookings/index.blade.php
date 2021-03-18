@@ -5,10 +5,14 @@
 @endsection
 
 @section('breadcrumbs')
-		{{ Breadcrumbs::render('bhr-booking-home', $wp) }}
+{{ Breadcrumbs::render('bhr-booking-home') }}
 @endsection
 
 @section('table')
+{!! Form::open(['route' => ['bhr-booking-home'], 'method' => 'GET']) !!}	
+	<input type="text" name="q" value="{{ request()->get('q') }}">
+{!! Form::close() !!}
+
 	@bhrtable
 		@slot('thead')
             <th>Full Name</th>
@@ -26,7 +30,7 @@
 
 		@if ($bookings->count() > 0)
 			@foreach ($bookings as $a)
-			<tr {{ is_null($a->library_uuid) ? 'style="border: 1px solid red;"' : '' }} onclick="window.location.href='{{ route('bhr-booking-show', [$wp->uuid, $a->uuid]) }}'">
+			<tr onclick="window.location.href='{{ route('bhr-booking-show', [$a->uuid]) }}'">
 				<td style="cursor: pointer;">
 					<h6 class="dashboard-table-text">{{ $a->first_name }} {{ $a->last_name }}</h6>
 					<span class="dashboard-table-timestamp">{{ __('booked on') }}: {{ $a->created_at->format('d-m-Y') }}</span>
@@ -80,8 +84,8 @@
 
 	@endbhrtable
 @endsection
-
-{{-- @push('scripts')
+{{-- 
+@push('scripts')
 <script type="text/javascript">
 	function deleteArrangement(uuid) {
 		if(confirm('Are you sure you want to delete this arrangement?') == true){

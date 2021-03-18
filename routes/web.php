@@ -106,13 +106,6 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/airports', 'CopyController@airports')->name('airports');
 		});
 
-		# Bookings section
-		Route::prefix('booking')->name('booking-')->group(function($wp){
-			Route::get('/', 'BookingController@index')->name('home');
-			Route::get('/show/{booking}', 'BookingController@show')->name('show');
-			Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
-		});
-
 		# Arrangement Section
 		Route::prefix('arrangements')->name('arrangements-')->group(function($wp){
 			Route::get('/create/{d?}', 'ArrangementController@create')->name('create');
@@ -125,6 +118,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::post('/store-copy/{arrangement}', 'ArrangementController@storeCopy')->name('storeCopy');
 			Route::delete('/destroy/{arrangement}', 'ArrangementController@destroy')->name('destroy');
 			Route::get('/show/{arrangement}', 'ArrangementController@show')->name('show');
+			Route::get('/show/{arrangement}/pdf', 'ArrangementController@createPDF')->name('pdf');
 			Route::get('/{d?}', 'ArrangementController@index')->name('home');
 
 			# Pivot Table Routes
@@ -160,6 +154,13 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			});
 		});
 
+	});
+
+	# Bookings section
+	Route::prefix('booking')->name('booking-')->group(function(){
+		Route::get('/', 'BookingController@index')->name('home');
+		Route::get('/show/{booking}', 'BookingController@show')->name('show');
+		Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
 	});
 
 	# Routes that need a destination

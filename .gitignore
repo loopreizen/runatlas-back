@@ -4,6 +4,7 @@
 /public/media
 /public/documents
 /storage/*.key
+/storage/*.index
 /storage/media
 /storage/documents
 /vendor

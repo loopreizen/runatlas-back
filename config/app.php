@@ -170,6 +170,8 @@ return [
          */
         
         Barryvdh\DomPDF\ServiceProvider::class,
+        TeamTNT\Scout\TNTSearchScoutServiceProvider::class,
+        Laravel\Scout\ScoutServiceProvider::class,
 
         /*
          * Application Service Providers...

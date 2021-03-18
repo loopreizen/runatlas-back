@@ -18,8 +18,8 @@
 
 <div class="dropdown-pane" id="go-back-option-dropdown" data-dropdown data-position="bottom" data-alignment="right" data-close-on-click="true">
     <ul class="vertical menu">
-        <li><a href="{{ route('bhr-booking-home', $wp->uuid) }}">@icon('b-arrow-left') {{ __('home') }}</a></li>
-        <li><a href="{{ route('bhr-booking-home', [$wp->uuid, $booking->uuid]) }}">@icon('b-arrow-left') {{ __('isolated home') }}</a></li>
+        <li><a href="{{ route('bhr-booking-home') }}">@icon('b-arrow-left') {{ __('home') }}</a></li>
+        <li><a href="{{ route('bhr-booking-home', [$booking->uuid]) }}">@icon('b-arrow-left') {{ __('isolated home') }}</a></li>
     </ul>
 </div>
 @endsection
@@ -41,7 +41,7 @@
             <p class="lead">Quick menu</p>
         </div>
         <ul class="menu align-right">
-            <li><a href="{{ route('bhr-booking-pdf', [$wp->uuid, $booking->uuid]) }}">@icon('b-copy') {{ __('to pdf') }}</a></li>
+            <li><a href="{{ route('bhr-booking-pdf', [$booking->uuid]) }}">@icon('b-copy') {{ __('to pdf') }}</a></li>
             {{-- <li><a href="{{ route('bhr-bookings-daybyday', [$wp->uuid, $booking->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
             <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('media') }}</a></li>
             <li><a href="{{ route('bhr-bookings-copy', [$wp->uuid, $booking->uuid]) }}">@icon('b-copy') {{ __('copy booking') }}</a></li> --}}
@@ -123,7 +123,7 @@
                             <br>
                             <strong>Link to arrangment</strong>
                             <p>
-                                @icon('b-link') <a href="{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights" target="_blank">{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights</a>
+                                {{-- @icon('b-link') <a href="{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights" target="_blank">{{ $wp->url }}/{{ $booking->url_slug }}/{{ \Carbon\Carbon::parse($booking->event_date)->format('j-M-Y') }}/{{ $booking->duration }}-nights</a> --}}
                             </p>
                         </div>
                     </div>

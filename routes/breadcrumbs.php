@@ -145,9 +145,14 @@ Breadcrumbs::for('bhr-arrangements-hotel-edit', function($trail, $arrangement){
 | -------------------------------------------------------------------------
 */
 
-Breadcrumbs::for('bhr-booking-home', function($trail, $webprofile){
-    $trail->parent('bhr-webprofile-show', $webprofile);
-    $trail->push(Str::title(__('bookings')), route('bhr-booking-home', $webprofile->uuid));
+// Breadcrumbs::for('bhr-booking-home', function($trail){
+//     $trail->parent('bhr-webprofile-show');
+//     $trail->push(Str::title(__('bookings')), route('bhr-booking-home'));
+// });
+
+Breadcrumbs::for('bhr-booking-home', function($trail){
+    $trail->parent('bhr-home');
+    $trail->push(Str::title(__('all bookings')), route('bhr-booking-home'));
 });
 
 Breadcrumbs::for('bhr-booking-show', function($trail, $booking){

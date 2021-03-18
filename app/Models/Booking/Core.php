@@ -8,9 +8,15 @@ use App\Models\Booking\Bib;
 use App\Models\Booking\Traveler;
 use App\Models\Booking\HotelRoom;
 use App\Models\Booking\Transport;
+use Laravel\Scout\Searchable;
+
 
 class Core extends Model
 {
+	use Searchable;
+
+	public $asYouType = true;
+
 	protected $table = 'booking_cores';
 	public $incrementing = false;
 	protected $primaryKey = 'uuid';
@@ -43,6 +49,13 @@ class Core extends Model
 	{
 		return $this->hasMany(Bib::class, 'booking_core_uuid');
 	}
+
+	public function toSearchableArray()
+    {
+        $array = $this->toArray();
+
+        return $array;
+    } 
 
 	#arrangement
 	#bibs
