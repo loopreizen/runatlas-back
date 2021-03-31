@@ -152,6 +152,31 @@ if (!function_exists('get_insurance_price')) {
     }
 }
 
+if(!function_exists('csvToArray'))
+{
+    function csvToArray($filename = "", $delimiter = ","): ?array
+    {
+        if (!file_exists($filename) || !is_readable($filename)) {
+            echo "$filename not found.. Did you upload it to the server?";
+            return false;
+        }
+
+        $header = null;
+        $data = array();
+        if (($handle = fopen($filename, 'r')) !== false) {
+            while (($row = fgetcsv($handle, 1000, $delimiter)) !== false) {
+                if (!$header)
+                    $header = $row;
+                else
+                    $data[] = array_combine($header, $row);
+            }
+            fclose($handle);
+        }
+
+        return $data;
+    }
+}
+
 if(!function_exists('lib_model')){
     function lib_model($model)
     {
