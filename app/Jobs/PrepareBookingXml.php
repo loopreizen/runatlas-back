@@ -34,6 +34,5 @@ class PrepareBookingXml implements ShouldQueue
     {
         $output = response()->view('xml.bas-response', ['booking' => $this->booking])->header('Content-Type', 'text/xml');
         Storage::disk('documents')->put('booking/xml/'.$this->booking->uuid.'.xml', $output);
-        
     }
 }
