@@ -39,6 +39,7 @@
     <div class="cell auto">
         <div class="text-right">
             <p class="lead">Quick menu</p>
+            <a href="{{ route('bhr-booking-xml', [$wp->uuid, $booking->uuid]) }}">xml</a>
         </div>
         <ul class="menu align-right">
             <li><a href="{{ route('bhr-booking-pdf', [$booking->uuid]) }}">@icon('b-copy') {{ __('to pdf') }}</a></li>

@@ -7,6 +7,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
 use TeamTNT\TNTSearch\TNTSearch;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Response;
 
 class BookingController extends Controller
 {
@@ -105,5 +108,10 @@ class BookingController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function basXml($wp, Core $booking)
+    {
+        return response()->view('xml.bas-response', compact($booking))->header('Content-Type', 'text/xml');
     }
 }

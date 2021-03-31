@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Booking\Core;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,4 +17,10 @@ use Illuminate\Http\Request;
 
 Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
+});
+
+Route::get('/test/{booking}', function(Core $booking){
+    $output = response()->view('xml.bas-response', compact('booking'))->header('Content-Type', 'text/xml');
+    Storage::disk('documents')->put('booking/xml/' . $booking->uuid . '.xml', $output);
+    return $output;
 });
