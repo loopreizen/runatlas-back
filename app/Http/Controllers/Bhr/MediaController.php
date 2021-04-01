@@ -93,13 +93,14 @@ class MediaController extends Controller
 
         $id = Str::random(10);
 
-        $ext = $request->file->getClientOriginalExtension();
-        $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.$ext";
         $path = "/" . Str::plural($request->model) . "/" . Str::plural($request->preset);
 
         if($request->type === 'document'){
+            $ext = $request->file->getClientOriginalExtension();
+            $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.$ext";
             Storage::disk('documents')->putFileAs($path, $request->file, $filename);
         }else{
+            $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.webp";
             $img = $this->prepareImage($request->file, $request->preset);
             Storage::disk('media')->put("$path/$filename", (string) $img->encode());
         }
