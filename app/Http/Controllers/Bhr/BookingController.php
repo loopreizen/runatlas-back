@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
 use TeamTNT\TNTSearch\TNTSearch;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Response;
 
