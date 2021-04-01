@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use PDF;
 use App\Media;
 use App\Library;
 use App\Distance;
@@ -34,6 +35,18 @@ class ArrangementController extends Controller
             return view('bhr.arrangements.old-show', compact('wp', 'arrangement'));
         }
         return view('bhr.arrangements.show', compact('wp', 'arrangement'));
+    }
+     // Generate PDF
+    public function createPDF($wp, Arrangement $arrangement) {
+        // retreive all records from db
+        $arrangement = Arrangement::where('uuid', 'LIKE', "$arrangement->uuid")->firstOrFail();
+  
+        // share data to view
+        view()->share('arrangement', $arrangement);
+        $pdf = PDF::loadView('arrangement_pdf', $arrangement);
+  
+        // download PDF file with download method
+        return $pdf->download('arrangement_overview.pdf');
     }
 
     public function create($wp, $d = null)

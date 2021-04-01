@@ -107,6 +107,7 @@ class HotelController extends Controller
 
     public function destroy($d, Hotel $hotel)
     {
-        //
+        $hotel->delete();
+        return redirect()->route('bhr-hotels-home', [$d->uuid])->with('info', ucfirst(__('Hotel has been deleted!')));
     }
 }

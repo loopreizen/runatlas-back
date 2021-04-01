@@ -93,13 +93,14 @@ class MediaController extends Controller
 
         $id = Str::random(10);
 
-        $ext = $request->file->getClientOriginalExtension();
-        $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.$ext";
         $path = "/" . Str::plural($request->model) . "/" . Str::plural($request->preset);
 
         if($request->type === 'document'){
+            $ext = $request->file->getClientOriginalExtension();
+            $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.$ext";
             Storage::disk('documents')->putFileAs($path, $request->file, $filename);
         }else{
+            $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$id.webp";
             $img = $this->prepareImage($request->file, $request->preset);
             Storage::disk('media')->put("$path/$filename", (string) $img->encode());
         }
@@ -183,13 +184,25 @@ class MediaController extends Controller
             return redirect()->route('bhr-media-show', [$media->id]);
         }
 
-        $ext = $request->file->getClientOriginalExtension();
-        $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$media->id.$ext";
+        // $ext = $request->file->getClientOriginalExtension();
+        // $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$media->id.$ext";
+        // $path = "/" . Str::plural($media->model) . "/" . Str::plural($request->preset);
+
+        // if ($request->type === 'document') {
+        //     Storage::disk('documents')->putFileAs($path, $request->file, $filename);
+        // } else {
+        //     $img = $this->prepareImage($request->file, $request->preset);
+        //     Storage::disk('media')->put("$path/$filename", (string) $img->encode());
+        // }
+
         $path = "/" . Str::plural($media->model) . "/" . Str::plural($request->preset);
 
-        if ($request->type === 'document') {
+        if($request->type === 'document'){
+            $ext = $request->file->getClientOriginalExtension();
+            $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$media->id.$ext";
             Storage::disk('documents')->putFileAs($path, $request->file, $filename);
-        } else {
+        }else{
+            $filename = Str::slug($request->name ?? $request->file->getClientOriginalName()) . "_$media->id.webp";
             $img = $this->prepareImage($request->file, $request->preset);
             Storage::disk('media')->put("$path/$filename", (string) $img->encode());
         }

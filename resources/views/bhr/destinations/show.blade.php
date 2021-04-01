@@ -54,7 +54,7 @@
 
 			@foreach ($destination->arrangements as $arrangement)
 				<tr>
-					<td><a href="{{ route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid]) }}" class="text primary">{{ $arrangement->name }}</a></td>
+					<td><a href="{{ route('bhr-arrangements-show', [$wp->uuid, $arrangement->uuid]) }}" class="text primary">{{ $arrangement->name ?? "[NO NAME FOUND]" }}</a></td>
 					<td>
 						<ul class="menu vertical">
 							@foreach ($arrangement->hotels as $ar_hotel)

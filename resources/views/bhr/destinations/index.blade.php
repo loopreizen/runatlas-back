@@ -21,15 +21,14 @@
 
 		@if (isset($destinations) && $destinations->count() >= 0)
 			@foreach ($destinations as $d)
-			<tr onclick="window.location.href='{{ route('bhr-destinations-show', [$wp->uuid, $d->uuid]) }}'" style="cursor: pointer;">
-				<td>
-
+			<tr style="cursor: pointer;">
+				<td onclick="window.location.href='{{ route('bhr-destinations-show', [$wp->uuid, $d->uuid]) }}'">
 					<h6 class="dashboard-table-text">{{ $d->name }}</h6>
 					<span class="dashboard-table-timestamp">
 						<span class="flag-css fc-alpha3-{{ strtolower($d->country_isocode) }}"></span> {{ $d->country_isocode }} - {{ $d->country }}
 						{{-- {{ __('active since') }}: {{ $d->created_at->formatLocalized('%d-%m-%Y') }} --}}</span>
 				</td>
-				<td>
+				<td onclick="window.location.href='{{ route('bhr-destinations-show', [$wp->uuid, $d->uuid]) }}'">
 					@if ($d->concept)
 						<div class="label">concept</div>
 					@endif
@@ -64,9 +63,10 @@
 						<a href="{{ route('bhr-hotels-home', [$d->uuid]) }}" class="button clear">@icon('b-building') {{ ucfirst(__('hotels')) }}</a>
 						<a href="{{ route('bhr-arrangements-home', [$wp->uuid, 'd' => $d->uuid]) }}" class="button clear">@icon('b-file') {{ ucfirst(__('arrangements')) }}</a>
 						<a href="{{ route('bhr-destinations-edit', [$wp->uuid, $d->uuid]) }}" class="button clear warning">@icon('b-pencil') {{ __('edit') }}</a>
-						<a class="button clear alert">@icon('b-bin') {{ __('delete') }}</a>
-						<form method="POST" action="{{ route('bhr-destinations-destroy', [$wp->uuid, $d->uuid]) }}">
-							<input type="hidden" name="wpdestroy_id" value="soft-deleted">
+						<a class="button clear alert" onclick="deleteDestination('{{ $d->uuid }}');">@icon('b-bin') {{ __('delete') }}</a>
+						<form method="POST" action="{{ route('bhr-destinations-destroy', [$wp->uuid, $d->uuid]) }}" id="delete-destination-{{ $d->uuid }}">
+							@csrf
+							@method("DELETE")
 						</form>
 					</div>
 				</td>
@@ -85,3 +85,15 @@
 	@endbhrtable
 
 @endsection
+
+@push('scripts')
+<script type="text/javascript">
+	function deleteDestination(uuid) {
+		if(confirm('Are you sure you want to delete this destination?') == true){
+			document.getElementById('delete-destination-'+uuid).submit();
+		}
+
+		return false;
+	}
+</script>
+@endpush

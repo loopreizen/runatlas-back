@@ -5,12 +5,14 @@ namespace App;
 use App\ArrangementHotel;
 use Collective\Html\Eloquent\FormAccessible;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Searchable\SearchResult;
-use Spatie\Searchable\Searchable;
+use Laravel\Scout\Searchable;
 
-class Booking extends Model implements Searchable
+
+class Booking extends Model
 {
-	use FormAccessible;
+	use FormAccessible, Searchable;
+
+	public $asYouType = true;
 
 	public $incrementing = false;
 
@@ -19,7 +21,7 @@ class Booking extends Model implements Searchable
 	protected $casts = [
 		'insurance' => 'object',
 		'bibs' => 'object',
-	];
+	]; 
 
 	/**
 	 * Relations
@@ -108,10 +110,6 @@ class Booking extends Model implements Searchable
 	/**
      * Searchable 
      */
-	public function getSearchResult(): SearchResult
-	{
-		// $url = route('bhr-destinations-show', [$this->webprofile_uuid, $this->uuid]);
-		// return new SearchResult($this, $this->webprofile->name." > ".$this->name, $url);
-	}
+ 
 
 }

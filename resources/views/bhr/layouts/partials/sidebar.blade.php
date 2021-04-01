@@ -4,9 +4,10 @@
     <a href="{{ route('bhr-media-home') }}">
       @icon('b-folder') <span class="app-dashboard-sidebar-text">Media</span></a>
   </li>
-  <li class="section-end"><a href="{{ route('bhr-webprofiles-home') }}">
+  <li><a href="{{ route('bhr-webprofiles-home') }}">
     @icon('b-book-library') <span class="app-dashboard-sidebar-text">Web Profiles</span>
   </a></li>
+  <li class="section-end"><a href="{{ route('bhr-booking-home') }}">@icon('b-user-group') <span class="app-dashboard-sidebar-text">Bookings</span></a></li>
 {{--   <li class="section-end"><a href="#copy-center">
     @icon('b-copy-duplicate') <span class="app-dashboard-sidebar-text">Copy Center</span>
   </a></li> --}}
@@ -27,6 +28,7 @@
               <li><a href="{{ route('bhr-ambassadors-home', $wp->uuid) }}">@icon('b-user-family') <span class="app-dashboard-sidebar-text">Ambassadors</span></a></li>
               <li><a href="{{ route('bhr-copy-home', $wp->uuid) }}">@icon('b-copy') Copy center</a></li>
               <li class="section-end"><a href="{{ route('bhr-pages-home', $wp->uuid) }}">@icon('b-text') <span class="app-dashboard-sidebar-text">Pages</span></a></li>
+              {{-- <li class="section-end"><a href="{{ route('bhr-pages-home', $wp->uuid) }}"><span class="app-dashboard-sidebar-text">Boekingen</span></li> --}}
               {{-- <li><a href="#">@icon('b-envelope') <span class="app-dashboard-sidebar-text">Correspondence</span></a></li>
               <li><a href="#">
                   @icon('h-user-group') <span class="app-dashboard-sidebar-text">{{ ucfirst(__('customers')) }}</span>

@@ -36,7 +36,7 @@
           <a class="app-dashboard-logo" href="{{ route('bhr-home') }}">RunAtlas</a>
         </div>
         <div class="cell auto show-for-medium">
-            <search-component></search-component>
+            {{-- <search-component></search-component> --}}
         </div>
         <div class="cell auto shrink app-dashboard-top-bar-actions">
 {{-- 

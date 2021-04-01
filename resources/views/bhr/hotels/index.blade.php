@@ -19,26 +19,27 @@
 
 		@if (isset($hotels) && $hotels->count() >= 0)
 			@foreach ($hotels as $h)
-				<tr onclick="window.location.href='{{ route('bhr-hotels-show', [$d->uuid, $h->uuid]) }}'" style="cursor: pointer;">
-					<td>
+				<tr style="cursor: pointer;">
+					<td onclick="window.location.href='{{ route('bhr-hotels-show', [$d->uuid, $h->uuid]) }}'">
 						<h6 class="dashboard-table-text">{{ $h->name }}</h6>
 						<span class="dashboard-table-timestamp">{{ __('active since') }}: {{ $h->created_at->formatLocalized('%d-%m-%Y') }}</span>
 					</td>
-					<td>
+					<td onclick="window.location.href='{{ route('bhr-hotels-show', [$d->uuid, $h->uuid]) }}'">
 						<span class="label {{ $h->concept ? "" : "secondary" }}">conecpt</span>
 						<span class="label {{ $h->offline ? "alert" : "secondary" }}">offline</span>
 						<span class="label {{ $h->allotment ? "tertiary" : "secondary" }}">allotment</span>
 					</td>
-					<td style="width: 250px;">
-						<div class="tiny button-group no-gaps">
+					<td style="width: 300px;">
+						<div class="small button-group no-gaps">
 							<a href="{{ route('bhr-hotels-show', [$d->uuid, $h->uuid]) }}" class="button clear">@icon('b-eye') {{ __('view') }}</a>
 							@if ($h->library()->exists())
 							<a href="{{ route('bhr-media-home', $h->library_uuid) }}" class="button clear">@icon('b-folder') {{ __('files') }}</a>
 							@endif
 							<a href="{{ route('bhr-hotels-edit', [$d->uuid, $h->uuid]) }}" class="button clear warning">@icon('b-pencil') {{ __('edit') }}</a>
-							<a class="button clear alert">@icon('b-bin') {{ __('delete') }}</a>
-							<form method="POST" action="{{ route('bhr-hotels-destroy', [$d->uuid, $h->uuid]) }}">
-								<input type="hidden" name="hoteldestroy_id" value="soft-deleted">
+							<a class="button clear alert" onclick="deleteHotel('{{ $h->uuid }}');">@icon('b-bin') {{ __('delete') }}</a>
+							<form method="POST" id="delete-hotel-{{ $h->uuid }}" action="{{ route('bhr-hotels-destroy', [$d->uuid, $h->uuid]) }}">
+								@csrf
+								@method("DELETE")
 							</form>
 						</div>
 					</td>
@@ -56,5 +57,16 @@
 		@endif
 
 	@endbhrtable
-
 @endsection
+
+@push('scripts')
+<script type="text/javascript">
+	function deleteHotel(uuid) {
+		if(confirm('Are you sure you want to delete this hotel?') == true){
+			document.getElementById('delete-hotel-'+uuid).submit();
+		}
+
+		return false;
+	}
+</script>
+@endpush
