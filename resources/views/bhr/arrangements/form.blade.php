@@ -41,7 +41,14 @@
 					<div class="cell large-6">
                         {!! Form::zfInput('text', 'name', 'Name of the event', true) !!}
 
-						<div class="grid-x grid-padding-x large-up-3">
+						<div class="grid-x grid-padding-y grid-margin-y">
+							<div class="cell auto">
+								{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+								{!! Form::select('bas_supplier', $bas_suppliers, $arrangement->bas_supplier_code, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+							</div>
+						</div>
+						
+						<div class="grid-x grid-padding-x large-up-2">
 							<div class="cell">
 								{!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
 							</div>
@@ -56,16 +63,14 @@
 							</div>
 						</div>
 							
-							
-
-                        <div class="grid-x grid-padding-x">
-                            <div class="cell auto">
+                        <div class="grid-x grid-padding-x large-up-2">
+                            <div class="cell">
                                 {!! Form::label('destination_uuid', ucfirst(__('destination'))) !!}
-                                {!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination'))."..."]) !!}
+                                {!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination')).'...', 'class' => 'select2']) !!}
                             </div>
-                            <div class="cell auto">
+                            <div class="cell">
                                 {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
-                                {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance'))."..."]) !!}
+                                {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
                             </div>
 						</div>
 
@@ -78,6 +83,7 @@
 									<li>{!! Form::zfCheckbox('offline', 'offline') !!}</li>
 									<li>{!! Form::zfCheckbox('pre_sign_up', 'pre sign-up') !!}</li>
 									<li>{!! Form::zfCheckbox('sold_out', 'sold out') !!}</li>
+									<li>{!! Form::zfCheckbox('on_request', 'on request') !!}</li>
 								</ul>
 							</div>
 							<div class="cell auto">
@@ -228,7 +234,7 @@
 						{!! Form::select('slides[]', $slides, $arrangement->slides ?? null, ['class' => 'select2', 'multiple']) !!}
 					</div>
 				</div>
-				<br><br>
+				{{-- <br><br>
 				<h5>Arrangement images (OLD LOCATIONS)</h5>
 				
 				<div class="grid-x grid-padding-x grid-padding-y">
@@ -247,7 +253,7 @@
 							{!! Form::select('images[card]', $cards, $arrangement->images->card ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
-				</div>
+				</div> --}}
 			</fieldset>
 
             <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
