@@ -153,6 +153,7 @@ class ArrangementController extends Controller
         $arrangement->description = $request->description;
         $arrangement->including = $request->including;
         $arrangement->excluding = $request->excluding;
+        $arrangement->shirt_excluded = checkbox($request->shirt_excluded);
         $arrangement->pasta = $request->pasta;
         $arrangement->expo = $request->expo;
         $arrangement->course = $request->course;
@@ -279,6 +280,7 @@ class ArrangementController extends Controller
         $arrangement->description = $request->description;
         $arrangement->including = $request->including;
         $arrangement->excluding = $request->excluding;
+        $arrangement->shirt_excluded = checkbox($request->shirt_excluded);
         $arrangement->pasta = $request->pasta;
         $arrangement->expo = $request->expo;
         $arrangement->course = $request->course;
@@ -394,6 +396,7 @@ class ArrangementController extends Controller
         $copy->description = $arrangement->description;
         $copy->including = $arrangement->including;
         $copy->excluding = $arrangement->excluding;
+        $arrangement->shirt_excluded = false;
         $copy->pasta = $arrangement->pasta;
         $copy->expo = $arrangement->expo;
         $copy->course = $arrangement->course;

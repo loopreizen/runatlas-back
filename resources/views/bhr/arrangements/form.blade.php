@@ -47,6 +47,7 @@
 								{!! Form::select('bas_supplier', $bas_suppliers, $arrangement->bas_supplier_code, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
 							</div>
 						</div>
+						<br>
 						
 						<div class="grid-x grid-padding-x large-up-2">
 							<div class="cell">
@@ -73,7 +74,7 @@
                                 {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
                             </div>
 						</div>
-
+						<br>
 						<h6>Status</h6>
 						<div class="grid-x grid-padding-x">
 							<div class="cell auto">
@@ -105,6 +106,8 @@
 
 						<div style="padding: 0 0 1.25rem 0;">{!! Form::quill('including', null, $arrangement->including ?? null) !!}</div>
 						<div style="padding: 1.25rem 0;">{!! Form::quill('excluding', null, $arrangement->excluding ?? null) !!}</div>
+						<p>Shirt <span style="font-weight: bold; font-style: italic" class="text alert">EXCLUDED?</span></p>
+						{!! Form::zfCheckbox('shirt_excluded', 'Exclude shirt') !!}
 					</div>
 				</div>
 			</fieldset>

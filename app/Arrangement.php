@@ -59,7 +59,8 @@ class Arrangement extends Model implements Searchable
 		'spotlight' => 'boolean',
 		'allotment' => 'boolean',
 		'no_date_known' => 'boolean',
-		'pre_sign_up' => 'boolean'
+		'pre_sign_up' => 'boolean',
+		'shirt_excluded' => 'boolean'
 	];
 	protected $appends = [
 		'departure_date_raw',
