@@ -206,10 +206,16 @@
                         <p>{!! $arrangement->excluding !!}</p>
                     </div>
                     <div class="cell large-4">
-                        <strong>@icon('b-cloud') weather</strong>
+                        <strong>@icon('b-cloud') Weather</strong>
                         <p>{{ $arrangement->weather ?? "NO WEATHER INFORMATION FOUND" }}</p>
-                        <strong>@icon('b-medal') reminder</strong>
+                        <strong>@icon('b-medal') Reminder</strong>
                         <p>{{ $arrangement->event_memory ?? "NO REMINDER FOUND" }}</p>
+                        <strong>@icon('b-t-shirt') T-Shirt</strong>
+                        @if (!$arrangement->shirt_excluded)
+                            <p>T-Shirt is<span class="text success" style="font-weight: bold"> INCLUDED</span></p>
+                        @else
+                            <p>T-Shirt is<span class="text alert" style="font-weight: bold"> NOT INCLUDED</span></p>
+                        @endif
                     </div>
                 </div>
                 </fieldset>

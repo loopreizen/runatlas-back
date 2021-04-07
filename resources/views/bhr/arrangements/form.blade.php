@@ -106,7 +106,7 @@
 
 						<div style="padding: 0 0 1.25rem 0;">{!! Form::quill('including', null, $arrangement->including ?? null) !!}</div>
 						<div style="padding: 1.25rem 0;">{!! Form::quill('excluding', null, $arrangement->excluding ?? null) !!}</div>
-						<p>Shirt <span style="font-weight: bold; font-style: italic" class="text alert">EXCLUDED?</span></p>
+						<p>Shirt <span style="font-weight: bold" class="text alert">EXCLUDED?</span></p>
 						{!! Form::zfCheckbox('shirt_excluded', 'Exclude shirt') !!}
 					</div>
 				</div>
