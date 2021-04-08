@@ -8,6 +8,7 @@ use App\Library;
 use App\Distance;
 use Carbon\Carbon;
 use App\Arrangement;
+use App\BasSupplier;
 use App\Destination;
 use Ramsey\Uuid\Uuid;
 use Illuminate\Support\Str;
@@ -53,6 +54,11 @@ class ArrangementController extends Controller
     {
         $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
         $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
+        $suppliers = BasSupplier::select('code', 'brand')->get();
+        foreach ($suppliers as $sup) {
+            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
+        }
+
 
         if ($destinations->isEmpty()) {
             return "No Destinations Found";
@@ -97,7 +103,7 @@ class ArrangementController extends Controller
             $slides[$slide->path] = $slide->name;
         }
 
-        return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection', 'headers', 'squares', 'cards', 'maps', 'slides'));
+        return view('bhr.arrangements.form', compact('wp', 'd', 'des_selection', 'dis_selection', 'headers', 'squares', 'cards', 'maps', 'slides', 'bas_suppliers'));
     }
 
     public function store($wp, Request $request)
@@ -119,6 +125,7 @@ class ArrangementController extends Controller
         $arrangement->name = $request->name;
         $arrangement->cleanname = Str::slug($request->name);
         $arrangement->url_slug = $url_slug;
+        $arrangement->bas_supplier_code = $request->bas_supplier_code;
         $arrangement->price = (double)$request->price;
 
         $arrangement->departure_date = $request->departure_date;
@@ -134,6 +141,7 @@ class ArrangementController extends Controller
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->on_request = checkbox($request->on_request);
         $arrangement->cancelled = checkbox($request->cancelled);
         $arrangement->limited = checkbox($request->limited);
         $arrangement->allotment = checkbox($request->allotment);
@@ -145,6 +153,7 @@ class ArrangementController extends Controller
         $arrangement->description = $request->description;
         $arrangement->including = $request->including;
         $arrangement->excluding = $request->excluding;
+        $arrangement->shirt_excluded = checkbox($request->shirt_excluded);
         $arrangement->pasta = $request->pasta;
         $arrangement->expo = $request->expo;
         $arrangement->course = $request->course;
@@ -181,6 +190,10 @@ class ArrangementController extends Controller
         $l = $arrangement->distance;
         $destinations = Destination::where('webprofile_uuid', $wp->uuid)->orderBy('name')->get(['uuid', 'name']);
         $distances = Distance::where('webprofile_uuid', $wp->uuid)->orderBy('f_length')->get(['uuid', 'name']);
+        $suppliers = BasSupplier::select('code', 'brand')->get();
+        foreach ($suppliers as $sup) {
+            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
+        }
 
         foreach ($destinations as $des) {
             $des_selection[$des->uuid] = $des->name;
@@ -223,7 +236,7 @@ class ArrangementController extends Controller
 
         return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 
                                                      'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps', 
-                                                     'slides'));
+                                                     'slides', 'bas_suppliers'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)
@@ -239,6 +252,7 @@ class ArrangementController extends Controller
         $arrangement->name = $request->name;
         $arrangement->cleanname = Str::slug($request->name);
         $arrangement->url_slug = $url_slug;
+        $arrangement->bas_supplier_code = $request->bas_supplier_code;
         $arrangement->price = (double)$request->price;
 
         $arrangement->departure_date = $request->departure_date;
@@ -254,6 +268,7 @@ class ArrangementController extends Controller
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
+        $arrangement->on_request = checkbox($request->on_request);
         $arrangement->cancelled = checkbox($request->cancelled);
         $arrangement->limited = checkbox($request->limited);
         $arrangement->allotment = checkbox($request->allotment);
@@ -265,6 +280,7 @@ class ArrangementController extends Controller
         $arrangement->description = $request->description;
         $arrangement->including = $request->including;
         $arrangement->excluding = $request->excluding;
+        $arrangement->shirt_excluded = checkbox($request->shirt_excluded);
         $arrangement->pasta = $request->pasta;
         $arrangement->expo = $request->expo;
         $arrangement->course = $request->course;
@@ -380,6 +396,7 @@ class ArrangementController extends Controller
         $copy->description = $arrangement->description;
         $copy->including = $arrangement->including;
         $copy->excluding = $arrangement->excluding;
+        $arrangement->shirt_excluded = false;
         $copy->pasta = $arrangement->pasta;
         $copy->expo = $arrangement->expo;
         $copy->course = $arrangement->course;

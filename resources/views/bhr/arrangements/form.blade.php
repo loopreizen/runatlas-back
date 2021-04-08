@@ -41,7 +41,15 @@
 					<div class="cell large-6">
                         {!! Form::zfInput('text', 'name', 'Name of the event', true) !!}
 
-						<div class="grid-x grid-padding-x large-up-3">
+						<div class="grid-x grid-padding-y grid-margin-y">
+							<div class="cell auto">
+								{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+								{!! Form::select('bas_supplier', $bas_suppliers, $arrangement->bas_supplier_code, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+							</div>
+						</div>
+						<br>
+						
+						<div class="grid-x grid-padding-x large-up-2">
 							<div class="cell">
 								{!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
 							</div>
@@ -56,19 +64,17 @@
 							</div>
 						</div>
 							
-							
-
-                        <div class="grid-x grid-padding-x">
-                            <div class="cell auto">
+                        <div class="grid-x grid-padding-x large-up-2">
+                            <div class="cell">
                                 {!! Form::label('destination_uuid', ucfirst(__('destination'))) !!}
-                                {!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination'))."..."]) !!}
+                                {!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination')).'...', 'class' => 'select2']) !!}
                             </div>
-                            <div class="cell auto">
+                            <div class="cell">
                                 {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
-                                {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance'))."..."]) !!}
+                                {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
                             </div>
 						</div>
-
+						<br>
 						<h6>Status</h6>
 						<div class="grid-x grid-padding-x">
 							<div class="cell auto">
@@ -78,6 +84,7 @@
 									<li>{!! Form::zfCheckbox('offline', 'offline') !!}</li>
 									<li>{!! Form::zfCheckbox('pre_sign_up', 'pre sign-up') !!}</li>
 									<li>{!! Form::zfCheckbox('sold_out', 'sold out') !!}</li>
+									<li>{!! Form::zfCheckbox('on_request', 'on request') !!}</li>
 								</ul>
 							</div>
 							<div class="cell auto">
@@ -99,6 +106,8 @@
 
 						<div style="padding: 0 0 1.25rem 0;">{!! Form::quill('including', null, $arrangement->including ?? null) !!}</div>
 						<div style="padding: 1.25rem 0;">{!! Form::quill('excluding', null, $arrangement->excluding ?? null) !!}</div>
+						<p>Shirt <span style="font-weight: bold" class="text alert">EXCLUDED?</span></p>
+						{!! Form::zfCheckbox('shirt_excluded', 'Exclude shirt') !!}
 					</div>
 				</div>
 			</fieldset>
@@ -226,26 +235,6 @@
 					<div class="cell auto">
 						<label>@icon('b-picture') {{ ucfirst(__('slides')) }}</label>
 						{!! Form::select('slides[]', $slides, $arrangement->slides ?? null, ['class' => 'select2', 'multiple']) !!}
-					</div>
-				</div>
-				<br><br>
-				<h5>Arrangement images (OLD LOCATIONS)</h5>
-				
-				<div class="grid-x grid-padding-x grid-padding-y">
-					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('display')) }}
-						{!! Form::select('images[display]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
-						</label>
-					</div>
-					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
-						{!! Form::select('images[front]', $squares, $arrangement->images->front ?? null, ['class' => 'select2']) !!}
-						</label>
-					</div>
-					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('card')) }}
-							{!! Form::select('images[card]', $cards, $arrangement->images->card ?? null, ['class' => 'select2']) !!}
-						</label>
 					</div>
 				</div>
 			</fieldset>
