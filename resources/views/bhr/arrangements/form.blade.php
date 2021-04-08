@@ -237,26 +237,6 @@
 						{!! Form::select('slides[]', $slides, $arrangement->slides ?? null, ['class' => 'select2', 'multiple']) !!}
 					</div>
 				</div>
-				{{-- <br><br>
-				<h5>Arrangement images (OLD LOCATIONS)</h5>
-				
-				<div class="grid-x grid-padding-x grid-padding-y">
-					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('display')) }}
-						{!! Form::select('images[display]', $headers, $arrangement->images->display ?? null, ['class' => 'select2']) !!}
-						</label>
-					</div>
-					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('front')) }}
-						{!! Form::select('images[front]', $squares, $arrangement->images->front ?? null, ['class' => 'select2']) !!}
-						</label>
-					</div>
-					<div class="cell auto">
-						<label>@icon('b-picture') {{ ucfirst(__('card')) }}
-							{!! Form::select('images[card]', $cards, $arrangement->images->card ?? null, ['class' => 'select2']) !!}
-						</label>
-					</div>
-				</div> --}}
 			</fieldset>
 
             <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
