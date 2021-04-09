@@ -43,8 +43,8 @@
 
 						<div class="grid-x grid-padding-y grid-margin-y">
 							<div class="cell auto">
-								{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
-								{!! Form::select('bas_supplier', $bas_suppliers, $arrangement->bas_supplier_code, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+								{!! Form::label('bas_supplier_code', ucfirst(__('bas supplier'))) !!}
+								{!! Form::select('bas_supplier_code', $bas_suppliers, $arrangement->bas_supplier_code ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
 							</div>
 						</div>
 						<br>
@@ -54,13 +54,13 @@
 								{!! Form::inputWithIcon('number', 'price', 'Price for bib', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
 							</div>
 							<div class="cell">
-								{!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar') !!}
+								{!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar', null) !!}
 							</div>
 							<div class="cell">
-								{!! Form::inputWithIcon('time', 'event_time', 'Starts at', true, 'b-clock') !!}
+								{!! Form::inputWithIcon('time', 'event_time', 'Starts at', true, 'b-clock', null) !!}
 							</div>
 							<div class="cell">
-								{!! Form::inputWithIcon('time', 'time_limit', 'Time limit', true, 'b-clock') !!}
+								{!! Form::inputWithIcon('time', 'time_limit', 'Time limit', true, 'b-clock', null) !!}
 							</div>
 						</div>
 							
