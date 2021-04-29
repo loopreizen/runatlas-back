@@ -3,12 +3,13 @@
 namespace App\Models\Booking;
 
 use App\Model;
+use App\Models\Booking\Payment;
 use App\Arrangement;
 use App\Models\Booking\Bib;
+use Laravel\Scout\Searchable;
 use App\Models\Booking\Traveler;
 use App\Models\Booking\HotelRoom;
 use App\Models\Booking\Transport;
-use Laravel\Scout\Searchable;
 
 
 class Core extends Model
@@ -57,9 +58,8 @@ class Core extends Model
         return $array;
     } 
 
-	#arrangement
-	#bibs
-	#transports
-	#payments
-	#insurances
+	public function payments()
+	{
+		return $this->hasMany(Payment::class, 'booking_core_uuid');
+	}
 }
