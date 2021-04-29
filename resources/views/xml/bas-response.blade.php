@@ -208,7 +208,7 @@
 				</Flights>
 @endif
 				<Accommodations>
-					<Accommodation SegmentCount="1" ID="" WaverunnerID="" Label="">
+					<Accommodation SegmentCount="1" ID="{{ $chosen_hotel->uuid }}" WaverunnerID="" Label="">
 						<Provider>{{ $chosen_hotel->basSupplier->code }}</Provider>
 						<ProviderName>{{ $chosen_hotel->basSupplier->brand }}</ProviderName>
 						<Dates Arrive="{{ $booking->departure_date }}" Depart="{{ $booking->homecoming_date }}" />
@@ -311,7 +311,7 @@
 			<PricesResponse>
 @if(!is_null($flight))
 				<Flights>
-					<Flight ID="">
+					<Flight ID="{{ $booking->uuid }}_FLIGHT">
 						<Provider>1</Provider>
 						<Type>Return</Type>
 						<DateDepart>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateDepart>
@@ -378,7 +378,69 @@
 				</Transfers>
 @endif
 			</PricesResponse>
-			<BookResponse />
+			<BookResponse>
+@if(!is_null($flight))				
+				<Flights>
+					<Flight ID="{{ $booking->uuid }}_FLIGHT">
+						<DateDepart>2019-05-05</DateDepart>
+						<DateArrive>2019-05-09</DateArrive>
+						<BookData>
+							<BookID>ABCD|ABCD</BookID>
+							<Date>{{ $booking->updated_at->format("Y-m-d") }}</Date>
+							<Time>{{ $booking->updated_at->format("H:i:s") }}</Time>
+							<Status>
+								<StatusID>0</StatusID>
+								<Description>Onbekend</Description>
+							</Status>
+						</BookData>
+					</Flight>
+				</Flights>
+@endif
+				<Accommodations>
+					<Accommodation ID="{{ $chosen_hotel->uuid }}">
+						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
+						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
+						<BookData>
+							<BookID>-</BookID>
+							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
+							<Time>00:00:00</Time>
+							<OptionDate>{{ $booking->created_at->format('Y-m-d') }}</OptionDate>
+							<Status>
+								<StatusID>0</StatusID>
+								<Description>UNKNOWN</Description>
+							</Status>
+							<Reference />
+						</BookData>
+					</Accommodation>
+				</Accommodations>
+@if(!is_null($flight) || $flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer))
+				<Transfers>
+					<Transfer ID="{{ $booking->code }}_TRNS">
+						<Provider>1</Provider>
+						<DateInbound>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateInbound>
+						<DateOutbound>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateOutbound>
+						<BookData>
+							<BookID>{{ $booking->code }}_TRNS</BookID>
+							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
+							<Time>{{ $booking->created_at->format('H:i') }}</Time>
+							<Status>
+								<StatusID>0</StatusID>
+								<Description>UNKNOWN</Description>
+							</Status>
+						</BookData>
+					</Transfer>
+				</Transfers>
+@endif
+				<BookData>
+					<BookID>{{ $booking->code }}</BookID>
+					<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
+					<Time>{{ $booking->created_at->format('H:i') }}</Time>
+					<Status>
+						<StatusID>1</StatusID>
+						<Description>OK</Description>
+					</Status>
+				</BookData>
+			</BookResponse>
 			<XRecapAdditions>
 				<BookingReference>{{ $booking->code }}</BookingReference>
 				<PaymentFee>
