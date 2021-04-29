@@ -2,16 +2,11 @@
 
 namespace App;
 
-use App\Scopes\Site\HasBibAndHotelScope;
-use App\Scopes\Site\PublishedScope;
-use App\Scopes\Site\WebProfileScope;
 use Carbon\Carbon;
 use Collective\Html\Eloquent\FormAccessible;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Spatie\Searchable\SearchResult;
-use Spatie\Searchable\Searchable;
 
-class Arrangement extends Model implements Searchable
+class Arrangement extends Model
 {
 	use FormAccessible;
 	use SoftDeletes;
@@ -24,9 +19,6 @@ class Arrangement extends Model implements Searchable
     protected static function boot()
     {
         parent::boot();
-        // static::addGlobalScope(new WebProfileScope);
-        // static::addGlobalScope(new HasBibAndHotelScope);
-        // static::addGlobalScope(new PublishedScope);
     }
 
 	public $incrementing = false;
@@ -103,12 +95,17 @@ class Arrangement extends Model implements Searchable
 		return $this->hasMany('App\Arrangement', 'destination_uuid', 'destination_uuid');
 	}
 
+	public function basSupplier()
+	{
+		return $this->belongsTo('App\BasSupplier', 'bas_supplier_code', 'code');
+	}
+
 	public function airports()
 	{
 		return $this->belongsToMany('App\Airport', 'arrangement_airport')
 					->using('App\ArrangementAirport')
 					->as('package')
-					->withPivot('organizer','price','transfer_price','base_haven','foreign_haven','departure_from_date','departure_till_date','homecoming_from_date','homecoming_till_date','description','transfer_included','transfer_optional')
+					->withPivot('organizer','price','transfer_price','bas_supplier','base_haven','foreign_haven','departure_from_date','departure_till_date','homecoming_from_date','homecoming_till_date','description','transfer_included','transfer_optional')
 					->withTimestamps()
 					->orderBy('name');
 	}
@@ -411,14 +408,6 @@ class Arrangement extends Model implements Searchable
 	public function scopeDeparture($query, $departure_date)
 	{
 		return $query->where('departure_date', $departure_date)->get();
-	}
-	/**
-     * Searchable 
-     */
-	public function getSearchResult(): SearchResult
-	{
-		// $url = route('bhr-destinations-show', [$this->webprofile_uuid, $this->uuid]);
-		// return new SearchResult($this, $this->webprofile->name." > ".$this->name, $url);
 	}
 
 }

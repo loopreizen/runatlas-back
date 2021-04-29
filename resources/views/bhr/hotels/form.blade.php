@@ -36,6 +36,13 @@
 
 				{!! Form::inputWithIcon('text', 'name', 'Name', true, 'b-building') !!}
 
+				<div class="grid-x grid-padding-y grid-margin-y">
+					<div class="cell auto">
+						{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+						{!! Form::select('bas_supplier', $bas_suppliers, $package->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+					</div>
+				</div>
+				
 				<div class="grid-x grid-padding-x">
 					<div class="auto cell">
 						{!! Form::inputWithIcon('number', 'stars', 'Stars', true, 'b-star', null, ['step' => '0.5', 'min' => '0', 'max' => '5']) !!}
@@ -96,7 +103,7 @@
 					<div class="float-left">
 						@foreach ($hotel->files as $file)
 						<p>
-						    <a href="{{ route('bhr-files-edit', [$file->library_uuid, $file->uuid]) }}" class="text warning">@icon('b-pencil')</a> <code><strong>{{ strtoupper(get_last("/", $file->mime_type)) }}</strong></code> {{ $file->name }}<br>
+							<a href="{{ route('bhr-files-edit', [$file->library_uuid, $file->uuid]) }}" class="text warning">@icon('b-pencil')</a> <code><strong>{{ strtoupper(get_last("/", $file->mime_type)) }}</strong></code> {{ $file->name }}<br>
 							<a href="{{ asset('/storage'.$file->path) }}" target="_blank">/storage{{ $file->path }}</a>
 						</p>
 						@endforeach

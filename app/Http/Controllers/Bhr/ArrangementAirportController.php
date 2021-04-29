@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Bhr;
 use App\Airport;
 use App\Arrangement;
 use App\ArrangementAirport;
+use App\BasSupplier;
 use App\Http\Controllers\Controller;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -22,13 +23,19 @@ class ArrangementAirportController extends Controller
             unset($airport_selection[$airport->uuid]);
         }
 
-    	return view('bhr.arrangements.airports.form', compact('arrangement', 'airport_selection'));
+        $suppliers = BasSupplier::select('code', 'brand')->get();
+        foreach ($suppliers as $sup) {
+            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
+        }
+
+    	return view('bhr.arrangements.airports.form', compact('arrangement', 'airport_selection', 'bas_suppliers'));
     }
 
     public function store($wp, Arrangement $arrangement, Request $request)
     {
     	$package = [
             'organizer' => $request->organizer,
+            'bas_supplier' => $request->bas_supplier,
             'offline' => $request->offline === 'on' ? true : false,
             'concept' => $request->concept === 'on' ? true : false,
             'sold_out' => $request->sold_out === 'on' ? true : false,
@@ -53,13 +60,18 @@ class ArrangementAirportController extends Controller
     public function edit($wp, Arrangement $arrangement, Airport $airport)
     {
         $package = ArrangementAirport::where('arrangement_uuid', $arrangement->uuid)->where('airport_uuid', $airport->uuid)->first();
-        return view('bhr.arrangements.airports.form', compact('arrangement', 'package', 'airport'));
+        $suppliers = BasSupplier::select('code', 'brand')->get();
+        foreach ($suppliers as $sup) {
+            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
+        }
+        return view('bhr.arrangements.airports.form', compact('arrangement', 'package', 'airport', 'bas_suppliers'));
     }
 
     public function update($wp, Arrangement $arrangement, Request $request, Airport $airport)
     {
         $package = [
             'organizer' => $request->organizer,
+            'bas_supplier' => $request->bas_supplier,
             'offline' => $request->offline === 'on' ? true : false,
             'concept' => $request->concept === 'on' ? true : false,
             'sold_out' => $request->sold_out === 'on' ? true : false,

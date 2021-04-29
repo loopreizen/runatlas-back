@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Bhr;
 
 use App\Hotel;
 use App\Media;
+use App\BasSupplier;
 use Ramsey\Uuid\Uuid;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -19,17 +20,22 @@ class HotelController extends Controller
     public function index($d)
     {
         $hotels = Hotel::where('destination_uuid', $d->uuid)->orderBy('created_at')->get();
-    	return view('bhr.hotels.index', compact('d', 'hotels'));
+        return view('bhr.hotels.index', compact('d', 'hotels'));
     }
 
     public function show($d, Hotel $hotel)
     {
-    	return view('bhr.hotels.show', compact('d','hotel'));
+        return view('bhr.hotels.show', compact('d','hotel'));
     }
 
     public function create($d)
     {
-    	return view('bhr.hotels.form', compact('d'));
+        $suppliers = BasSupplier::select('code', 'brand')->get();
+        foreach ($suppliers as $sup) {
+            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
+        }
+        
+        return view('bhr.hotels.form', compact('d', 'bas_suppliers'));
     }
 
     public function store($d, Request $request)
@@ -40,6 +46,7 @@ class HotelController extends Controller
         $h->destination_uuid = $d->uuid;
         $h->name = $request->name;
         $h->cleanname = Str::slug($request->name);
+        $h->bas_supplier = $request->bas_supplier;
         $h->stars = $request->stars;
         $h->offline = $request->offline === 'on' ? true : false ;
         $h->concept = $request->concept === 'on' ? true : false ;
@@ -51,12 +58,12 @@ class HotelController extends Controller
 
         $saved = $h->save();
 
-        if ($saved){
-            if ($lib = $this->createLibrary(Hotel::class, $h->name, $h->uuid)){
-                $h->library_uuid = $lib;
-                $h->save();
-            }
-        }
+        // if ($saved){
+        //     if ($lib = $this->createLibrary(Hotel::class, $h->name, $h->uuid)){
+        //         $h->library_uuid = $lib;
+        //         $h->save();
+        //     }
+        // }
 
         return redirect()->route('bhr-hotels-home', $d->uuid)->with('success', ucfirst(__('hotel saved').'!'));
 
@@ -76,13 +83,20 @@ class HotelController extends Controller
                 $selection[$file->path] = $file->description;
             }
         }
-        return view('bhr.hotels.form', compact('d', 'hotel', 'selection', 'squares'));
+
+        $suppliers = BasSupplier::select('code', 'brand')->get();
+        foreach ($suppliers as $sup) {
+            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
+        }
+
+        return view('bhr.hotels.form', compact('d', 'hotel', 'selection', 'squares', 'bas_suppliers'));
     }
 
     public function update($d, Request $request, Hotel $hotel)
     {
         $hotel->name = $request->name;
         $hotel->cleanname = Str::slug($request->name);
+        $hotel->bas_supplier = $request->bas_supplier;
         $hotel->stars = $request->stars;
         $hotel->offline = $request->offline === 'on' ? true : false ;
         $hotel->concept = $request->concept === 'on' ? true : false ;
@@ -95,12 +109,12 @@ class HotelController extends Controller
 
         $saved = $hotel->save();
 
-        if (is_null($hotel->library_uuid)){
-            if($lib = $this->createLibrary(Hotel::class, $hotel->name, $hotel->uuid)){
-                $hotel->library_uuid = $lib;
-                $hotel->save();
-            }
-        }
+        // if (is_null($hotel->library_uuid)){
+        //     if($lib = $this->createLibrary(Hotel::class, $hotel->name, $hotel->uuid)){
+        //         $hotel->library_uuid = $lib;
+        //         $hotel->save();
+        //     }
+        // }
 
         return redirect()->route('bhr-hotels-home', $d->uuid)->with('success', ucfirst(__('hotel saved').'!'));
     }

@@ -40,6 +40,11 @@ class ArrangementAirport extends Pivot
 		return $this->belongsTo('App\Arrangement');
 	}
 
+	public function basSupplier()
+	{
+		return $this->belongsTo('App\BasSupplier', 'bas_supplier', 'code');
+	}
+
 	/**
 	 * Accessors
 	 */

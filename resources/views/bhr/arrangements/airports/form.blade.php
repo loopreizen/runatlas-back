@@ -45,6 +45,13 @@
 				</div>
 			</div>
 
+			<div class="grid-x grid-padding-y grid-margin-y">
+				<div class="cell auto">
+					{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+					{!! Form::select('bas_supplier', $bas_suppliers, $package->bas_supplier_code ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+				</div>
+			</div>
+
 			<div class="grid-x grid-padding-x">
 				<div class="auto cell">
 					{!! Form::inputWithIcon('number', 'price', 'Airport Package Price', true, 'b-euro', null, ['step' => '0.01', 'min' => '0']) !!}
@@ -158,18 +165,6 @@
 	  description.value = description_quill.root.innerHTML;
 	};
 
-    var quill = new Quill('#editor', {
-        theme: 'snow',
-        modules: {
-            toolbar: {
-                container: toolbarOptions,
-                handlers: {
-                    image: imageHandler
-                }
-            }
-        },
-    });
-
     function imageHandler() {
         var range = this.quill.getSelection();
         var value = prompt('What is the image URL');
@@ -177,5 +172,9 @@
             this.quill.insertEmbed(range.index, 'image', value, Quill.sources.USER);
         }
     }
+
+	$('.select2').select2({
+		placeholder: "Select an option...",
+	});
 </script>
 @endpush

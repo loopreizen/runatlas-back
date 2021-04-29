@@ -2,37 +2,48 @@
 <DynamicPackageMessage VersionID="1.0">
 	<Control Language="NL" Culture="nl-NL" Test="ja">
 		<Extended>
-			<SendingServer></SendingServer>
-			<SendingAppID></SendingAppID>
+			<SendingServer />
+			<SendingAppID />
 		</Extended>
-		<XRequestID>1:tsgcnqvevrgzjkkjahpyajfvyuruljbslzb</XRequestID>
-		<CustomerIP>123.123.123.123</CustomerIP>
-		<SenderSessionID>PVWSB000001926113475</SenderSessionID>
+		<XRequestID />
+		<CustomerIP />
+		<SenderSessionID />
 		<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
 		<Time>{{ $booking->created_at->format('H:i') }}</Time>
-		<SenderID></SenderID>
-		<SenderLocalID></SenderLocalID>
-		<SenderRemoteID></SenderRemoteID>
+		<SenderID />
+		<SenderLocalID />
+		<SenderRemoteID />
 		<RequestID>RecapBooking</RequestID>
 	</Control>
 	<DPResponse>
 		<RecapResponse>
 			<ProvidersInThisBooking>
-				<Provider ID="1" Type="Flight">
-					<Name>Elsy Arres (Low cost)</Name>
-					<Supplier ID="FR">Ryanair</Supplier>
+				@if(count($booking->transports) >= 1)
+				<Provider Type="Flight">
+					<Name>{{ $booking->transports->first()->arrangement_airport->organizer }}</Name>
+					<Supplier ID="{{ $booking->transports->first()->arrangement_airport->basSupplier->code }}">{{ $booking->transports->first()->arrangement_airport->basSupplier->brand }}</Supplier>
 				</Provider>
-				<Provider ID="1012" Type="Accommodation">
-					<Name>Jumbo Tours</Name>
+				@endif
+				@if(count($booking->hotel_rooms) >= 1)
+				<Provider Type="Accommodation">
+					<Name>{{ $booking->hotel_rooms->first()->hotel->name }}</Name>
+					<Supplier ID="{{ $booking->hotel_rooms->first()->hotel->basSupplier->code }}">{{ $booking->hotel_rooms->first()->hotel->basSupplier->brand }}</Supplier>
 				</Provider>
-				<Provider ID="3001" Type="Transfer">
-					<Name>Holiday Taxis</Name>
-				</Provider>
+				@endif
+				@if(count($booking->bibs) >= 1)
+				@foreach ($booking->bibs as $bib)
+				<Provider Type="BibNumber">
+					<Name>{{ $bib->arrangement->name }}</Name>
+					<Supplier ID="{{ $bib->arrangement->basSupplier->code }}">{{ $bib->arrangement->basSupplier->brand }}</Supplier>
+				</Provider>					
+				@endforeach
+				@endif
 			</ProvidersInThisBooking>
+			<NumberOfAdults>{{ $booking->traveler_count }}</NumberOfAdults>
 			<PaxDetails>
 				@foreach ($booking->travelers as $traveler)
 				<PaxDescription>
-					<PaxID>{{ $loop->index+1 }}</PaxID>
+					<PaxID>{{ $traveler->uuid }}</PaxID>
 					<GivenNames>{{ $traveler->first_name }}</GivenNames>
 					<Initials>T</Initials>
 					<Infix></Infix>
@@ -78,274 +89,247 @@
 				</Contact>
 			</PaxDetails>
 			<PaxAssignments>
-				@if(count($booking->transports) > 0)
-				@foreach ($booking->transports as $transport)
+				@if(!is_null($flight))
 				<FlightAssignment>
-					<FlightID>FREINGRO05051909100505191110-EINGRO-EUR2000-[PYT]|FRGROEIN09051906350905190845-GROEIN-EUR2000-[PYT]</FlightID>
-					<DateDepart>{{ $transport->departure_date }}</DateDepart>
-					<DateArrive>{{ $booking->homecoming_date }}</DateArrive>
-					<PaxID>1</PaxID>
-					<PaxID>2</PaxID>
+					<FlightID />
+					<DateDepart>{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}</DateDepart>
+					<DateArrive>{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}</DateArrive>
+					@foreach ($booking->transports as $transport)
+					<PaxID>{{ $transport->traveler->uuid }}</PaxID>
+					@endforeach
 				</FlightAssignment>
-				@endforeach
 				@endif
 				<AccommodationAssignment>
-					<AccommodationID>144</AccommodationID>
-					<DateArrive>2019-05-05</DateArrive>
-					<DateDepart>2019-05-09</DateDepart>
+					<AccommodationID>{{ $chosen_hotel->uuid }}</AccommodationID>
+					<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
+					<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 					<RoomAssignment>
-						<RoomID>2:0:0:1OZ:AI</RoomID>
+						@foreach ($booking->hotel_rooms as $room)
+						<RoomID />
 						<Quantity>1</Quantity>
 						<BoardAssignment>
-							<BoardType>AI</BoardType>
-							<PaxID>1</PaxID>
-							<PaxID>2</PaxID>
+							<BoardType />
+							@foreach($room->travelers as $t)
+							<PaxID>{{ $t->uuid }}</PaxID>
+							@endforeach
 						</BoardAssignment>
-						<PaxID>1</PaxID>
-						<PaxID>2</PaxID>
+							@foreach($room->travelers as $t)
+						<PaxID>{{ $t->uuid }}</PaxID>
+							@endforeach
+						@endforeach
 					</RoomAssignment>
 				</AccommodationAssignment>
 				<TransferAssignment>
-					<TransferID>ABCD-U1EC315FF</TransferID>
-					<DateInbound>2019-05-05</DateInbound>
-					<DateOutbound>2019-05-09</DateOutbound>
-					<PaxID>1</PaxID>
-					<PaxID>2</PaxID>
+					<TransferID>{{ $booking->code }}_TRNS</TransferID>
+					<DateInbound>{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}</DateInbound>
+					<DateOutbound>{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}</DateOutbound>
+					@foreach ($booking->travelers as $traveler)
+					<PaxID>{{ $traveler->uuid }}</PaxID>
+					@endforeach
+					@if(!is_null($flight))
 					<FlightAssignment>
 						<Inbound>
-							<AirportDepart>EIN</AirportDepart>
-							<AirportArrive>GRO</AirportArrive>
-							<DateTimeDepart Date="2019-05-05" Time="0910" />
-							<DateTimeArrive Date="2019-05-05" Time="1110" />
-							<FlightNumber>9124</FlightNumber>
-							<Supplier ID="FR" Code="FR">Ryanair</Supplier>
+							<AirportDepart>{{ $flight->base_haven }}</AirportDepart>
+							<AirportArrive>{{ $flight->foreign_haven }}</AirportArrive>
+							<DateTimeDepart Date="{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_from_date)->format('Hi') }}" />
+							<DateTimeArrive Date="{{ cpdate($flight->departure_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_till_date)->format('Hi') }}" />
+							<FlightNumber />
+							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</Inbound>
 						<Outbound>
-							<AirportDepart>GRO</AirportDepart>
-							<AirportArrive>EIN</AirportArrive>
-							<DateTimeDepart Date="2019-05-09" Time="0635" />
-							<DateTimeArrive Date="2019-05-09" Time="0845" />
-							<FlightNumber>9123</FlightNumber>
-							<Supplier ID="FR" Code="FR">Ryanair</Supplier>
+							<AirportDepart>{{ $flight->foreign_haven }}</AirportDepart>
+							<AirportArrive>{{ $flight->base_haven }}</AirportArrive>
+							<DateTimeDepart Date="{{ cpdate($flight->homecoming_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_from_date)->format('Hi') }}" />
+							<DateTimeArrive Date="{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_till_date)->format('Hi') }}" />
+							<FlightNumber />
+							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</Outbound>
 					</FlightAssignment>
+					@endif
 					<AccommodationAssignment>
-						<Name>Santa Susanna Resort</Name>
-						<Place>Santa Susanna</Place>
-						<Street>tba</Street>
-						<HouseNumber>tba</HouseNumber>
+						<Name>{{ $chosen_hotel->name }}</Name>
+						<Place>{{ $chosen_hotel->geo->city }}</Place>
+						<Street>{{ $chosen_hotel->geo->street_name }}</Street>
+						<HouseNumber>{{ $chosen_hotel->geo->street_number }}</HouseNumber>
 					</AccommodationAssignment>
 				</TransferAssignment>
 			</PaxAssignments>
 			<Segments>
+@if(!is_null($flight))
 				<Flights>
-					<Flight ID="FREINGRO05051909100505191110-EINGRO-EUR2000-[PYT]|FRGROEIN09051906350905190845-GROEIN-EUR2000-[PYT]">
-						<Provider>1</Provider>
-						<ProviderName>Elsy Arres (Low cost)</ProviderName>
+					<Flight>
+						<Provider>{{ $flight->basSupplier->code }}</Provider>
+						<ProviderName>{{ $flight->basSupplier->brand }}</ProviderName>
 						<Type>Return</Type>
 						<FlightTo>
 							<Stopovers Available="no" Amount="0">
 								<Stopover Sequence="0">
-									<AirportDepart ID="66" Code="EIN">Eindhoven (EIN)</AirportDepart>
-									<AirportArrive ID="84" Code="GRO">Gerona - Barcelona (GRO)</AirportArrive>
-									<DateTimeDepart Date="2019-05-05" Time="0910" />
-									<DateTimeArrive Date="2019-05-05" Time="1110" />
-									<FlightNumber>FR9124</FlightNumber>
-									<Class ID="1">Economy</Class>
-									<Supplier ID="FR" Code="FR">Ryanair</Supplier>
+									<AirportDepart Code="{{ $flight->base_haven }}">{{ $flight->base_haven }}</AirportDepart>
+									<AirportArrive Code="{{ $flight->foreign_haven }}">{{ $flight->foreign_haven }}</AirportArrive>
+									<DateTimeDepart Date="{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_from_date)->format('Hi') }}" />
+									<DateTimeArrive Date="{{ cpdate($flight->departure_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_till_date)->format('Hi') }}" />
+									<FlightNumber />
+									<Class />
+									<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 								</Stopover>
 							</Stopovers>
-							<AirportDepart ID="66" Code="EIN">Eindhoven (EIN)</AirportDepart>
-							<AirportArrive ID="84" Code="GRO">Gerona (Barcelona) (GRO)</AirportArrive>
-							<DateTimeDepart Date="2019-05-05" Time="0910" />
-							<DateTimeArrive Date="2019-05-05" Time="1110" />
-							<FlightNumber>9124</FlightNumber>
-							<Classes>
-								<Class ID="1">Economy</Class>
-							</Classes>
-							<Supplier ID="FR" Code="FR">Ryanair</Supplier>
+							<AirportDepart Code="{{ $flight->base_haven }}">{{ $flight->base_haven }}</AirportDepart>
+							<AirportArrive Code="{{ $flight->foreign_haven }}">{{ $flight->foreign_haven }}</AirportArrive>
+							<DateTimeDepart Date="{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_from_date)->format('Hi') }}" />
+							<DateTimeArrive Date="{{ cpdate($flight->departure_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_till_date)->format('Hi') }}" />
+							<FlightNumber />
+							<Classes />
+							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</FlightTo>
 						<FlightFrom>
 							<Stopovers Available="no" Amount="0">
 								<Stopover Sequence="0">
-									<AirportDepart ID="84" Code="GRO">Gerona - Barcelona (GRO)</AirportDepart>
-									<AirportArrive ID="66" Code="EIN">Eindhoven (EIN)</AirportArrive>
-									<DateTimeDepart Date="2019-05-09" Time="0635" />
-									<DateTimeArrive Date="2019-05-09" Time="0845" />
-									<FlightNumber>FR9123</FlightNumber>
-									<Class ID="1">Economy</Class>
-									<Supplier ID="FR" Code="FR">Ryanair</Supplier>
+									<AirportDepart ID="84" Code="{{ $flight->foreign_haven }}">{{ $flight->foreign_haven }}</AirportDepart>
+									<AirportArrive ID="66" Code="{{ $flight->base_haven }}">{{ $flight->base_haven }}</AirportArrive>
+									<DateTimeDepart Date="{{ cpdate($flight->homecoming_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_from_date)->format('Hi') }}" />
+									<DateTimeArrive Date="{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_till_date)->format('Hi') }}" />
+									<FlightNumber />
+									<Class />
+									<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 								</Stopover>
 							</Stopovers>
-							<AirportDepart ID="84" Code="GRO">Gerona (Barcelona) (GRO)</AirportDepart>
-							<AirportArrive ID="66" Code="EIN">Eindhoven (EIN)</AirportArrive>
-							<DateTimeDepart Date="2019-05-09" Time="0635" />
-							<DateTimeArrive Date="2019-05-09" Time="0845" />
-							<FlightNumber>9123</FlightNumber>
-							<Classes>
-								<Class ID="1">Economy</Class>
-							</Classes>
-							<Supplier ID="FR" Code="FR">Ryanair</Supplier>
+							<AirportDepart ID="84" Code="{{ $flight->foreign_haven }}">{{ $flight->foreign_haven }}</AirportDepart>
+							<AirportArrive ID="66" Code="{{ $flight->base_haven }}">{{ $flight->base_haven }}</AirportArrive>
+							<DateTimeDepart Date="{{ cpdate($flight->homecoming_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_from_date)->format('Hi') }}" />
+							<DateTimeArrive Date="{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_till_date)->format('Hi') }}" />
+							<FlightNumber />
+							<Classes />
+							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</FlightFrom>
 						<PriceInfo>
-							<Price Currency="EUR" PricePer="TP" NetPrice="12094">15678</Price>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $flight->price*100 }}">{{ $flight->price*100 }}</Price>
 						</PriceInfo>
 					</Flight>
 				</Flights>
+@endif
 				<Accommodations>
-					<Accommodation SegmentCount="1" ID="144" WaverunnerID="401513" Label="255">
-						<Provider>1012</Provider>
-						<ProviderName>Jumbo Tours</ProviderName>
-						<Dates Arrive="2019-05-05" Depart="2019-05-09" />
+					<Accommodation SegmentCount="1" ID="" WaverunnerID="" Label="">
+						<Provider>{{ $chosen_hotel->basSupplier->code }}</Provider>
+						<ProviderName>{{ $chosen_hotel->basSupplier->brand }}</ProviderName>
+						<Dates Arrive="{{ $booking->departure_date }}" Depart="{{ $booking->homecoming_date }}" />
 						<AccommodationType ID="1" Code="HOT">Hotel</AccommodationType>
-						<Name>Santa Susanna Resort Hotel</Name>
-						<Class ID="0">0</Class>
-						<Country Code="ES">SPANJE</Country>
-						<Place ID="24189">SANTA SUSANNA</Place>
-						<Description>This beach hotel has 5 floors with a total 215 bedroom. At guest’s disposal, there is a lobby with 3 lifts, reception opened 24h a day with currency exchange service and a bar-cafeteria from 10 to midnight, a tv room and a game room. Also, there is a souvenir shops, a mini club and internet corner (with charge) and wi-fi connection with charge in the whole building also, a buffet restaurant for all the services. The kids will have lots of fun in the kids club and in the park. A launderette service (charges apply) rounds off the amenities available.</Description>
-						<Image>http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(31).jpg</Image>
+						<Name>{{ $chosen_hotel->name }}</Name>
+						<Class />
+						<Country Code="{{ $chosen_hotel->geo->country->code }}">{{ ucfirst($chosen_hotel->geo->country->name) }}</Country>
+						<Place>{{ ucfirst($chosen_hotel->geo->city) }}</Place>
+						<Description />
+						<Image />
 						<Rooms>
+@foreach ($booking->hotel_rooms as $room)
+@switch($room->room_type)
+@case('singleroom')
 							<Room>
-								<Hash>1012~a0a87dd0624229cbc6d13f68108b0b70</Hash>
-								<ID>2:0:0:1OZ:AI</ID>
-								<Type>2PK</Type>
-								<Name>DOUBLE/TWIN NO BALCONY</Name>
-								<Supplier ID="1012" Code="1012">Jumbo Tours</Supplier>
-								<MinOccupancy>2</MinOccupancy>
-								<MaxOccupancy>2</MaxOccupancy>
+								<Hash />
+								<ID>{{ $room->id }}</ID>
+								<Type>1PK</Type>
+								<Name>SINGLEROOM</Name>
+								<Supplier ID="{{ $chosen_hotel->basSupplier->code }}" Code="{{ $chosen_hotel->basSupplier->code }}">{{ $chosen_hotel->basSupplier->brand }}</Supplier>
+								<MinOccupancy>1</MinOccupancy>
+								<MaxOccupancy>1</MaxOccupancy>
 								<Allotment>1</Allotment>
-								<Boards>
-									<Board Type="AI" ID="AI" Addition="0">all inclusive</Board>
-								</Boards>
+								<Boards />
 								<PriceInfo>
-									<Price Currency="EUR" PricePer="KA" NetPrice="19209">22868</Price>
+									<Price Currency="EUR" PricePer="KA" NetPrice="{{ $room->truetotal*100 }}">{{ $room->truetotal*100 }}</Price>
 								</PriceInfo>
 								<Status>
 									<StatusID>1</StatusID>
 									<Description>OK</Description>
 								</Status>
 							</Room>
+@break
+@case('tripleroom')
+							<Room>
+								<Hash />
+								<ID>{{ $room->id }}</ID>
+								<Type>3PK</Type>
+								<Name>TRIPLEROOM</Name>
+								<Supplier ID="{{ $chosen_hotel->basSupplier->code }}" Code="{{ $chosen_hotel->basSupplier->code }}">{{ $chosen_hotel->basSupplier->brand }}</Supplier>
+								<MinOccupancy>3</MinOccupancy>
+								<MaxOccupancy>3</MaxOccupancy>
+								<Allotment>1</Allotment>
+								<Boards />
+								<PriceInfo>
+									<Price Currency="EUR" NetPrice="{{ $room->truetotal*100 }}">{{ $room->truetotal*100 }}</Price>
+								</PriceInfo>
+								<Status>
+									<StatusID>1</StatusID>
+									<Description>OK</Description>
+								</Status>
+							</Room>
+@break
+@default
+							<Room>
+								<Hash />
+								<ID>{{ $room->id }}</ID>
+								<Type>2PK</Type>
+								<Name>DOUBLEROOM</Name>
+								<Supplier ID="{{ $chosen_hotel->basSupplier->code }}" Code="{{ $chosen_hotel->basSupplier->code }}">{{ $chosen_hotel->basSupplier->brand }}</Supplier>
+								<MinOccupancy>2</MinOccupancy>
+								<MaxOccupancy>2</MaxOccupancy>
+								<Allotment>1</Allotment>
+								<Boards />
+								<PriceInfo>
+									<Price Currency="EUR" NetPrice="{{ $room->truetotal*100 }}">{{ $room->truetotal*100 }}</Price>
+								</PriceInfo>
+								<Status>
+									<StatusID>1</StatusID>
+									<Description>OK</Description>
+								</Status>
+							</Room>
+@endswitch
+@endforeach
 						</Rooms>
-						<ExtendedInformation>
-							<Supplier ID="1012">
-								<Description>
-									<Texts>
-										<Text TextType="Description">
-											<Item Season="W" Order="1">
-												<Header>
-													<![CDATA[Description]]>
-												</Header>
-												<Content>
-													<![CDATA[This beach hotel has 5 floors with a total 215 bedroom. At guest’s disposal, there is a lobby with 3 lifts, reception opened 24h a day with currency exchange service and a bar-cafeteria from 10 to midnight, a tv room and a game room. Also, there is a souvenir shops, a mini club and internet corner (with charge) and wi-fi connection with charge in the whole building also, a buffet restaurant for all the services. The kids will have lots of fun in the kids club and in the park. A launderette service (charges apply) rounds off the amenities available.]]>
-												</Content>
-											</Item>
-											<Item Season="W" Order="2">
-												<Header>
-													<![CDATA[Hotel Facilities]]>
-												</Header>
-												<Content>
-													<![CDATA[Total Rooms (215). 24 hour Reception. Satellite TV.]]>
-												</Content>
-											</Item>
-											<Item Season="W" Order="3">
-												<Header>
-													<![CDATA[Location Information]]>
-												</Header>
-												<Content>
-													<![CDATA[Distance to beach (1.2 km). Distance to town centre (0.9 km). Distance to airport (40 Km).]]>
-												</Content>
-											</Item>
-											<Item Season="W" Order="4">
-												<Header>
-													<![CDATA[Airport Information]]>
-												</Header>
-												<Content>
-													<![CDATA[Airport Name (Girona (GRO)).]]>
-												</Content>
-											</Item>
-										</Text>
-									</Texts>
-								</Description>
-								<Images>
-									<Image Type="Picture" Order="1">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(31).jpg</Image>
-									<Image Type="Picture" Order="2">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(36).jpg</Image>
-									<Image Type="Picture" Order="3">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(27).jpg</Image>
-									<Image Type="Picture" Order="4">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(22).jpg</Image>
-									<Image Type="Picture" Order="5">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(24).jpg</Image>
-									<Image Type="Picture" Order="6">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(7).jpg</Image>
-									<Image Type="Picture" Order="7">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(15).jpg</Image>
-									<Image Type="Picture" Order="8">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(1).jpg</Image>
-									<Image Type="Picture" Order="9">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(25).jpg</Image>
-									<Image Type="Picture" Order="10">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(37).jpg</Image>
-									<Image Type="Picture" Order="11">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(23).jpg</Image>
-									<Image Type="Picture" Order="12">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(8).JPG</Image>
-									<Image Type="Picture" Order="13">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(5).JPG</Image>
-									<Image Type="Picture" Order="14">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(12).JPG</Image>
-									<Image Type="Picture" Order="15">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(18).JPG</Image>
-									<Image Type="Picture" Order="16">http://images.xtravelsystem.com/slide/files/public//0/4/3/4/Images/santasusanna%20(28).JPG</Image>
-								</Images>
-							</Supplier>
-						</ExtendedInformation>
+						<ExtendedInformation />
 					</Accommodation>
 				</Accommodations>
+@if(!is_null($flight) || $flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer))
 				<Transfers>
-					<Transfer ID="ABCD-U1EC315FF">
-						<Provider>3001</Provider>
-						<ProviderName>Holiday Taxis</ProviderName>
+					<Transfer ID="{{ $booking->code }}_TRNS">
+						<Provider />
+						<ProviderName />
 						<SearchType>Return</SearchType>
-						<Airport ID="2" Code="GRO" />
-						<Location ID="9" Type="RST">Santa Susanna Resort</Location>
-						<DateTimeInbound Date="2019-05-05" Time="1110" />
-						<DateTimeOutbound Date="2019-05-09" Time="0635" />
-						<Name>Shuttle transfer </Name>
-						<TravelTime Min="80" Type="Minutes" />
-						<Description>Ga na het ophalen van uw bagage naar de aankomsthal waar u verwelkomd zult worden door een vertegenwoordiger met een bord met het logo van FROM2 Travel erop.&lt;br&gt;&lt;br&gt;PROBLEMEN MET HET VINDEN VAN UW TRANSFER&lt;br&gt;In het onwaarschijnlijke geval dat dit gebeurt, dient u zich naar het kantoor van FROM2 TRAVEL AGENCY S.L. te begeven, aan de linkerzijde van de aankomsthal of onze noodhulplijn te bellen waar een Engelstalige vertegenwoordiger u zal helpen. Het noodnummer kan worden gevonden op uw reserveringvoucher.&lt;br&gt;&lt;br&gt;ALTERNATIEVE/BIJKOMENDE SERVICES&lt;br&gt;Indien u een reis moet maken om een andere reden dan de gereserveerde luchthaventransfer, is het mogelijk dat u hiervoor een bijkomend bedrag moet betalen in de lokale munteenheid. &lt;br&gt;</Description>
+						<Airport Code="{{ $flight->foreign_haven }}" />
+						<Location>{{ $chosen_hotel->name }}</Location>
+						<DateTimeInbound Date="{{ cpdate($booking->departure_date)->format('Y-m-d') }}" Time="{{ cpdate($booking->departure_date)->format('Hi') }}" />
+						<DateTimeOutbound Date="{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}" Time="{{ cpdate($booking->homecoming_date)->format('Hi') }}" />
+						<Name></Name>
+						<TravelTime />
+						<Description />
 						<PriceInfo>
-							<Price Currency="EUR" PricePer="TP" NetPrice="5040">6000</Price>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $flight->transfer_price*100 }}">{{ $flight->transfer_price*100 }}</Price>
 						</PriceInfo>
 					</Transfer>
 				</Transfers>
+@endif
 			</Segments>
 			<AdditionalProducts />
 			<PricesResponse>
+@if(!is_null($flight))
 				<Flights>
-					<Flight ID="FREINGRO05051909100505191110-EINGRO-EUR2000-[PYT]|FRGROEIN09051906350905190845-GROEIN-EUR2000-[PYT]">
+					<Flight ID="">
 						<Provider>1</Provider>
 						<Type>Return</Type>
-						<DateDepart>2019-05-05</DateDepart>
-						<DateArrive>2019-05-09</DateArrive>
+						<DateDepart>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateDepart>
+						<DateArrive>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateArrive>
 						<PriceInfo>
-							<Price Currency="EUR" PricePer="TP" NetPrice="12094">15678</Price>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $flight->price*100 }}">{{ $flight->price*100 }}</Price>
 							<PriceDetails>
-								<PriceDescription>Eindhoven (EIN) - Gerona (Barcelona) (GRO)</PriceDescription>
+								<PriceDescription>{{ $flight->base_haven }} - {{ $flight->foreign_haven }}</PriceDescription>
 								<PriceCode>001</PriceCode>
-								<Price Currency="EUR" PricePer="PA">6047</Price>
+								<Price Currency="EUR" PricePer="PA">{{ ($flight->price / 2)*100 }}</Price>
 								<SegmentType>Outbound</SegmentType>
 								<Quantity>1</Quantity>
 							</PriceDetails>
 							<PriceDetails>
-								<PriceDescription>Gerona (Barcelona) (GRO) - Eindhoven (EIN)</PriceDescription>
+								<PriceDescription>{{ $flight->foreign_haven }} - {{ $flight->base_haven }}</PriceDescription>
 								<PriceCode>001</PriceCode>
-								<Price Currency="EUR" PricePer="PA">6047</Price>
+								<Price Currency="EUR" PricePer="PA">{{ ($flight->price / 2)*100 }}</Price>
 								<SegmentType>Inbound</SegmentType>
-								<Quantity>1</Quantity>
-							</PriceDetails>
-							<PriceDetails>
-								<PriceDescription>Toeslag betalen met creditcard</PriceDescription>
-								<PriceCode>032</PriceCode>
-								<Price Currency="EUR" PricePer="PA">0</Price>
-								<Quantity>1</Quantity>
-							</PriceDetails>
-							<PriceDetails>
-								<PriceDescription>Toeslag vluchten</PriceDescription>
-								<PriceCode>032</PriceCode>
-								<Price Currency="EUR" PricePer="TP" CustomPrice="true">2304</Price>
-								<Quantity>1</Quantity>
-							</PriceDetails>
-							<PriceDetails>
-								<PriceDescription>Toeslag vluchten</PriceDescription>
-								<PriceCode>032</PriceCode>
-								<Price Currency="EUR" PricePer="TP" CustomPrice="true">1280</Price>
 								<Quantity>1</Quantity>
 							</PriceDetails>
 						</PriceInfo>
@@ -356,179 +340,75 @@
 						</Message>
 					</Flight>
 				</Flights>
+@endif
 				<Accommodations>
-					<Accommodation ID="144">
-						<Provider>1012</Provider>
-						<DateArrive>2019-05-05</DateArrive>
-						<DateDepart>2019-05-09</DateDepart>
+					<Accommodation ID="{{ $chosen_hotel->uuid }}">
+						<Provider>{{ $chosen_hotel->name }}</Provider>
+						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
+						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 						<PriceInfo>
-							<Price Currency="EUR" PricePer="TP" NetPrice="19209">22868</Price>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $booking->hotel_rooms->sum("truetotal")*100 }}">{{ $booking->hotel_rooms->sum("truetotal")*100 }}</Price>
+							@foreach ($booking->hotel_rooms as $room)
 							<PriceDetails>
-								<PriceDescription>DOUBLE/TWIN NO BALCONY</PriceDescription>
-								<Price Currency="EUR" PricePer="KA">19209</Price>
+								<PriceDescription>{{ $room->room_type }}</PriceDescription>
+								<PriceCode>001</PriceCode>
+								<Price currency="EUR" Price="PA">{{ $room->truetotal*100 }}</Price>
 								<Quantity>1</Quantity>
 							</PriceDetails>
-							<PriceDetails>
-								<PriceDescription>Toeslag hotel</PriceDescription>
-								<PriceCode>032</PriceCode>
-								<Price Currency="EUR" PricePer="TP" CustomPrice="true">3659</Price>
-								<Quantity>1</Quantity>
-							</PriceDetails>
+							@endforeach
 						</PriceInfo>
 					</Accommodation>
 				</Accommodations>
+@if(!is_null($flight) || $flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer))
 				<Transfers>
-					<Transfer ID="ABCD-U1EC315FF">
+					<Transfer ID="{{ $booking->code }}_TRNS">
 						<Provider>3001</Provider>
-						<DateInbound>2019-05-05</DateInbound>
-						<DateOutbound>2019-05-09</DateOutbound>
+						<DateInbound>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateInbound>
+						<DateOutbound>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateOutbound>
 						<PriceInfo>
-							<Price Currency="EUR" PricePer="TP" NetPrice="5040">6000</Price>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $flight->transfer_price*100 }}">{{ $flight->transfer_price*100 }}</Price>
 							<PriceDetails>
-								<PriceDescription>Transfer tussen GRO en Santa Susanna Resort</PriceDescription>
+								<PriceDescription />
 								<PriceCode>1</PriceCode>
-								<Price Currency="EUR" PricePer="TP">5040</Price>
-								<Quantity>1</Quantity>
-							</PriceDetails>
-							<PriceDetails>
-								<PriceDescription>Toeslag vervoer</PriceDescription>
-								<PriceCode>032</PriceCode>
-								<Price Currency="EUR" PricePer="TP" CustomPrice="true">960</Price>
+								<Price Currency="EUR" PricePer="TP">{{ $flight->transfer_price*100 }}</Price>
 								<Quantity>1</Quantity>
 							</PriceDetails>
 						</PriceInfo>
 					</Transfer>
 				</Transfers>
+@endif
 			</PricesResponse>
-			<BookResponse>
-				<Flights>
-					<Flight ID="FREINGRO05051909100505191110-EINGRO-EUR2000-[PYT]|FRGROEIN09051906350905190845-GROEIN-EUR2000-[PYT]">
-						<DateDepart>2019-05-05</DateDepart>
-						<DateArrive>2019-05-09</DateArrive>
-						<BookData>
-							<BookID>ABCD|ABCD</BookID>
-							<Date>2019-04-23</Date>
-							<Time>00:00:00</Time>
-							<Status>
-								<StatusID>1</StatusID>
-								<Description>Akkoord</Description>
-							</Status>
-							<Accounts>
-								<Account>
-									<Url>https://www.ryanair.com/gb/en/check-in</Url>
-									<UserName>example@example.com</UserName>
-									<Password>1234</Password>
-									<Reference>ABCD|ABCD</Reference>
-								</Account>
-							</Accounts>
-						</BookData>
-					</Flight>
-				</Flights>
-				<Accommodations>
-					<Accommodation ID="144">
-						<DateArrive>2019-05-05</DateArrive>
-						<DateDepart>2019-05-09</DateDepart>
-						<BookData>
-							<BookID>8434273118</BookID>
-							<Date>2019-04-23</Date>
-							<Time>13:46:47</Time>
-							<OptionDate>2019-04-23</OptionDate>
-							<Status>
-								<StatusID>1</StatusID>
-								<Description>OK</Description>
-							</Status>
-							<Reference />
-						</BookData>
-					</Accommodation>
-				</Accommodations>
-				<Transfers>
-					<Transfer ID="ABCD-U1EC315FF">
-						<Provider>3001</Provider>
-						<DateInbound>2019-05-05</DateInbound>
-						<DateOutbound>2019-05-09</DateOutbound>
-						<BookData>
-							<BookID>ABCD-U1EC315FF</BookID>
-							<Date>2019-04-23</Date>
-							<Time>11:46</Time>
-							<Status>
-								<StatusID>1</StatusID>
-								<Description>OK</Description>
-							</Status>
-						</BookData>
-					</Transfer>
-				</Transfers>
-				<BookData>
-					<BookID>37070</BookID>
-					<Date>2019-04-23</Date>
-					<Time>13:46</Time>
-					<Status>
-						<StatusID>1</StatusID>
-						<Description>OK</Description>
-					</Status>
-				</BookData>
-			</BookResponse>
+			<BookResponse />
 			<XRecapAdditions>
-				<BookingReference>R-123456</BookingReference>
+				<BookingReference>{{ $booking->code }}</BookingReference>
 				<PaymentFee>
 					<Description>Betalingskosten iDEAL/iDEAL</Description>
 					<Price>0</Price>
-					<PaymentID>R-123456</PaymentID>
-					<Reference>12345678</Reference>
-					<PayedAmount>45175</PayedAmount>
+					<PaymentID>{{ $payment->mollie_id }}</PaymentID>
+					<Reference>{{ $payment->description }}</Reference>
+					<PayedAmount>{{ $payment->amount*100 }}</PayedAmount>
 					<IsDownPayment>false</IsDownPayment>
 				</PaymentFee>
-				<Insurance>
-					<Type>Travel</Type>
-					<Description>Reisverzekering Combinatie B (Europa)</Description>
-					<Price>2306</Price>
-					<Bas_Insurance_Id>2211</Bas_Insurance_Id>
-					<AdditionalData>
-						<FirstDay>2019-05-05T00:00:00</FirstDay>
-						<Duration>5</Duration>
-						<Coverage>E</Coverage>
-						<Premium>1850</Premium>
-						<PolicyFee>450</PolicyFee>
-						<Percentage>0</Percentage>
-						<Tax>29</Tax>
-						<Insured>
-							<PaxID>1</PaxID>
-							<PaxID>2</PaxID>
-						</Insured>
-						<Tax_Total>6</Tax_Total>
-					</AdditionalData>
-				</Insurance>
-				<PriceInfo Type="TODISCOUNT">
-					<Description>Actiekorting</Description>
-					<Price>-1927</Price>
-				</PriceInfo>
+@if(true) {{-- If profile has calamity funds active --}}
 				<PriceInfo Type="CALAMITEITEN">
 					<Description>Calamiteitenfonds</Description>
 					<Price>250</Price>
 				</PriceInfo>
+@endif
 				<Contact>
-					<PaxID>2</PaxID>
-					<Initials>T</Initials>
-					<Infix>van</Infix>
-					<Name>Test</Name>
-					<Gender>V</Gender>
-					<Address>Teststraat 1</Address>
-					<Zipcode>1234AB</Zipcode>
-					<Place>Teststad</Place>
+					<PaxID></PaxID>
+					<Initials>{{ ucfirst(substr($booking->first_name, 0, 1)) }}</Initials>
+					<Infix></Infix>
+					<Name>{{ $booking->last_name }}</Name>
+					<Gender>{{ $booking->title == "mr." ? "M" : "V" }}</Gender>
+					<Address>{{ $booking->address }}</Address>
+					<Zipcode>{{ $booking->zipcode }}</Zipcode>
+					<Place>{{ $booking->city }}</Place>
 					<Country>NL</Country>
-					<TelHome>+31612345678</TelHome>
+					<TelHome>{{ $booking->phone }}</TelHome>
 					<TelMobile />
-					<Email>example@example.com</Email>
+					<Email>{{ $booking->email }}</Email>
 				</Contact>
-				<ExternalUserCode>
-					<Code>test.nl</Code>
-				</ExternalUserCode>
-				<LSPA>
-					<land id="108">Spanje</land>
-					<streek id="189">Costa Brava</streek>
-					<plaats id="24189">Santa Susanna</plaats>
-					<acco id="401513">Santa Susanna Resort</acco>
-				</LSPA>
-				<Pnr_nr_leverancier>ABCD</Pnr_nr_leverancier>
 			</XRecapAdditions>
 		</RecapResponse>
 	</DPResponse>
