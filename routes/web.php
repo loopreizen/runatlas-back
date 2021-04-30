@@ -35,6 +35,14 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 	Route::get('/test', 'HomeController@show')->name('test');
 	Route::put('/test/edit', 'HomeController@edit')->name('edit');
 
+	# Bookings section
+	Route::prefix('booking')->name('booking-')->group(function () {
+		Route::get('/', 'BookingController@index')->name('home');
+		Route::get('/show/{booking}', 'BookingController@show')->name('show');
+		Route::get('/xml/{booking}', "BookingController@basXml")->name('xml');
+		Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
+	});
+
 	# Routes that need a webprofile
 	Route::prefix('/webp/{wp}')->group(function($wp){
 
@@ -105,14 +113,6 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/files', 'CopyController@files')->name('files');
 			Route::get('/hotels', 'CopyController@hotels')->name('hotels');
 			Route::get('/airports', 'CopyController@airports')->name('airports');
-		});
-
-		# Bookings section
-		Route::prefix('booking')->name('booking-')->group(function($wp){
-			Route::get('/', 'BookingController@index')->name('home');
-			Route::get('/show/{booking}', 'BookingController@show')->name('show');
-			Route::get('/xml/{booking}', "BookingController@basXml")->name('xml');
-			Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
 		});
 
 		# Arrangement Section

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6c6022caf3de22a5895881d50ddb2272",
+    "content-hash": "11904ed60b2002835f3283228e2019a9",
     "packages": [
         {
             "name": "barryvdh/laravel-dompdf",
@@ -7371,16 +7371,16 @@
         },
         {
             "name": "teamtnt/laravel-scout-tntsearch-driver",
-            "version": "v11.2.0",
+            "version": "v11.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/teamtnt/laravel-scout-tntsearch-driver.git",
-                "reference": "d8c241c2315f494521fd3e6f3f1feb3396142d41"
+                "reference": "dc4be1a37c1dc56da879f4b4a0d844ec8374a8f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/teamtnt/laravel-scout-tntsearch-driver/zipball/d8c241c2315f494521fd3e6f3f1feb3396142d41",
-                "reference": "d8c241c2315f494521fd3e6f3f1feb3396142d41",
+                "url": "https://api.github.com/repos/teamtnt/laravel-scout-tntsearch-driver/zipball/dc4be1a37c1dc56da879f4b4a0d844ec8374a8f9",
+                "reference": "dc4be1a37c1dc56da879f4b4a0d844ec8374a8f9",
                 "shasum": ""
             },
             "require": {
@@ -7435,9 +7435,9 @@
             ],
             "support": {
                 "issues": "https://github.com/teamtnt/laravel-scout-tntsearch-driver/issues",
-                "source": "https://github.com/teamtnt/laravel-scout-tntsearch-driver/tree/v11.2.0"
+                "source": "https://github.com/teamtnt/laravel-scout-tntsearch-driver/tree/v11.3.0"
             },
-            "time": "2021-03-11T14:26:46+00:00"
+            "time": "2021-04-27T13:23:03+00:00"
         },
         {
             "name": "teamtnt/tntsearch",

@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Bhr;
 
-use PDF;
-use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade as PDF;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
 use TeamTNT\TNTSearch\TNTSearch;
-use Illuminate\Support\Facades\View;
-use Illuminate\Support\Facades\Response;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
 
 class BookingController extends Controller
 {
@@ -41,17 +40,15 @@ class BookingController extends Controller
     }
 
     // Generate PDF
-    public function createPDF($wp, Core $booking) {
+    public function createPDF(Core $booking) {
         // retreive all records from db
         $booking = Core::where('uuid', 'LIKE', "$booking->uuid")->firstOrFail();
-  
         // share data to view
         view()->share('booking', $booking);
         $pdf = PDF::loadView('booking_pdf', $booking);
-  
         // download PDF file with download method
         return $pdf->download('booking.pdf');
-      }
+    }
 
     /**
      * Store a newly created resource in storage.
@@ -109,8 +106,14 @@ class BookingController extends Controller
         //
     }
 
-    public function basXml($wp, Core $booking)
+    public function basXml(Core $booking)
     {
-        return response()->view('xml.bas-response', compact($booking))->header('Content-Type', 'text/xml');
+        $flight = count($booking->transports) <= 1 ?: $booking->transports->first()->arrangement_airport;
+        $chosen_hotel = $booking->hotel_rooms->first()->hotel;
+        $payment = $booking->payments->where('status', 'paid')->first();
+
+        $output = response()->view('xml.bas-response', compact('booking', 'flight', 'chosen_hotel', 'payment'))->header('Content-Type', 'text/xml');
+        Storage::disk('documents')->put('booking/xml/' . $booking->uuid . '.xml', $output);
+        return $output;
     }
 }

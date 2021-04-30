@@ -27,7 +27,7 @@
         "spatie/laravel-honeypot": "^1.4",
         "spatie/laravel-searchable": "^1.4",
         "spatie/laravel-sitemap": "^5.5",
-        "teamtnt/laravel-scout-tntsearch-driver": "^11.2",
+        "teamtnt/laravel-scout-tntsearch-driver": "^11.3",
         "toin0u/geocoder-laravel": "^4.2",
         "whichbrowser/parser": "^2.0",
         "yajra/laravel-datatables-oracle": "~9.0"

@@ -39,15 +39,10 @@
     <div class="cell auto">
         <div class="text-right">
             <p class="lead">Quick menu</p>
-            <a href="{{ route('bhr-booking-xml', [$wp->uuid, $booking->uuid]) }}">xml</a>
+            <a href="{{ route('bhr-booking-xml', [$booking->uuid]) }}">xml</a>
         </div>
         <ul class="menu align-right">
             <li><a href="{{ route('bhr-booking-pdf', [$booking->uuid]) }}">@icon('b-copy') {{ __('to pdf') }}</a></li>
-            {{-- <li><a href="{{ route('bhr-bookings-daybyday', [$wp->uuid, $booking->uuid]) }}">@icon('b-calendar') {{ __('edit day by day') }}</a></li>
-            <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('media') }}</a></li>
-            <li><a href="{{ route('bhr-bookings-copy', [$wp->uuid, $booking->uuid]) }}">@icon('b-copy') {{ __('copy booking') }}</a></li> --}}
-
-            {{-- <li><a class="button warning" href="{{ route('bhr-bookings-edit', [$wp->uuid, $booking->uuid]) }}">@icon('b-pencil') {{ __('edit') }}</a></li> --}}
         </ul>
     </div>
 </div>
