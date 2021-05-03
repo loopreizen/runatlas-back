@@ -108,7 +108,7 @@ class BookingController extends Controller
 
     public function basXml(Core $booking)
     {
-        $flight = count($booking->transports) <= 1 ?: $booking->transports->first()->arrangement_airport;
+        $flight = count($booking->transports) >= 1 ? $booking->transports->first()->arrangement_airport : null;
         $chosen_hotel = $booking->hotel_rooms->first()->hotel;
         $payment = $booking->payments->where('status', 'paid')->first();
 
