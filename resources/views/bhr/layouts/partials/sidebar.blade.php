@@ -7,7 +7,10 @@
   <li><a href="{{ route('bhr-webprofiles-home') }}">
     @icon('b-book-library') <span class="app-dashboard-sidebar-text">Web Profiles</span>
   </a></li>
-  <li class="section-end"><a href="{{ route('bhr-booking-home') }}">@icon('b-user-group') <span class="app-dashboard-sidebar-text">Bookings</span></a></li>
+  @env('local')
+  <li class="section-end"><a href="{{ route('bhr-booking-home') }}">@icon('b-user-group') <span class="app-dashboard-sidebar-text">Bookings</span></a></li>    
+  @endenv
+
 {{--   <li class="section-end"><a href="#copy-center">
     @icon('b-copy-duplicate') <span class="app-dashboard-sidebar-text">Copy Center</span>
   </a></li> --}}

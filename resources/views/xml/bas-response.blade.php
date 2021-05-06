@@ -30,14 +30,6 @@
 					<Supplier ID="{{ $booking->hotel_rooms->first()->hotel->basSupplier->code }}">{{ $booking->hotel_rooms->first()->hotel->basSupplier->brand }}</Supplier>
 				</Provider>
 @endif
-@if(count($booking->bibs) >= 1)
-@foreach ($booking->bibs as $bib)
-				<Provider Type="BibNumber">
-					<Name>{{ $bib->arrangement->name }}</Name>
-					<Supplier ID="{{ $bib->arrangement->basSupplier->code }}">{{ $bib->arrangement->basSupplier->brand }}</Supplier>
-				</Provider>					
-@endforeach
-@endif
 			</ProvidersInThisBooking>
 			<NumberOfAdults>{{ $booking->traveler_count }}</NumberOfAdults>
 			<PaxDetails>
@@ -91,7 +83,7 @@
 			<PaxAssignments>
 @if(!is_null($flight))
 				<FlightAssignment>
-					<FlightID />
+					<FlightID>{{ $booking->code }}_FLGHT</FlightID>
 					<DateDepart>{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}</DateDepart>
 					<DateArrive>{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}</DateArrive>
 @foreach ($booking->transports as $transport)
@@ -105,7 +97,7 @@
 					<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 					<RoomAssignment>
 @foreach ($booking->hotel_rooms as $room)
-						<RoomID />
+						<RoomID>{{ $room->id }}</RoomID>
 						<Quantity>1</Quantity>
 						<BoardAssignment>
 							<BoardType />
@@ -158,7 +150,7 @@
 @if(!is_null($flight))
 				<Flights>
 					<Flight>
-						<Provider>{{ $flight->basSupplier->code }}</Provider>
+						<Provider>{{ $booking->code }}_FLGHT</Provider>
 						<ProviderName>{{ $flight->basSupplier->brand }}</ProviderName>
 						<Type>Return</Type>
 						<FlightTo>
@@ -209,8 +201,8 @@
 @endif
 				<Accommodations>
 					<Accommodation SegmentCount="1" ID="{{ $chosen_hotel->uuid }}" WaverunnerID="" Label="">
-						<Provider>{{ $chosen_hotel->basSupplier->code }}</Provider>
-						<ProviderName>{{ $chosen_hotel->basSupplier->brand }}</ProviderName>
+						<Provider>{{ $chosen_hotel->uuid }}</Provider>
+						<ProviderName>{{ $chosen_hotel->name }}</ProviderName>
 						<Dates Arrive="{{ $booking->departure_date }}" Depart="{{ $booking->homecoming_date }}" />
 						<AccommodationType ID="1" Code="HOT">Hotel</AccommodationType>
 						<Name>{{ $chosen_hotel->name }}</Name>
@@ -312,7 +304,7 @@
 @if(!is_null($flight))
 				<Flights>
 					<Flight ID="{{ $booking->uuid }}_FLIGHT">
-						<Provider>1</Provider>
+						<Provider>{{ $booking->uuid }}_FLIGHT</Provider>
 						<Type>Return</Type>
 						<DateDepart>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateDepart>
 						<DateArrive>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateArrive>
@@ -343,7 +335,7 @@
 @endif
 				<Accommodations>
 					<Accommodation ID="{{ $chosen_hotel->uuid }}">
-						<Provider>{{ $chosen_hotel->name }}</Provider>
+						<Provider>{{ $chosen_hotel->uuid }}</Provider>
 						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 						<PriceInfo>
@@ -382,10 +374,10 @@
 @if(!is_null($flight))				
 				<Flights>
 					<Flight ID="{{ $booking->uuid }}_FLIGHT">
-						<DateDepart>{{ $flight->departure_date->format('Y-m-d') }}</DateDepart>
-						<DateArrive>{{ $flight->homecoming_date->format('Y-m-d') }}</DateArrive>
+						<DateDepart>{{ cpdate($flight->departure_date)->format('Y-m-d') }}</DateDepart>
+						<DateArrive>{{ cpdate($flight->homecoming_date)->format('Y-m-d') }}</DateArrive>
 						<BookData>
-							<BookID>ABCD|ABCD</BookID>
+							<BookID>{{ $booking->uuid }}_FLIGHT</BookID>
 							<Date>{{ $booking->updated_at->format("Y-m-d") }}</Date>
 							<Time>{{ $booking->updated_at->format("H:i:s") }}</Time>
 							<Status>
@@ -401,7 +393,7 @@
 						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 						<BookData>
-							<BookID>-</BookID>
+							<BookID>{{ $chosen_hotel->uuid }}</BookID>
 							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
 							<Time>00:00:00</Time>
 							<OptionDate>{{ $booking->created_at->format('Y-m-d') }}</OptionDate>
