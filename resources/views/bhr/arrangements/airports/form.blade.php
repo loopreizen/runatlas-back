@@ -45,7 +45,7 @@
 				</div>
 			</div>
 
-			<div class="grid-x grid-padding-y grid-margin-y">
+			<div class="grid-x grid-padding-y grid-margin-y" style="padding-bottom: 30px;">
 				<div class="cell auto">
 					{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
 					{!! Form::select('bas_supplier', $bas_suppliers, $package->bas_supplier_code ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
@@ -78,6 +78,12 @@
 			<div class="grid-x grid-padding-x">
 				<div class="auto cell">
 					<h5 class="type-sidelines soft" style="margin-top: 50px;"><span>{{ ucfirst(__('schedule')) }}</span></h5>
+					<div class="grid-x grid-padding-x">
+						<div class="cell auto">
+							{{ Form::inputWithIcon('text', 'flight_number', 'Flight number', true, 'b-airplane') }}
+						</div>
+					</div>
+					
 					<div class="grid-x grid-padding-x">
 						<div class="auto cell">
 							{!! Form::inputWithIcon('text', 'base_haven', 'Base Airport', true, 'b-airplane') !!}
