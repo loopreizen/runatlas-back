@@ -150,7 +150,7 @@
 @if(!is_null($flight))
 				<Flights>
 					<Flight>
-						<Provider>{{ $booking->code }}_FLGHT</Provider>
+						<Provider>{{ $booking->uuid }}_FLIGHT</Provider>
 						<ProviderName>{{ $flight->basSupplier->brand }}</ProviderName>
 						<Type>Return</Type>
 						<FlightTo>
@@ -282,7 +282,7 @@
 @if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 				<Transfers>
 					<Transfer ID="{{ $booking->code }}_TRNS">
-						<Provider />
+						<Provider>{{ $booking->code }}_TRNS</Provider>
 						<ProviderName />
 						<SearchType>Return</SearchType>
 						<Airport Code="{{ $flight->foreign_haven }}" />
