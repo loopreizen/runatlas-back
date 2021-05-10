@@ -78,11 +78,6 @@
 			<div class="grid-x grid-padding-x">
 				<div class="auto cell">
 					<h5 class="type-sidelines soft" style="margin-top: 50px;"><span>{{ ucfirst(__('schedule')) }}</span></h5>
-					<div class="grid-x grid-padding-x">
-						<div class="cell auto">
-							{{ Form::inputWithIcon('text', 'flight_number', 'Flight number', true, 'b-airplane') }}
-						</div>
-					</div>
 					
 					<div class="grid-x grid-padding-x">
 						<div class="auto cell">
@@ -98,6 +93,11 @@
 				<div class="cell">
 					<h6>Departure</h6>
 					<div class="grid-x grid-padding-x">
+						<div class="cell auto large-6">
+							{{ Form::inputWithIcon('text', 'departure_flight_number', 'Departure Flight number', true, 'b-airplane') }}
+						</div>
+					</div>
+					<div class="grid-x grid-padding-x">
 						<div class="auto cell">
 							{!! Form::inputWithIcon('datetime-local', 'departure_from_date', 'Departure From (dd-mm-yyyy uu:mm localtime)', true, 'b-calendar') !!}
 						</div>
@@ -108,6 +108,11 @@
 				</div>
 				<div class="cell">
 					<h6>Homecoming</h6>
+					<div class="grid-x grid-padding-x">
+						<div class="cell auto large-6">
+							{{ Form::inputWithIcon('text', 'homecoming_flight_number', 'Homecoming Flight number', true, 'b-airplane') }}
+						</div>
+					</div>
 					<div class="grid-x grid-padding-x">
 						<div class="auto cell">
 							{!! Form::inputWithIcon('datetime-local', 'homecoming_from_date', 'Homecoming From (dd-mm-yyyy uu:mm localtime)', true, 'b-calendar') !!}

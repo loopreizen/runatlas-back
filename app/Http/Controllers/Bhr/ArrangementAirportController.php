@@ -37,7 +37,8 @@ class ArrangementAirportController extends Controller
         $package = [
             'organizer' => $request->organizer,
             'bas_supplier' => $request->bas_supplier,
-            'flight_number' => $request->flight_number,
+            'departure_flight_number' => $request->departure_flight_number,
+            'homecoming_flight_number' => $request->homecoming_flight_number,
             'offline' => $request->offline === 'on' ? true : false,
             'concept' => $request->concept === 'on' ? true : false,
             'sold_out' => $request->sold_out === 'on' ? true : false,
@@ -74,7 +75,8 @@ class ArrangementAirportController extends Controller
         $package = [
             'organizer' => $request->organizer,
             'bas_supplier' => $request->bas_supplier,
-            'flight_number' => $request->flight_number,
+            'departure_flight_number' => $request->departure_flight_number,
+            'homecoming_flight_number' => $request->homecoming_flight_number,
             'offline' => $request->offline === 'on' ? true : false,
             'concept' => $request->concept === 'on' ? true : false,
             'sold_out' => $request->sold_out === 'on' ? true : false,
