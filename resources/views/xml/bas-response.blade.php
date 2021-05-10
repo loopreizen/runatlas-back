@@ -125,7 +125,7 @@
 							<AirportArrive>{{ $flight->foreign_haven }}</AirportArrive>
 							<DateTimeDepart Date="{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_from_date)->format('Hi') }}" />
 							<DateTimeArrive Date="{{ cpdate($flight->departure_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_till_date)->format('Hi') }}" />
-							<FlightNumber />
+							<FlightNumber>{{ $flight->departure_flight_number }}</FlightNumber>
 							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</Inbound>
 						<Outbound>
@@ -133,7 +133,7 @@
 							<AirportArrive>{{ $flight->base_haven }}</AirportArrive>
 							<DateTimeDepart Date="{{ cpdate($flight->homecoming_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_from_date)->format('Hi') }}" />
 							<DateTimeArrive Date="{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_till_date)->format('Hi') }}" />
-							<FlightNumber />
+							<FlightNumber>{{ $flight->homecoming_flight_number }}</FlightNumber>
 							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</Outbound>
 					</FlightAssignment>
@@ -160,7 +160,7 @@
 									<AirportArrive Code="{{ $flight->foreign_haven }}">{{ $flight->foreign_haven }}</AirportArrive>
 									<DateTimeDepart Date="{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_from_date)->format('Hi') }}" />
 									<DateTimeArrive Date="{{ cpdate($flight->departure_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_till_date)->format('Hi') }}" />
-									<FlightNumber />
+									<FlightNumber>{{ $flight->departure_flight_number }}</FlightNumber>
 									<Class />
 									<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 								</Stopover>
@@ -169,7 +169,7 @@
 							<AirportArrive Code="{{ $flight->foreign_haven }}">{{ $flight->foreign_haven }}</AirportArrive>
 							<DateTimeDepart Date="{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_from_date)->format('Hi') }}" />
 							<DateTimeArrive Date="{{ cpdate($flight->departure_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->departure_till_date)->format('Hi') }}" />
-							<FlightNumber />
+							<FlightNumber>{{ $flight->departure_flight_number }}</FlightNumber>
 							<Classes />
 							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</FlightTo>
@@ -180,7 +180,7 @@
 									<AirportArrive ID="66" Code="{{ $flight->base_haven }}">{{ $flight->base_haven }}</AirportArrive>
 									<DateTimeDepart Date="{{ cpdate($flight->homecoming_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_from_date)->format('Hi') }}" />
 									<DateTimeArrive Date="{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_till_date)->format('Hi') }}" />
-									<FlightNumber />
+									<FlightNumber>{{ $flight->homecoming_flight_number }}</FlightNumber>
 									<Class />
 									<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 								</Stopover>
@@ -189,7 +189,7 @@
 							<AirportArrive ID="66" Code="{{ $flight->base_haven }}">{{ $flight->base_haven }}</AirportArrive>
 							<DateTimeDepart Date="{{ cpdate($flight->homecoming_from_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_from_date)->format('Hi') }}" />
 							<DateTimeArrive Date="{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}" Time="{{ cpdate($flight->homecoming_till_date)->format('Hi') }}" />
-							<FlightNumber />
+							<FlightNumber>{{ $flight->homecoming_flight_number }}</FlightNumber>
 							<Classes />
 							<Supplier ID="{{ $flight->basSupplier->code }}" Code="{{ $flight->basSupplier->code }}">{{ $flight->basSupplier->brand }}</Supplier>
 						</FlightFrom>
