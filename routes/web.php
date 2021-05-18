@@ -40,6 +40,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::get('/', 'BookingController@index')->name('home');
 		Route::get('/show/{booking}', 'BookingController@show')->name('show');
 		Route::get('/xml/{booking}', "BookingController@basXml")->name('xml');
+		Route::get('/xml/post/{booking}', "BookingController@postBasXml")->name('post-xml');
 		Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
 	});
 
