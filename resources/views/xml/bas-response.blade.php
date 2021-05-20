@@ -8,8 +8,8 @@
 		<XRequestID />
 		<CustomerIP />
 		<SenderSessionID />
-		<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-		<Time>{{ $booking->created_at->format('H:i') }}</Time>
+		<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+		<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 		<SenderID />
 		<SenderLocalID>9998</SenderLocalID>
 		<SenderRemoteID />
@@ -45,8 +45,8 @@
 				<PaxDescription>
 					<PaxID>{{ $traveler->uuid }}</PaxID>
 					<GivenNames>{{ $traveler->first_name }}</GivenNames>
-					<Initials>T</Initials>
-					<Infix></Infix>
+					<Initials>{{ substr($traveler->first_name, 0, 1) }}</Initials>
+					<Infix />
 					<Name>{{ $traveler->last_name }}</Name>
 					<DateOfBirth>{{ $traveler->date_of_birth }}</DateOfBirth>
 					<Gender>{{ $traveler->title == "mr." ? "M" : "V" }}</Gender>
@@ -55,7 +55,7 @@
 @endforeach
 				<HomeStay>
 					<GivenNames>{{ $booking->ice_first_name }}</GivenNames>
-					<Initials>T</Initials>
+					<Initials />
 					<Infix />
 					<Name>{{ $booking->ice_last_name }}</Name>
 					<TelHome>
@@ -396,6 +396,7 @@
 						<Provider>{{ $bib->arrangement->name }}</Provider>
 						<DateInbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateInbound>
 						<DateOutbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutbound>
+						<Description>Startbewijs voor {{ $bib->arrangement->name }}</Description>
 						<PriceInfo>
 							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $bib->arrangement->price*100 }}">{{ $bib->arrangement->price*100 }}</Price>
 							<PriceDetails>
@@ -430,7 +431,7 @@
 						<PriceDetails>
 							<PriceDescription>SGR Fee</PriceDescription>
 							<PriceCode>608</PriceCode>
-							<Price Currency="EUR" PricePer="TP">{{ ($booking->traveler_count*5)*100 }}</Price>
+							<Price Currency="EUR" PricePer="PA">{{ ($booking->traveler_count*5)*100 }}</Price>
 							<Quantity>1</Quantity>
 						</PriceDetails>
 					</PriceInfo>
@@ -460,9 +461,9 @@
 						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 						<BookData>
 							<BookID>{{ $booking->code }}_ACCO</BookID>
-							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
+							<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
 							<Time>00:00:00</Time>
-							<OptionDate>{{ $booking->created_at->format('Y-m-d') }}</OptionDate>
+							<OptionDate>{{ cpdate($booking->created_at)->format('Y-m-d') }}</OptionDate>
 							<Status>
 								<StatusID>1</StatusID>
 								<Description>OK</Description>
@@ -480,8 +481,8 @@
 						<DateOutbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutbound>
 						<BookData>
 							<BookID>{{ $booking->code }}_BIBS_{{ $bib->id }}</BookID>
-							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-							<Time>{{ $booking->created_at->format('H:i') }}</Time>
+							<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+							<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 							<Status>
 								<StatusID>1</StatusID>
 								<Description>OK</Description>
@@ -497,8 +498,8 @@
 						<DateOutbound>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateOutbound>
 						<BookData>
 							<BookID>{{ $booking->code }}_TRNS</BookID>
-							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-							<Time>{{ $booking->created_at->format('H:i') }}</Time>
+							<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+							<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 							<Status>
 								<StatusID>1</StatusID>
 								<Description>OK</Description>
@@ -509,8 +510,8 @@
 				</Transfers>
 				<BookData>
 					<BookID>{{ $booking->code }}</BookID>
-					<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-					<Time>{{ $booking->created_at->format('H:i') }}</Time>
+					<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+					<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 					<Status>
 						<StatusID>1</StatusID>
 						<Description>OK</Description>
