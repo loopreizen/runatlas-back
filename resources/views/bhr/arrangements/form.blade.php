@@ -74,7 +74,23 @@
                                 {!! Form::select('distance_uuid', $dis_selection, $l->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
                             </div>
 						</div>
-						<br>
+						<br />
+						
+						<div class="grid-x grid-padding-x">
+							<div class="cell auto">
+								<h6>Allotment</h6>
+								<p>Enter the amount of bib numbers.</p>
+								<div class="input-group">
+									<span class="input-group-label">
+										<input type="checkbox" name="allotment" class="input-group-label" {{ !(isset($arrangement) && $arrangement->allotment) ?: "checked"  }}>
+									</span>
+									<input class="input-group-field" type="number" name="allotment_total" id="allotment_total" placeholder="Enter allotment total" value="{{ isset($arrangement) ? $arrangement->allotment_total : old('allotment_total') }}">
+								</div>
+								<p class="help-text" id="allotmentHelpText">The booked amount for this allotment is : {{ isset($arrangement) ? $arrangement->allotment_booked ?? 0 : 0 }}</p>
+							</div>
+						</div>
+						<br />
+
 						<h6>Status</h6>
 						<div class="grid-x grid-padding-x">
 							<div class="cell auto">
@@ -89,10 +105,10 @@
 							</div>
 							<div class="cell auto">
 								<ul class="menu vertical">
-									<li>{!! Form::zfCheckbox('allotment', 'allotment') !!}</li>
 									<li>{!! Form::zfCheckbox('limited', 'limited') !!}</li>
 									<li>{!! Form::zfCheckbox('no_date_known', 'no date known (NOT IN USE YET)') !!}</li>
 									<li>{!! Form::zfCheckbox('spotlight', 'spotlight') !!}</li>
+									<li>{!! Form::zfCheckbox('airtrade_api_active', 'Airtrade API active?') !!}</li>
 								</ul>
 							</div>
 						</div>

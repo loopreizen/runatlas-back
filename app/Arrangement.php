@@ -34,7 +34,6 @@ class Arrangement extends Model
 		'bookable_till_date', 
 		'event_date', 
 		'deadline'];
-
 	protected $casts = [
 		'day_by_day' => 'object',
 		'images' => 'object',
@@ -105,7 +104,22 @@ class Arrangement extends Model
 		return $this->belongsToMany('App\Airport', 'arrangement_airport')
 					->using('App\ArrangementAirport')
 					->as('package')
-					->withPivot('organizer','price','transfer_price','bas_supplier','base_haven','foreign_haven','departure_from_date','departure_till_date','homecoming_from_date','homecoming_till_date','description','transfer_included','transfer_optional')
+					->withPivot(
+						'organizer',
+						'price',
+						'transfer_price',
+						'bas_supplier',
+						'allotment',
+						'allotment_total',
+						'base_haven',
+						'foreign_haven',
+						'departure_from_date',
+						'departure_till_date',
+						'homecoming_from_date',
+						'homecoming_till_date',
+						'description',
+						'transfer_included',
+						'transfer_optional')
 					->withTimestamps()
 					->orderBy('name');
 	}
@@ -115,7 +129,15 @@ class Arrangement extends Model
 		return $this->belongsToMany('App\Hotel')
 					->using('App\ArrangementHotel')
 					->as('package')
-					->withPivot('price', 'sold_out', 'on_request', 'single_room_fee', 'profit', 'description')
+					->withPivot(
+						'price', 
+						'sold_out', 
+						'on_request', 
+						'allotment', 
+						'allotment_total', 
+						'single_room_fee', 
+						'profit', 
+						'description')
 					->withTimestamps()
 					->orderBy('name');
 	}
@@ -125,7 +147,35 @@ class Arrangement extends Model
 		return $this->belongsToMany('App\Distance')
 					->using('App\ArrangementDistance')
 					->as('package')
-					->withPivot('id','name','cleanname','url_slug','price','library_uuid','concept','spotlight','offline','sold_out','allotment','event_date','deadline','intro','description','including','excluding','pasta','expo','course','warming_up','weather','time_limit','event_memory','geo_start','geo_finish','geo_expo','images')
+					->withPivot(
+						'id',
+						'name',
+						'cleanname',
+						'url_slug',
+						'price',
+						'library_uuid',
+						'concept',
+						'spotlight',
+						'offline',
+						'sold_out',
+						'allotment',
+						'event_date',
+						'deadline',
+						'intro',
+						'description',
+						'including',
+						'excluding',
+						'pasta',
+						'expo',
+						'course',
+						'warming_up',
+						'weather',
+						'time_limit',
+						'event_memory',
+						'geo_start',
+						'geo_finish',
+						'geo_expo',
+						'images')
 					->withTimestamps()
 					->orderBy('length', 'DESC');
 	}

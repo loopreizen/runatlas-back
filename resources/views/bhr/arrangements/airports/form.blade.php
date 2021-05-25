@@ -75,6 +75,20 @@
 				</div>
 			</div>
 
+			<div class="grid-x grid-padding-x grid-padding-y">
+				<div class="cell auto">
+					<h6>Allotment</h6>
+					<p>Enter the amount of seats.</p>
+					<div class="input-group">
+						<span class="input-group-label">
+							<input type="checkbox" name="allotment" class="input-group-label" {{ !(isset($package) && $package->allotment) ?: "checked"  }}>
+						</span>
+						<input class="input-group-field" type="number" name="allotment_total" id="allotment_total" placeholder="Enter allotment total" value="{{ isset($package) ? $package->allotment_total ?? old('allotment_total') : old('allotment_total') }}">
+					</div>
+					<p class="help-text" id="allotmentHelpText">The booked amount for this allotment is : {{ isset($package) ? $package->allotment_booked ?? 0 : 0 }}</p>
+				</div>
+			</div>
+
 			<div class="grid-x grid-padding-x">
 				<div class="auto cell">
 					<h5 class="type-sidelines soft" style="margin-top: 50px;"><span>{{ ucfirst(__('schedule')) }}</span></h5>

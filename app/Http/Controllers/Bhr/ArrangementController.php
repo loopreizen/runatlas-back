@@ -138,13 +138,15 @@ class ArrangementController extends Controller
         $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
 
+        $arrangement->allotment = checkbox($request->allotment);
+        $arrangement->allotment_total = $request->allotment_total;
+
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
         $arrangement->on_request = checkbox($request->on_request);
         $arrangement->cancelled = checkbox($request->cancelled);
         $arrangement->limited = checkbox($request->limited);
-        $arrangement->allotment = checkbox($request->allotment);
         $arrangement->spotlight = checkbox($request->spotlight);
         $arrangement->no_date_known = checkbox($request->no_date_known);
         $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
@@ -265,13 +267,15 @@ class ArrangementController extends Controller
         $arrangement->deadline = $request->deadline;
         $arrangement->duration = Carbon::parse($request->departure_date)->diffInDays($request->homecoming_date);
 
+        $arrangement->allotment = checkbox($request->allotment);
+        $arrangement->allotment_total = $request->allotment_total;
+
         $arrangement->concept = checkbox($request->concept);
         $arrangement->offline = checkbox($request->offline);
         $arrangement->sold_out = checkbox($request->sold_out);
         $arrangement->on_request = checkbox($request->on_request);
         $arrangement->cancelled = checkbox($request->cancelled);
         $arrangement->limited = checkbox($request->limited);
-        $arrangement->allotment = checkbox($request->allotment);
         $arrangement->spotlight = checkbox($request->spotlight);
         $arrangement->no_date_known = checkbox($request->no_date_known);
         $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
