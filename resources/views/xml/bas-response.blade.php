@@ -125,8 +125,8 @@
 @foreach($booking->bibs as $bib)
 				<TransferAssignment>
 					<TransferID>{{ $booking->code }}_BIBS_{{ $bib->id }}</TransferID>
-					<DateInBound>{{ cpdate($booking->event_date)->format('Y-m-d') }}</DateInBound>
-					<DateOutBound>{{ cpdate($booking->event_date)->format('Y-m-d') }}</DateOutBound>
+					<DateInBound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateInBound>
+					<DateOutBound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutBound>
 					<PaxId>{{ $bib->traveler->uuid }}</PaxId>
 				</TransferAssignment>
 @endforeach
@@ -219,7 +219,7 @@
 					</Flight>
 				</Flights>
 @endif
-				<Accommodations>
+				{{-- <Accommodations>
 					<Accommodation SegmentCount="1" ID="{{ $booking->code }}_ACCO" WaverunnerID="" Label="">
 						<Provider>{{ $booking->hotel_rooms->first()->hotel->name }}</Provider>
 						<ProviderName>{{ $chosen_hotel->name }}</ProviderName>
@@ -298,9 +298,9 @@
 						</Rooms>
 						<ExtendedInformation />
 					</Accommodation>
-				</Accommodations>
+				</Accommodations> --}}
 				<Transfers>
-@if(count($booking->bibs) >= 1)
+{{-- @if(count($booking->bibs) >= 1)
 @foreach ($booking->bibs as $bib)
 					<Transfer ID="{{ $booking->code }}_BIBS_{{ $bib->id }}">
 						<Provider>{{ $bib->arrangement->name }}</Provider>
@@ -313,10 +313,9 @@
 						<PriceInfo>
 							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $bib->arrangement->price*100 }}">{{ $bib->arrangement->price*100 }}</Price>
 						</PriceInfo>
-						<Type>et</Type>
 					</Transfer>	
 @endforeach
-@endif
+@endif --}}
 @if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 					<Transfer ID="{{ $booking->code }}_TRNS">
 						<Provider>{{ $booking->code }}_TRNS</Provider>
@@ -370,7 +369,7 @@
 					</Flight>
 				</Flights>
 @endif
-				<Accommodations>
+				{{-- <Accommodations>
 					<Accommodation ID="{{ $booking->code }}_ACCO">
 						<Provider>{{ $booking->hotel_rooms->first()->hotel->name }}</Provider>
 						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
@@ -387,10 +386,10 @@
 @endforeach
 						</PriceInfo>
 					</Accommodation>
-				</Accommodations>
+				</Accommodations> --}}
 
 				<Transfers>
-@if(count($booking->bibs) >= 1)
+{{-- @if(count($booking->bibs) >= 1)
 @foreach ($booking->bibs as $bib)
 					<Transfer ID="{{ $booking->code }}_BIBS_{{ $bib->id }}" Type="et">
 						<Provider>{{ $bib->arrangement->name }}</Provider>
@@ -408,7 +407,7 @@
 						</PriceInfo>
 					</Transfer>
 @endforeach
-@endif
+@endif --}}
 @if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 					<Transfer ID="{{ $booking->code }}_TRNS">
 						<Provider>{{ $booking->code }}_TRNS</Provider>
@@ -455,7 +454,7 @@
 					</Flight>
 				</Flights>
 @endif
-				<Accommodations>
+				{{-- <Accommodations>
 					<Accommodation ID="{{ $booking->code }}_ACCO">
 						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
@@ -471,9 +470,9 @@
 							<Reference />
 						</BookData>
 					</Accommodation>
-				</Accommodations>
+				</Accommodations> --}}
 				<Transfers>
-@if(count($booking->bibs) >= 1)
+{{-- @if(count($booking->bibs) >= 1)
 @foreach ($booking->bibs as $bib)
 					<Transfer ID="{{ $booking->code }}_BIBS_{{ $bib->id }}">
 						<Provider>{{ $bib->arrangement->name }}</Provider>
@@ -490,7 +489,7 @@
 						</BookData>
 					</Transfer>
 @endforeach
-@endif
+@endif --}}
 @if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 					<Transfer ID="{{ $booking->code }}_TRNS">
 						<Provider>{{ $booking->code }}_TRNS</Provider>
