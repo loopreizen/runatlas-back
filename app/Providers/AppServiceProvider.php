@@ -69,14 +69,6 @@ class AppServiceProvider extends ServiceProvider
             return app()->environment($env);
         });
 
-        Blade::if('IE', function () {
-            $r = new WhichBrowser(getallheaders());
-            if ($r->browser->name === 'Internet Explorer')
-                return true;
-
-            return false;
-        });
-
         // setlocale(LC_TIME, 'nl_NL.utf8');
     }
 }
