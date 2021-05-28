@@ -116,6 +116,17 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/airports', 'CopyController@airports')->name('airports');
 		});
 
+		# Event section
+		Route::prefix('events')->name('events-')->group(function($wp){
+			Route::get('/', "EventController@index")->name('index');
+			Route::get('/create', "EventController@create")->name('create');
+			Route::get('/update/{event}', "EventController@edit")->name('edit');
+			Route::post('/create', "EventController@store")->name('store');
+			Route::put('/update/{event}', "EventController@update")->name('update');
+			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
+			Route::get('/{event}', "EventController@show")->name('show');
+		});
+
 		# Arrangement Section
 		Route::prefix('arrangements')->name('arrangements-')->group(function($wp){
 			Route::get('/create/{d?}', 'ArrangementController@create')->name('create');
