@@ -8,10 +8,10 @@
 		<XRequestID />
 		<CustomerIP />
 		<SenderSessionID />
-		<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-		<Time>{{ $booking->created_at->format('H:i') }}</Time>
+		<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+		<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 		<SenderID />
-		<SenderLocalID />
+		<SenderLocalID>9998</SenderLocalID>
 		<SenderRemoteID />
 		<RequestID>RecapBooking</RequestID>
 	</Control>
@@ -26,9 +26,17 @@
 @endif
 @if(count($booking->hotel_rooms) >= 1)
 				<Provider Type="Accommodation">
-					<Name>{{ $booking->hotel_rooms->first()->hotel->name }}</Name>
+					<Name>{{ $booking->hotel_rooms->first()->hotel->basSupplier->code }}</Name>
 					<Supplier ID="{{ $booking->hotel_rooms->first()->hotel->basSupplier->code }}">{{ $booking->hotel_rooms->first()->hotel->basSupplier->brand }}</Supplier>
 				</Provider>
+@endif
+@if(count($booking->bibs) >= 1)
+@foreach ($booking->bibs->unique('arrangement') as $bib)
+				<Provider Type="Transfer">
+					<Name>{{ $bib->arrangement->basSupplier->code }}</Name>
+					<Supplier ID="{{ $bib->arrangement->basSupplier->code }}">{{ $bib->arrangement->basSupplier->brand }}</Supplier>
+				</Provider>	
+@endforeach
 @endif
 			</ProvidersInThisBooking>
 			<NumberOfAdults>{{ $booking->traveler_count }}</NumberOfAdults>
@@ -37,8 +45,8 @@
 				<PaxDescription>
 					<PaxID>{{ $traveler->uuid }}</PaxID>
 					<GivenNames>{{ $traveler->first_name }}</GivenNames>
-					<Initials>T</Initials>
-					<Infix></Infix>
+					<Initials>{{ substr($traveler->first_name, 0, 1) }}</Initials>
+					<Infix />
 					<Name>{{ $traveler->last_name }}</Name>
 					<DateOfBirth>{{ $traveler->date_of_birth }}</DateOfBirth>
 					<Gender>{{ $traveler->title == "mr." ? "M" : "V" }}</Gender>
@@ -47,13 +55,13 @@
 @endforeach
 				<HomeStay>
 					<GivenNames>{{ $booking->ice_first_name }}</GivenNames>
-					<Initials>T</Initials>
+					<Initials />
 					<Infix />
 					<Name>{{ $booking->ice_last_name }}</Name>
 					<TelHome>
 						<CountryCode>+31</CountryCode>
-						<AreaNumber>06</AreaNumber>
-						<ClientNumber>12345678</ClientNumber>
+						<AreaNumber></AreaNumber>
+						<ClientNumber>{{ $booking->ice_phone }}</ClientNumber>
 					</TelHome>
 				</HomeStay>
 				<Contact>
@@ -83,7 +91,7 @@
 			<PaxAssignments>
 @if(!is_null($flight))
 				<FlightAssignment>
-					<FlightID>{{ $booking->code }}_FLGHT</FlightID>
+					<FlightID>{{ $booking->code }}_FLIGHT</FlightID>
 					<DateDepart>{{ cpdate($flight->departure_from_date)->format('Y-m-d') }}</DateDepart>
 					<DateArrive>{{ cpdate($flight->homecoming_till_date)->format('Y-m-d') }}</DateArrive>
 @foreach ($booking->transports as $transport)
@@ -92,25 +100,37 @@
 				</FlightAssignment>
 @endif
 				<AccommodationAssignment>
-					<AccommodationID>{{ $chosen_hotel->uuid }}</AccommodationID>
+					<AccommodationID>{{ $booking->code }}_ACCO</AccommodationID>
 					<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 					<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 					<RoomAssignment>
 @foreach ($booking->hotel_rooms as $room)
-						<RoomID>{{ $room->id }}</RoomID>
-						<Quantity>1</Quantity>
-						<BoardAssignment>
-							<BoardType />
+						<Room>
+							<RoomID>{{ $room->id }}</RoomID>
+							<Quantity>1</Quantity>
+							<BoardAssignment>
+								<BoardType />
+@foreach($room->travelers as $t)
+								<PaxID>{{ $t->uuid }}</PaxID>
+@endforeach
+							</BoardAssignment>
 @foreach($room->travelers as $t)
 							<PaxID>{{ $t->uuid }}</PaxID>
 @endforeach
-						</BoardAssignment>
-@foreach($room->travelers as $t)
-						<PaxID>{{ $t->uuid }}</PaxID>
-@endforeach
+						</Room>
 @endforeach
 					</RoomAssignment>
 				</AccommodationAssignment>
+@if(count($booking->bibs) >= 1)
+@foreach($booking->bibs as $bib)
+				<TransferAssignment>
+					<TransferID>{{ $booking->code }}_BIBS_{{ $bib->id }}</TransferID>
+					<DateInBound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateInBound>
+					<DateOutBound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutBound>
+					<PaxId>{{ $bib->traveler->uuid }}</PaxId>
+				</TransferAssignment>
+@endforeach
+@endif
 @if(!is_null($flight))
 				<TransferAssignment>
 					<TransferID>{{ $booking->code }}_TRNS</TransferID>
@@ -149,8 +169,8 @@
 			<Segments>
 @if(!is_null($flight))
 				<Flights>
-					<Flight>
-						<Provider>{{ $booking->uuid }}_FLIGHT</Provider>
+					<Flight SegmentCount="1" ID="{{ $booking->code }}_FLIGHT">
+						<Provider>{{ $booking->code }}_FLIGHT</Provider>
 						<ProviderName>{{ $flight->basSupplier->brand }}</ProviderName>
 						<Type>Return</Type>
 						<FlightTo>
@@ -200,8 +220,8 @@
 				</Flights>
 @endif
 				<Accommodations>
-					<Accommodation SegmentCount="1" ID="{{ $chosen_hotel->uuid }}" WaverunnerID="" Label="">
-						<Provider>{{ $chosen_hotel->uuid }}</Provider>
+					<Accommodation SegmentCount="1" ID="{{ $booking->code }}_ACCO" WaverunnerID="" Label="">
+						<Provider>{{ $booking->hotel_rooms->first()->hotel->basSupplier->code }}</Provider>
 						<ProviderName>{{ $chosen_hotel->name }}</ProviderName>
 						<Dates Arrive="{{ $booking->departure_date }}" Depart="{{ $booking->homecoming_date }}" />
 						<AccommodationType ID="1" Code="HOT">Hotel</AccommodationType>
@@ -279,8 +299,24 @@
 						<ExtendedInformation />
 					</Accommodation>
 				</Accommodations>
-@if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 				<Transfers>
+@if(count($booking->bibs) >= 1)
+@foreach ($booking->bibs as $bib)
+					<Transfer ID="{{ $booking->code }}_BIBS_{{ $bib->id }}">
+						<Provider>{{ $bib->arrangement->basSupplier->code }}</Provider>
+						<ProviderName>{{ $bib->arrangement->basSupplier->brand }}</ProviderName>
+						<SearchType>Return</SearchType>
+						<Description>Startbewijs voor {{ $bib->arrangement->basSupplier->code }}</Description>
+						<DateTimeInbound Date="{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}" Time="{{ cpdate($bib->arrangement->event_time)->format('Hi') }}" />
+						<DateTimeOutbound Date="{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}" Time="{{ cpdate($bib->arrangement->event_time)->format('Hi') }}" />
+						<Name>{{ $bib->arrangement->basSupplier->code }}</Name>
+						<PriceInfo>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $bib->arrangement->price*100 }}">{{ $bib->arrangement->price*100 }}</Price>
+						</PriceInfo>
+					</Transfer>	
+@endforeach
+@endif
+@if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 					<Transfer ID="{{ $booking->code }}_TRNS">
 						<Provider>{{ $booking->code }}_TRNS</Provider>
 						<ProviderName />
@@ -296,15 +332,15 @@
 							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $flight->transfer_price*100 }}">{{ $flight->transfer_price*100 }}</Price>
 						</PriceInfo>
 					</Transfer>
-				</Transfers>
 @endif
+				</Transfers>
 			</Segments>
 			<AdditionalProducts />
 			<PricesResponse>
 @if(!is_null($flight))
 				<Flights>
-					<Flight ID="{{ $booking->uuid }}_FLIGHT">
-						<Provider>{{ $booking->uuid }}_FLIGHT</Provider>
+					<Flight ID="{{ $booking->code }}_FLIGHT">
+						<Provider>{{ $booking->code }}_FLIGHT</Provider>
 						<Type>Return</Type>
 						<DateDepart>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateDepart>
 						<DateArrive>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateArrive>
@@ -315,14 +351,14 @@
 								<PriceCode>001</PriceCode>
 								<Price Currency="EUR" PricePer="PA">{{ ($flight->price / 2)*100 }}</Price>
 								<SegmentType>Outbound</SegmentType>
-								<Quantity>1</Quantity>
+								<Quantity>{{ $booking->traveler_count }}</Quantity>
 							</PriceDetails>
 							<PriceDetails>
 								<PriceDescription>{{ $flight->foreign_haven }} - {{ $flight->base_haven }}</PriceDescription>
 								<PriceCode>001</PriceCode>
 								<Price Currency="EUR" PricePer="PA">{{ ($flight->price / 2)*100 }}</Price>
 								<SegmentType>Inbound</SegmentType>
-								<Quantity>1</Quantity>
+								<Quantity>{{ $booking->traveler_count }}</Quantity>
 							</PriceDetails>
 						</PriceInfo>
 						<Message>
@@ -334,8 +370,8 @@
 				</Flights>
 @endif
 				<Accommodations>
-					<Accommodation ID="{{ $chosen_hotel->uuid }}">
-						<Provider>{{ $chosen_hotel->uuid }}</Provider>
+					<Accommodation ID="{{ $booking->code }}_ACCO">
+						<Provider>{{ $booking->hotel_rooms->first()->hotel->basSupplier->code }}</Provider>
 						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 						<PriceInfo>
@@ -351,10 +387,30 @@
 						</PriceInfo>
 					</Accommodation>
 				</Accommodations>
-@if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
+
 				<Transfers>
+@if(count($booking->bibs) >= 1)
+@foreach ($booking->bibs as $bib)
+					<Transfer ID="{{ $booking->code }}_BIBS_{{ $bib->id }}" Type="et">
+						<Provider>{{ $bib->arrangement->basSupplier->code }}</Provider>
+						<DateInbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateInbound>
+						<DateOutbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutbound>
+						<Description>Startbewijs voor {{ $bib->arrangement->basSupplier->code }}</Description>
+						<PriceInfo>
+							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $bib->arrangement->price*100 }}">{{ $bib->arrangement->price*100 }}</Price>
+							<PriceDetails>
+								<PriceDescription />
+								<PriceCode>1</PriceCode>
+								<Price Currency="EUR" PricePer="TP">{{ $bib->arrangement->price*100 }}</Price>
+								<Quantity>1</Quantity>
+							</PriceDetails>
+						</PriceInfo>
+					</Transfer>
+@endforeach
+@endif
+@if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 					<Transfer ID="{{ $booking->code }}_TRNS">
-						<Provider>3001</Provider>
+						<Provider>{{ $booking->code }}_TRNS</Provider>
 						<DateInbound>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateInbound>
 						<DateOutbound>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateOutbound>
 						<PriceInfo>
@@ -367,17 +423,27 @@
 							</PriceDetails>
 						</PriceInfo>
 					</Transfer>
-				</Transfers>
 @endif
+				</Transfers>
+				<Global>
+					<PriceInfo>
+						<PriceDetails>
+							<PriceDescription>SGR Fee</PriceDescription>
+							<PriceCode>608</PriceCode>
+							<Price Currency="EUR" PricePer="PA">{{ ($booking->traveler_count*5)*100 }}</Price>
+							<Quantity>1</Quantity>
+						</PriceDetails>
+					</PriceInfo>
+				</Global>
 			</PricesResponse>
 			<BookResponse>
 @if(!is_null($flight))				
 				<Flights>
-					<Flight ID="{{ $booking->uuid }}_FLIGHT">
+					<Flight ID="{{ $booking->code }}_FLIGHT">
 						<DateDepart>{{ cpdate($flight->departure_date)->format('Y-m-d') }}</DateDepart>
 						<DateArrive>{{ cpdate($flight->homecoming_date)->format('Y-m-d') }}</DateArrive>
 						<BookData>
-							<BookID>{{ $booking->uuid }}_FLIGHT</BookID>
+							<BookID>{{ $booking->code }}_FLIGHT</BookID>
 							<Date>{{ $booking->updated_at->format("Y-m-d") }}</Date>
 							<Time>{{ $booking->updated_at->format("H:i:s") }}</Time>
 							<Status>
@@ -389,14 +455,14 @@
 				</Flights>
 @endif
 				<Accommodations>
-					<Accommodation ID="{{ $chosen_hotel->uuid }}">
+					<Accommodation ID="{{ $booking->code }}_ACCO">
 						<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 						<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
 						<BookData>
-							<BookID>{{ $chosen_hotel->uuid }}</BookID>
-							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
+							<BookID>{{ $booking->code }}_ACCO</BookID>
+							<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
 							<Time>00:00:00</Time>
-							<OptionDate>{{ $booking->created_at->format('Y-m-d') }}</OptionDate>
+							<OptionDate>{{ cpdate($booking->created_at)->format('Y-m-d') }}</OptionDate>
 							<Status>
 								<StatusID>1</StatusID>
 								<Description>OK</Description>
@@ -405,28 +471,46 @@
 						</BookData>
 					</Accommodation>
 				</Accommodations>
-@if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
 				<Transfers>
-					<Transfer ID="{{ $booking->code }}_TRNS">
-						<Provider>1</Provider>
-						<DateInbound>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateInbound>
-						<DateOutbound>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateOutbound>
+@if(count($booking->bibs) >= 1)
+@foreach ($booking->bibs as $bib)
+					<Transfer ID="{{ $booking->code }}_BIBS_{{ $bib->id }}">
+						<Provider>{{ $bib->arrangement->basSupplier->code }}</Provider>
+						<DateInbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateInbound>
+						<DateOutbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutbound>
 						<BookData>
-							<BookID>{{ $booking->code }}_TRNS</BookID>
-							<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-							<Time>{{ $booking->created_at->format('H:i') }}</Time>
+							<BookID>{{ $booking->code }}_BIBS_{{ $bib->id }}</BookID>
+							<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+							<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 							<Status>
 								<StatusID>1</StatusID>
 								<Description>OK</Description>
 							</Status>
 						</BookData>
 					</Transfer>
-				</Transfers>
+@endforeach
 @endif
+@if(!is_null($flight) && ($flight->transfer_included || ($flight->transfer_optional && $flight->want_transfer)))
+					<Transfer ID="{{ $booking->code }}_TRNS">
+						<Provider>{{ $booking->code }}_TRNS</Provider>
+						<DateInbound>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateInbound>
+						<DateOutbound>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateOutbound>
+						<BookData>
+							<BookID>{{ $booking->code }}_TRNS</BookID>
+							<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+							<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
+							<Status>
+								<StatusID>1</StatusID>
+								<Description>OK</Description>
+							</Status>
+						</BookData>
+					</Transfer>
+@endif
+				</Transfers>
 				<BookData>
 					<BookID>{{ $booking->code }}</BookID>
-					<Date>{{ $booking->created_at->format('Y-m-d') }}</Date>
-					<Time>{{ $booking->created_at->format('H:i') }}</Time>
+					<Date>{{ cpdate($booking->created_at)->format('Y-m-d') }}</Date>
+					<Time>{{ cpdate($booking->created_at)->format('H:i') }}</Time>
 					<Status>
 						<StatusID>1</StatusID>
 						<Description>OK</Description>
@@ -449,6 +533,10 @@
 					<Price>250</Price>
 				</PriceInfo>
 @endif
+				<PriceInfo Type="SGR">
+					<Description>SGR FEE</Description>
+					<Price>{{ ($booking->traveler_count*5)*100 }}</Price>
+				</PriceInfo>
 				<Contact>
 					<PaxID></PaxID>
 					<Initials>{{ ucfirst(substr($booking->first_name, 0, 1)) }}</Initials>
