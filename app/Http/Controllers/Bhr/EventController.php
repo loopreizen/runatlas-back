@@ -13,7 +13,8 @@ class EventController extends Controller
 
     public function index($wp)
     {
-        return "Event - index";
+        $events = Event::all();
+        return view('bhr.events.index', compact('wp', 'events'));
     }
 
     public function show($wp, Event $event)
