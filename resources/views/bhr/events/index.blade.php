@@ -16,7 +16,7 @@
 
         @if($events->count() <= 0)
             <tr>
-                <td colspan="5" class="text-center">NO EVENTS FOUND.. CLICK THE NEW BUTTON IN THE TOP RIGHT CORNER</td>
+                <td colspan="5" class="text-center"><a href="{{ route('bhr-events-create', [$wp->uuid]) }}" class="text primary">NO EVENTS FOUND.. CLICK TO CREATE THE FIRST EVENT</a></td>
             </tr>
         @else
             @foreach ($events as $event)
