@@ -74,7 +74,7 @@ class EventController extends Controller
 
     public function store($wp, Request $request)
     {
-        $event =  new Event();
+        $event = new Event();
 
         $event->webprofile_uuid = $wp->uuid;
         $event->destination_uuid = $request->destination_uuid;
@@ -90,6 +90,7 @@ class EventController extends Controller
         $event->cancelled = checkbox($request->cancelled);
         $event->on_request = checkbox($request->on_request);
         $event->spotlight = checkbox($request->spotlight);
+        $event->pre_sign_up = checkbox($request->pre_sign_up);
         $event->airtrade_api_active = checkbox($request->airtrade_api_active);
         $event->shirt_excluded = checkbox($request->shirt_excluded);
         
@@ -179,6 +180,7 @@ class EventController extends Controller
         $event->cancelled = checkbox($request->cancelled);
         $event->on_request = checkbox($request->on_request);
         $event->spotlight = checkbox($request->spotlight);
+        $event->pre_sign_up = checkbox($request->pre_sign_up);
         $event->airtrade_api_active = checkbox($request->airtrade_api_active);
         $event->shirt_excluded = checkbox($request->shirt_excluded);
 

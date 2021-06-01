@@ -49,20 +49,18 @@
         <fieldset class="fieldset">
             <div class="grid-x grid-padding-x">
                 <div class="cell large-8">
-                    {{-- <div class="grid-x grid-padding-x">
+                    <div class="grid-x grid-padding-x">
                         <div class="cell auto">
                             <strong>Checks</strong><br>
-                            <span class="label {{ $arrangement->isInConcept() ?: "secondary" }}">In Concept</span>
-                            <span class="label {{ $arrangement->isOnline() ?: "secondary" }}">Online</span> <br />
-                            <span class="label {{ $arrangement->isSoldOut() ?: "secondary" }}">Sold Out</span>
-                            <span class="label {{ $arrangement->isCancelled() ?: "secondary" }}">Cancelled</span>
-                            <span class="label {{ $arrangement->isExpired() ? "warning" : "secondary" }}">Expired</span>
-                            <span class="label {{ $arrangement->isPreSignUp() ?: "secondary" }}">Pre Sign Up</span> <br />
-                            <span class="label {{ $arrangement->isBookable() ? "cta" : "secondary" }}">Bookable</span>
-                            <span class="label {{ $arrangement->inSpotlight() ?: "secondary" }}">In Spotlight</span>
-                            <span class="label {{ $arrangement->isLimited() ?: "secondary" }}">Limited</span>
+                            <span class="label {{ $event->isInConcept() ?: "secondary" }}">In Concept</span>
+                            <span class="label {{ $event->isOnline() ?: "secondary" }}">Online</span> <br />
+                            <span class="label {{ $event->isSoldOut() ?: "secondary" }}">Sold Out</span>
+                            <span class="label {{ $event->isCancelled() ?: "secondary" }}">Cancelled</span>
+                            <span class="label {{ $event->isPreSignUp() ?: "secondary" }}">Pre Sign Up</span> <br />
+                            <span class="label {{ $event->isBookable() ? "cta" : "secondary" }}">Bookable</span>
+                            <span class="label {{ $event->inSpotlight() ?: "secondary" }}">In Spotlight</span>
                         </div>
-                    </div> --}}
+                    </div>
 
                     <div class="grid-x grid-padding-x">
                         <div class="cell auto">

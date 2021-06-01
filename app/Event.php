@@ -76,4 +76,57 @@ class Event extends Model
     {
         return $this->geo_finish->address ?? null;
     }
+
+    /**
+     * Checks
+     */
+
+    public function isInConcept()
+    {
+        return $this->concept === 1;
+    }
+
+    public function isOnline()
+    {
+        return !$this->isInConcept() &&
+        $this->offline === 0;
+    }
+
+    public function isSoldOut()
+    {
+        return $this->isOnline() &&
+        $this->sold_out === 1;
+    }
+
+    public function isCancelled()
+    {
+        return $this->isOnline() &&
+        $this->cancelled === 1;
+    }
+
+    public function isSellable()
+    {
+        return $this->isOnline() &&
+        !$this->isSoldOut() &&
+        !$this->isCancelled();
+    }
+
+    public function isPreSignUp()
+    {
+        return $this->isOnline() &&
+        $this->pre_sign_up === 1;
+    }
+
+    public function isBookable()
+    {
+        return $this->isSellable() &&
+        !$this->isExpired() &&
+        !$this->isPreSignUp();
+    }
+
+    public function inSpotlight()
+    {
+        return $this->isBookable() &&
+        $this->spotlight === 1;
+    }
 }
