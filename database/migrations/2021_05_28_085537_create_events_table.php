@@ -48,7 +48,7 @@ class CreateEventsTable extends Migration
             $table->string('image_square')->nullable();
             $table->string('image_spotlight')->nullable();
             $table->string('image_coursemap')->nullable();
-            $table->string('image_evelationmap')->nullable();
+            $table->string('image_elevationmap')->nullable();
 
             $table->softDeletesTz();
             $table->timestamps();

@@ -24,7 +24,7 @@ class EventController extends Controller
 
     public function show($wp, Event $event)
     {
-
+        return view('bhr.events.show', compact('wp', 'event'));
     }
 
     public function create($wp, $d = null)
@@ -76,7 +76,7 @@ class EventController extends Controller
     {
         $event =  new Event();
 
-        $event->webprofile = $wp->uuid;
+        $event->webprofile_uuid = $wp->uuid;
         $event->destination_uuid = $request->destination_uuid;
 
         $event->name = $request->name;
@@ -101,16 +101,16 @@ class EventController extends Controller
         $event->weather = $request->weather;
         $event->event_memory = $request->event_memory;
 
-        $event->geo_start = $this->formatGeo($request->geo_start);
-        $event->geo_finish = $this->formatGeo($request->geo_finish);
-        $event->geo_expo = $this->formatGeo($request->geo_expo);
+        $event->geo_expo = $this->formatGeo($request->expo_address);
+        $event->geo_start = $this->formatGeo($request->start_address);
+        $event->geo_finish = $this->formatGeo($request->finish_address);
 
         $event->slides = $request->slides;
         $event->image_header = $request->image_header;
         $event->image_square = $request->image_square;
         $event->image_spotlight = $request->image_spotlight;
         $event->image_coursemap = $request->image_coursemap;
-        $event->image_evelationmap  = $request->image_evelationmap;
+        $event->image_elevationmap  = $request->image_elevationmap;
 
         $event->save();
 
@@ -161,7 +161,7 @@ class EventController extends Controller
             $slides[$slide->path] = $slide->name;
         }
 
-        return view('bhr.events.form', compact('wp', 'd', 'des_selection', 'headers', 'squares', 'cards', 'maps', 'slides', 'bas_suppliers'));
+        return view('bhr.events.form', compact('wp', 'd', 'event', 'des_selection', 'headers', 'squares', 'cards', 'maps', 'slides', 'bas_suppliers'));
     }
 
     public function update($wp, Request $request, Event $event)
@@ -190,16 +190,16 @@ class EventController extends Controller
         $event->weather = $request->weather;
         $event->event_memory = $request->event_memory;
 
-        $event->geo_start = $this->formatGeo($request->geo_start);
-        $event->geo_finish = $this->formatGeo($request->geo_finish);
-        $event->geo_expo = $this->formatGeo($request->geo_expo);
+        $event->geo_expo = $this->formatGeo($request->expo_address);
+        $event->geo_start = $this->formatGeo($request->start_address);
+        $event->geo_finish = $this->formatGeo($request->finish_address);
 
         $event->slides = $request->slides;
         $event->image_header = $request->image_header;
         $event->image_square = $request->image_square;
         $event->image_spotlight = $request->image_spotlight;
         $event->image_coursemap = $request->image_coursemap;
-        $event->image_evelationmap  = $request->image_evelationmap;
+        $event->image_elevationmap  = $request->image_elevationmap;
 
         $event->save();
 

@@ -118,11 +118,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 
 		# Event section
 		Route::prefix('events')->name('events-')->group(function($wp){
-			Route::get('/', "EventController@index")->name('index');
+			Route::get('/', "EventController@index")->name('home');
 			Route::get('/create', "EventController@create")->name('create');
-			Route::get('/update/{event}', "EventController@edit")->name('edit');
+			Route::get('/edit/{event}', "EventController@edit")->name('edit');
 			Route::post('/create', "EventController@store")->name('store');
-			Route::put('/update/{event}', "EventController@update")->name('update');
+			Route::put('/edit/{event}', "EventController@update")->name('update');
 			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
 			Route::get('/{event}', "EventController@show")->name('show');
 		});

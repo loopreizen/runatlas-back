@@ -21,7 +21,7 @@
         @else
             @foreach ($events as $event)
                 <tr>
-                    <td>{{ $event->name }}</td>
+                    <td onclick="window.location.href='{{ route('bhr-events-show', [$wp->uuid, $event->id]) }}'">{{ $event->name }}</td>
                     <td>1</td>
                     <td>2</td>
                     <td>3</td>
