@@ -28,6 +28,7 @@ class CreateEventsTable extends Migration
             $table->boolean('cancelled')->default(false);
             $table->boolean('on_request')->default(false);
             $table->boolean('spotlight')->default(false);
+            $table->boolean('pre_sign_up')->default(false);
             $table->boolean('airtrade_api_active')->default(false);
             $table->boolean('shirt_excluded')->default(false);
 

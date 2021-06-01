@@ -43,6 +43,7 @@
 								<ul class="menu vertical">
 									<li>{!! Form::zfCheckbox('spotlight', 'spotlight') !!}</li>
 									<li>{!! Form::zfCheckbox('airtrade_api_active', 'Airtrade API active?') !!}</li>
+									<li>{!! Form::zfCheckbox('pre_sign_up', 'Pre Sign up') !!}</li>
 								</ul>
 							</div>
 						</div>
@@ -138,7 +139,6 @@
 						{!! Form::select('image_elevationmap', $maps, $event->image_elevationmap ?? null, ['class' => 'select2']) !!}
 						</label>
 					</div>
-
 				</div>
 
 				<div class="grid-x grid-padding-x grid-padding-y">
