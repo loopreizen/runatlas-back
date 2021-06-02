@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers\Bhr;
 
-use App\Event;
+use App\Models\Event;
 use App\Media;
-use App\Distance;
 use App\BasSupplier;
 use App\Destination;
 use Illuminate\Support\Str;

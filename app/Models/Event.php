@@ -1,7 +1,8 @@
 <?php
 
-namespace App;
+namespace App\Models;
 
+use App\Model;
 use Collective\Html\Eloquent\FormAccessible;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -28,17 +29,17 @@ class Event extends Model
 
     public function allotment_hotels()
     {
-        return $this->hasMany('App\AllotmentHotel');
+        return $this->hasMany('App\Hotel')->using('App\Models\AllotmentHotel');
     }
 
     public function allotment_flight_plans()
     {
-        return $this->hasMany('App\AllotmentFlightPlan');
+        return $this->hasMany('App\Models\FlightPlan')->using('App\Models\AllotmentFlightPlan');
     }
 
     public function allotment_bibs()
     {
-        return $this->hasMany('App\AllotmentBib');
+        return $this->hasMany('App\Models\Bibs')->using('App\AllotmentBib');
     }
 
     public function destination()
