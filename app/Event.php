@@ -31,9 +31,9 @@ class Event extends Model
         return $this->hasMany('App\AllotmentHotel');
     }
 
-    public function allotment_flights()
+    public function allotment_flight_plans()
     {
-        return $this->hasMany('App\AllotmentFlight');
+        return $this->hasMany('App\AllotmentFlightPlan');
     }
 
     public function allotment_bibs()
