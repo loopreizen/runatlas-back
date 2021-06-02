@@ -1,0 +1,63 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateFlightPlansTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('flight_plans', function (Blueprint $table) {
+            $table->id();
+            $table->string('bas_supplier')->nullable();
+            
+            $table->boolean('concept')->default(0);
+            $table->boolean('transfer_included')->default(0);
+            $table->boolean('transfer_optional')->default(0);
+            
+            $table->string('start_port')->nullable();
+            $table->string('end_port')->nullable();
+            $table->text('extras')->nullable();
+
+            $table->softDeletesTz();
+            $table->timestamps();
+        });
+
+        Schema::create('flights', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('flight_plan_id');
+
+            $table->string('flight_number');
+            $table->string('bas_supplier');
+            $table->string('organizer')->nullable();
+            $table->string('base_port');
+            $table->string('foreign_port');
+
+            $table->dateTime('departure');
+            $table->dateTime('arrival');
+
+            $table->softDeletesTz();
+            $table->timestamps();
+
+            $table->foreign('flight_plan_id')->references('id')->on('flight_plans')->onDelete('cascade');
+        });
+
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('flight_plans');
+        Schema::dropIfExists('filghts');
+    }
+}
