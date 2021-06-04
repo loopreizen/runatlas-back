@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateFlightPlansTable extends Migration
 {
@@ -15,6 +16,7 @@ class CreateFlightPlansTable extends Migration
     {
         Schema::create('flight_plans', function (Blueprint $table) {
             $table->id();
+            $table->string('plan_code')->unique();
             $table->string('bas_supplier')->nullable();
             
             $table->boolean('concept')->default(0);
@@ -23,6 +25,7 @@ class CreateFlightPlansTable extends Migration
             
             $table->string('start_port')->nullable();
             $table->string('end_port')->nullable();
+            $table->dateTime('departure')->nullable();
             $table->text('extras')->nullable();
 
             $table->softDeletesTz();
@@ -57,7 +60,9 @@ class CreateFlightPlansTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();      
         Schema::dropIfExists('flight_plans');
         Schema::dropIfExists('filghts');
+        Schema::enableForeignKeyConstraints();
     }
 }

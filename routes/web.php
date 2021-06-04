@@ -125,6 +125,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::put('/edit/{event}', "EventController@update")->name('update');
 			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
 			Route::get('/{event}', "EventController@show")->name('show');
+
+			Route::prefix('flight-plans')->name('flight-plans-')->group(function()
+			{
+				Route::get('/flight-plans', 'FlightPlanController@index')->name('home');
+			});
 		});
 
 		# Arrangement Section

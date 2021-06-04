@@ -147,18 +147,6 @@
 	  description.value = description_quill.root.innerHTML;
 	};
 
-    var quill = new Quill('#editor', {
-        theme: 'snow',
-        modules: {
-            toolbar: {
-                container: toolbarOpts,
-                handlers: {
-                    image: imageHandler
-                }
-            }
-        },
-    });
-
     function imageHandler() {
         var range = this.quill.getSelection();
         var value = prompt('What is the image URL');
