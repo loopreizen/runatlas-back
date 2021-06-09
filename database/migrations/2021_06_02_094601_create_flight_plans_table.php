@@ -62,7 +62,7 @@ class CreateFlightPlansTable extends Migration
     {
         Schema::disableForeignKeyConstraints();      
         Schema::dropIfExists('flight_plans');
-        Schema::dropIfExists('filghts');
+        Schema::dropIfExists('flights');
         Schema::enableForeignKeyConstraints();
     }
 }

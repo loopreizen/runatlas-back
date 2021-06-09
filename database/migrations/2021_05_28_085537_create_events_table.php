@@ -32,6 +32,9 @@ class CreateEventsTable extends Migration
             $table->boolean('airtrade_api_active')->default(false);
             $table->boolean('shirt_excluded')->default(false);
 
+            $table->date('due_date')->nullable();
+            $table->time('start_time')->nullable();
+
             $table->longText('description')->nullable();
             $table->text('pasta')->nullable();
             $table->text('expo')->nullable();

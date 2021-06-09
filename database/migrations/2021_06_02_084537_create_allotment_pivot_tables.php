@@ -20,9 +20,25 @@ class CreateAllotmentPivotTables extends Migration
             $table->uuid('hotel_uuid');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
+            $table->dateTime('from');
+            $table->dateTime('till');
             $table->double('price')->nullable();
             $table->double('single_room_fee')->nullable();
             $table->double('profit')->nullable();
+            $table->boolean('sold_out')->default(false);
+            $table->boolean('limited')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('allotment_event', function(Blueprint $table)
+        {
+            $table->id();
+            $table->integer('event_id');
+            $table->integer('distance_id');
+            $table->integer('total');
+            $table->integer('booked')->nullable()->default(0);
+            $table->date('event_date');
+            $table->string('edition')->nullable();
             $table->boolean('sold_out')->default(false);
             $table->boolean('limited')->default(false);
             $table->timestamps();
@@ -42,17 +58,28 @@ class CreateAllotmentPivotTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('allotment_bib', function(Blueprint $table)
+        Schema::create('arrangement_allotment_hotel', function (Blueprint $table)
         {
             $table->id();
-            $table->integer('event_id');
-            $table->integer('bib_id');
-            $table->integer('total');
-            $table->integer('booked')->nullable()->default(0);
-            $table->boolean('sold_out')->default(false);
-            $table->boolean('limited')->default(false);
+            $table->unsignedBigInteger('arrangement_id');
+            $table->unsignedBigInteger('allotment_hotel_id');
             $table->timestamps();
         });
+
+        Schema::create('arrangement_allotment_event', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('arrangement_id');
+            $table->unsignedBigInteger('allotment_event_id');
+            $table->timestamps();
+        });
+
+        Schema::create('arrangement_allotment_flight_plan', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('arrangement_id');
+            $table->unsignedBigInteger('allotment_flight_plan_id');
+            $table->timestamps();
+        });
+        
     }
 
     /**
@@ -63,7 +90,10 @@ class CreateAllotmentPivotTables extends Migration
     public function down()
     {
         Schema::dropIfExists('allotment_hotel');
+        Schema::dropIfExists('allotment_event');
         Schema::dropIfExists('allotment_flight_plan');
-        Schema::dropIfExists('allotment_bib');
+        Schema::dropIfExists('arrangement_allotment_hotel');
+        Schema::dropIfExists('arrangement_allotment_event');
+        Schema::dropIfExists('arrangement_allotment_flight_plan');
     }
 }
