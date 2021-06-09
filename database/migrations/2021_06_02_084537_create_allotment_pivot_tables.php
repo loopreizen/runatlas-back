@@ -16,7 +16,6 @@ class CreateAllotmentPivotTables extends Migration
         Schema::create('allotment_hotel', function (Blueprint $table) 
         {
             $table->id();
-            $table->integer('event_id');
             $table->uuid('hotel_uuid');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
@@ -33,11 +32,13 @@ class CreateAllotmentPivotTables extends Migration
         Schema::create('allotment_event', function(Blueprint $table)
         {
             $table->id();
-            $table->integer('event_id');
-            $table->integer('distance_id');
+            $table->unsignedBigInteger('event_id');
+            $table->uuid('distance_uuid');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
             $table->date('event_date');
+            $table->double('price')->nullable();
+            $table->double('profit')->nullable();
             $table->string('edition')->nullable();
             $table->boolean('sold_out')->default(false);
             $table->boolean('limited')->default(false);
@@ -47,8 +48,7 @@ class CreateAllotmentPivotTables extends Migration
         Schema::create('allotment_flight_plan', function (Blueprint $table) 
         {
             $table->id();
-            $table->integer('event_id');
-            $table->integer('flight_plan_id');
+            $table->unsignedBigInteger('flight_plan_id');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
             $table->double('price')->nullable();
@@ -92,6 +92,7 @@ class CreateAllotmentPivotTables extends Migration
         Schema::dropIfExists('allotment_hotel');
         Schema::dropIfExists('allotment_event');
         Schema::dropIfExists('allotment_flight_plan');
+
         Schema::dropIfExists('arrangement_allotment_hotel');
         Schema::dropIfExists('arrangement_allotment_event');
         Schema::dropIfExists('arrangement_allotment_flight_plan');

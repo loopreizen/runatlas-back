@@ -124,6 +124,8 @@
             </div>
         </div>
 	</div>
-
+    <div class="cell large-4">
+        <h4 class="type-sidelines soft"><span>{{ ucfirst(__('allotment')) }}</span></h4>
+    </div>
 </div>
 @endsection
