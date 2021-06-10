@@ -92,9 +92,9 @@ class CreateAllotmentPivotTables extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('allotment_hotel');
-        Schema::dropIfExists('allotment_event');
-        Schema::dropIfExists('allotment_flight_plan');
+        Schema::dropIfExists('allotment_hotel_rooms');
+        Schema::dropIfExists('allotment_events');
+        Schema::dropIfExists('allotment_flight_plans');
 
         Schema::dropIfExists('arrangement_allotment_hotel');
         Schema::dropIfExists('arrangement_allotment_event');
