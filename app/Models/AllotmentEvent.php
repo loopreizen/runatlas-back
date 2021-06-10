@@ -13,4 +13,9 @@ class AllotmentEvent extends Model
     {
         return $this->belongsTo('App\Models\Event');
     }
+
+    public function distance()
+    {
+        return $this->belongsTo('App\Distance');
+    }
 }

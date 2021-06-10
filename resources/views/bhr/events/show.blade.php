@@ -125,7 +125,74 @@
         </div>
 	</div>
     <div class="cell large-4">
-        <h4 class="type-sidelines soft"><span>{{ ucfirst(__('allotment')) }}</span></h4>
+        <h4 class="type-sidelines soft"><span>{{ ucfirst(__('allotments')) }}</span></h4>
+
+        <div class="grid-x grid-padding-x" style="margin-bottom: 35px;">
+            <div class="cell auto">
+                @bhrtable
+                    @slot('thead')
+                        <th>Distance</th>
+                        <th>Total</th>
+                        <th>Booked</th>
+                        <th>Price p.u.</th>
+                        <th><a href="{{ route('bhr-events-event_allotments-add', [$wp->uuid, $event->id]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('new')) }}</a></th>
+                    @endslot
+
+                    @if($event->allotment_events->count() <= 0)
+                        <tr>
+                            <td colspan="5" class="text-center"><a href="{{ route('bhr-events-event_allotments-add',[$wp->uuid, $event->id]) }}" class="text primary">NO ALLOTMENT FOR EVENT FOUND</a></td>
+                        </tr>
+                    @else
+                        @foreach ($event->allotment_events as $e_allotment)
+                            <tr>
+                                <td>{{ $e_allotment->distance->name }}</td>
+                                <td>{{ $e_allotment->total }}</td>
+                                <td>{{ $e_allotment->booked }}</td>
+                                <td>&euro; {{ $e_allotment->price }}</td>
+                                <td>
+                                    <a class="button clear warning" href="{{ route('bhr-events-event_allotments-edit', [$wp->uuid, $event->id, $e_allotment->id]) }}">@icon('b-pencil')</a>
+                                    <a class="button clear alert" href="{{ route('bhr-events-event_allotments-remove', [$wp->uuid, $event->id, $e_allotment->id]) }}">@icon('b-bin')</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
+                @endbhrtable
+            </div>
+        </div>
+
+        <h4 class="type-sidelines soft"><span>{{ ucfirst(__('hotels')) }}</span></h4>
+        <div class="grid-x grid-padding-x" style="margin-bottom: 35px;">
+            <div class="cell auto">
+                @bhrtable
+                    @slot('thead')
+                        <th>Hotel</th>
+                        <th>Total</th>
+                        <th>Booked</th>
+                        <th>Price p.r.</th>
+                        <th><a href="{{ route('bhr-events-create', [$wp->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('new')) }}</a></th>
+                    @endslot
+
+                    @if($event->arrangements->count() <= 0)
+                        <tr>
+                            <td colspan="5" class="text-center"><a href="{{ route('bhr-events-event_allotments-add',[$wp->uuid, $event->id]) }}" class="text primary">NO ALLOTMENT FOR EVENT FOUND</a></td>
+                        </tr>
+                    @else
+                        @foreach ($event->arrangements as $arrangement)
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <a class="button clear warning" href="{{ route('bhr-events-event_allotments-edit', [$wp->uuid, $event->id, $e_allotment->id]) }}">@icon('b-pencil')</a>
+                                    <a class="button clear alert" href="{{ route('bhr-events-event_allotments-remove', [$wp->uuid, $event->id, $e_allotment->id]) }}">@icon('b-bin')</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    @endif
+                @endbhrtable
+            </div>
+        </div>
     </div>
 </div>
 @endsection

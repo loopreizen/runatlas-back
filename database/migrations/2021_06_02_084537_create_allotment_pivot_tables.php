@@ -13,10 +13,11 @@ class CreateAllotmentPivotTables extends Migration
      */
     public function up()
     {   
-        Schema::create('allotment_hotel', function (Blueprint $table) 
+        Schema::create('allotment_hotel_rooms', function (Blueprint $table) 
         {
             $table->id();
             $table->uuid('hotel_uuid');
+            $table->string('bas_supplier');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
             $table->dateTime('from');
@@ -29,11 +30,12 @@ class CreateAllotmentPivotTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('allotment_event', function(Blueprint $table)
+        Schema::create('allotment_events', function(Blueprint $table)
         {
             $table->id();
             $table->unsignedBigInteger('event_id');
             $table->uuid('distance_uuid');
+            $table->string('bas_supplier');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
             $table->date('event_date');
@@ -45,10 +47,11 @@ class CreateAllotmentPivotTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('allotment_flight_plan', function (Blueprint $table) 
+        Schema::create('allotment_flight_plans', function (Blueprint $table) 
         {
             $table->id();
             $table->unsignedBigInteger('flight_plan_id');
+            $table->string('bas_supplier');
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
             $table->double('price')->nullable();
@@ -58,11 +61,11 @@ class CreateAllotmentPivotTables extends Migration
             $table->timestamps();
         });
 
-        Schema::create('arrangement_allotment_hotel', function (Blueprint $table)
+        Schema::create('arrangement_allotment_hotel_room', function (Blueprint $table)
         {
             $table->id();
             $table->unsignedBigInteger('arrangement_id');
-            $table->unsignedBigInteger('allotment_hotel_id');
+            $table->unsignedBigInteger('allotment_hotel_room_id');
             $table->timestamps();
         });
 

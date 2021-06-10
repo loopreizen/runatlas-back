@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Model;
 
-class AllotmentHotel extends Model
+class AllotmentHotelRoom extends Model
 {
     public function hotel()
     {

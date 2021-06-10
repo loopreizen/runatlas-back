@@ -44,6 +44,28 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
 	});
 
+	Route::prefix('flight-plans')->name('flight-plans-')->group(function (){
+		Route::get('/', 'FlightPlanController@index')->name('home');
+		Route::get('/create', 'FlightPlanController@create')->name('create');
+		Route::get('/edit/{flight_plan_id}', 'FlightPlanController@edit')->name('edit');
+		Route::post('/create', 'FlightPlanController@store')->name('store');
+		Route::put('/edit/{flight_plan_id}', 'FlightPlanController@update')->name('update');
+		Route::get('/{flight_plan_id}', 'FlightPlanController@show')->name('show');
+		Route::delete('/destroy', 'FlightPlanController@destroy')->name('destroy');
+		Route::patch('/restore/{flight_plan_id}', 'FlightPlanController@restore')->name('restore');
+	});
+
+	Route::prefix('flights')->name('flights-')->group(function () {
+		Route::get('/', 'FlightController@index')->name('home');
+		Route::get('/create', 'FlightController@create')->name('create');
+		Route::get('/edit/{flight_id}', 'FlightController@edit')->name('edit');
+		Route::post('/create', 'FlightController@store')->name('store');
+		Route::put('/edit/{flight_id}', 'FlightController@update')->name('update');
+		Route::get('/{flight_id}', 'FlightController@show')->name('show');
+		Route::delete('/destroy', 'FlightController@destroy')->name('destroy');
+		Route::patch('/restore/{flight_id}', 'FlightController@restore')->name('restore');
+	});
+
 	# Routes that need a webprofile
 	Route::prefix('/webp/{wp}')->group(function($wp){
 
@@ -126,9 +148,12 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
 			Route::get('/{event}', "EventController@show")->name('show');
 
-			Route::prefix('flight-plans')->name('flight-plans-')->group(function()
-			{
-				Route::get('/flight-plans', 'FlightPlanController@index')->name('home');
+			Route::prefix('{event_id}/e_a')->name('event_allotments-')->group(function ($event_id) {
+				Route::get('/add', 'AllotmentEventController@create')->name('add');
+				Route::get('/edit/{event_allotment_id}', 'AllotmentEventController@edit')->name('edit');
+				Route::post('/store', 'AllotmentEventController@store')->name('store');
+				Route::put('/update/{event_allotment_id}', 'AllotmentEventController@update')->name('update');
+				Route::get('/remove/{event_allotment_id}', 'AllotmentEventController@remove')->name('remove');
 			});
 		});
 

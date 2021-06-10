@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Bhr;
 
+use App\Distance;
+use App\Models\Event;
 use Illuminate\Http\Request;
 use App\Models\AllotmentEvent;
 use App\Http\Controllers\Controller;
@@ -15,8 +17,8 @@ class AllotmentEventController extends Controller
      */
     public function index()
     {
-        $allotment_event = AllotmentEvent::all();
-        return view('bhr.allotments.events.index', compact('allotment_event'));
+        $event_allotments = AllotmentEvent::all();
+        return view('bhr.allotments.events.index', compact('event_allotments'));
     }
 
     /**
@@ -24,9 +26,15 @@ class AllotmentEventController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($wp, Event $event)
     {
-        return view('bhr.events.allotments.from');
+        $distances = Distance::where('webprofile_uuid', $wp->uuid)->where('concept', false)->orderBy('length', 'DESC')->get(['uuid','name']);
+
+        foreach ($distances as $dis) {
+            $dis_selection[$dis->uuid] = $dis->name;
+        }
+
+        return view('bhr.events.allotments.form', compact('wp', 'event', 'dis_selection'));
     }
 
     /**
@@ -35,23 +43,23 @@ class AllotmentEventController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store($wp, Event $event, Request $request)
     {
         $allotment = new AllotmentEvent();
 
-        $allotment->event_id = $request->event_id;
+        $allotment->event_id = $event->id;
         $allotment->distance_uuid = $request->distance_uuid;
         $allotment->total = $request->total;
-        $allotment->event_date = $request->event_date;
+        $allotment->event_date = cpdate($request->event_date)->format('Y-m-d');
         $allotment->price = $request->price;
         $allotment->profit = $request->profit;
         $allotment->edition = $request->edition;
-        $allotment->sold_out = $request->sold_out;
-        $allotment->limited = $request->limited;
+        $allotment->sold_out = checkbox($request->sold_out);
+        $allotment->limited = checkbox($request->limited);
 
         $allotment->save();
 
-        return redirect('bhr-events-home')->with('success', 'Allotment has been saved');
+        return redirect()->route('bhr-events-show', [$wp->uuid, $event->id])->with('success', 'Event allotment has been saved');
     }
 
     /**
@@ -60,7 +68,7 @@ class AllotmentEventController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(AllotmentEvent $id)
+    public function show(AllotmentEvent $event_allotment)
     {
         //
     }
@@ -71,9 +79,15 @@ class AllotmentEventController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(AllotmentEvent $id)
+    public function edit($wp, $event_id, AllotmentEvent $event_allotment)
     {
-        //
+        $distances = Distance::where('webprofile_uuid', $wp->uuid)->where('concept', false)->orderBy('length', 'DESC')->get(['uuid', 'name']);
+
+        foreach ($distances as $dis) {
+            $dis_selection[$dis->uuid] = $dis->name;
+        }
+
+        return view('bhr.events.allotments.form', compact('wp', 'event', 'dis_selection'));
     }
 
     /**
@@ -83,7 +97,7 @@ class AllotmentEventController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, AllotmentEvent $id)
+    public function update($wp, $event_id, Request $request, AllotmentEvent $event_allotment)
     {
         //
     }
@@ -94,7 +108,7 @@ class AllotmentEventController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(AllotmentEvent $id)
+    public function destroy($wp, $event_id, AllotmentEvent $event_allotment)
     {
         //
     }
@@ -105,7 +119,7 @@ class AllotmentEventController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function restore(AllotmentEvent $id)
+    public function restore($wp, $event_id, AllotmentEvent $event_allotment)
     {
         //
     }

@@ -9,12 +9,6 @@
 @endpush
 
 @section('main')
-	<div class="grid-x">
-		<div class="large-9 xlarge-6 cell">
-			<h3>Welkom bij RunAtlas</h3>
-			<h4 class="subheader">De nieuwe backoffice van Loopreizen</h4>
-		</div>
-	</div>
 
 	<div class="grid-x grid-padding-x grid-padding-y large-up-4">
 	@foreach ($webprofiles as $wp)
@@ -28,6 +22,7 @@
 							<li><a href="{{ route('bhr-airports-home', $wp->uuid) }}">@icon('b-map-aerial') <span class="app-dashboard-sidebar-text">Airports</span></a></li>
 							<li><a href="{{ route('bhr-distances-home', $wp->uuid) }}">@icon('b-ruler') <span class="app-dashboard-sidebar-text">Distances</span></a></li>
 							<li><a href="{{ route('bhr-arrangements-home', $wp->uuid) }}">@icon('b-passport') <span class="app-dashboard-sidebar-text">Arrangements</span></a></li>
+							<li><a href="{{ route('bhr-events-home', $wp->uuid) }}">@icon('b-mountains') <span class="app-dashboard-sidebar-text">Events</span></a></li>
 						</ul>
 					</li>
 				</ul>

@@ -27,19 +27,20 @@ class Event extends Model
         return $this->hasMany('App\Arrangement');
     }
 
-    public function allotment_hotels()
-    {
-        return $this->hasMany('App\Hotel')->using('App\Models\AllotmentHotel');
-    }
+    # These two don't belong here..
+    // public function allotment_hotel_rooms()
+    // {
+    //     return $this->hasMany('App\Models\AllotmentHotelRoom');
+    // }
 
-    public function allotment_flight_plans()
-    {
-        return $this->hasMany('App\Models\FlightPlan')->using('App\Models\AllotmentFlightPlan');
-    }
+    // public function allotment_flight_plans()
+    // {
+    //     return $this->hasMany('App\Models\AllotmentFlightPlan');
+    // }
 
-    public function allotment_bibs()
+    public function allotment_events()
     {
-        return $this->hasMany('App\Models\Bibs')->using('App\AllotmentBib');
+        return $this->hasMany('App\Models\AllotmentEvent');
     }
 
     public function destination()
