@@ -148,12 +148,13 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
 			Route::get('/{event}', "EventController@show")->name('show');
 
-			Route::prefix('{event_id}/e_a')->name('event_allotments-')->group(function ($event_id) {
+			Route::prefix('{event}/e_a')->name('event_allotments-')->group(function ($event) {
 				Route::get('/add', 'AllotmentEventController@create')->name('add');
-				Route::get('/edit/{event_allotment_id}', 'AllotmentEventController@edit')->name('edit');
+				Route::get('/edit/{event_allotment}', 'AllotmentEventController@edit')->name('edit');
 				Route::post('/store', 'AllotmentEventController@store')->name('store');
-				Route::put('/update/{event_allotment_id}', 'AllotmentEventController@update')->name('update');
-				Route::get('/remove/{event_allotment_id}', 'AllotmentEventController@remove')->name('remove');
+				Route::put('/update/{event_allotment}', 'AllotmentEventController@update')->name('update');
+				Route::delete('/remove', 'AllotmentEventController@remove')->name('remove');
+				Route::get('/restore/{event_allotment_id}', 'AllotmentEventController@restore')->name('restore');
 			});
 		});
 

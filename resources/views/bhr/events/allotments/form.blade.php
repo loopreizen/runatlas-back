@@ -1,12 +1,16 @@
 @extends('bhr.layouts.formview')
 
 @section('title')
-    {{ ucfirst(__('creating event allotment for :name', ['name' => $event->name])) }}
+    @isset($event_allotment)
+        {{ ucfirst(__('updating event allotment for :name', ['name' => $event->name])) }}
+    @else
+        {{ ucfirst(__('creating event allotment for :name', ['name' => $event->name])) }}
+    @endif
 @endsection
-
 
 @section('form')
 @isset($event_allotment)
+
 {!! Form::model($event_allotment, ['route' => ['bhr-events-event_allotments-update', $wp->uuid, $event->id, $event_allotment->id], 'method' => 'PUT']) !!}
 @else
 {!! Form::open(['route' => ['bhr-events-event_allotments-store', $wp->uuid, $event->id], 'method' => 'POST']) !!}
@@ -21,7 +25,10 @@
                 <div class="grid-x grid-padding-x">
                     <div class="cell auto">
                         {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
-                        {!! Form::select('distance_uuid', $dis_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
+                        {!! Form::select('distance_uuid', $dis_selection, $event_allotment->distance->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
+
+                        {!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+                        {!! Form::select('bas_supplier', $bas_suppliers, $event_allotment->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
 
                         {!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar', null) !!}
                         {!! Form::inputWithIcon('text', 'edition', 'Event Edition', true, 'b-calendar', null) !!}

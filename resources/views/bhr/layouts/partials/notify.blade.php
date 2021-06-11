@@ -8,6 +8,16 @@
 	</div>
 @endif
 
+@if (session('info_undo'))
+	<div class="flash-message callout alert-callout-subtle primary" id="fm-info" data-closable>
+		<h5><i class="fa fa-info-circle"></i> {{ __('yo') }}</h5>
+		{!! session('info_undo') !!}
+		<button class="close-button" aria-label="sluiten" type="button" data-close>
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+@endif
+
 @if (session('success'))
 	<div class="flash-message callout alert-callout-subtle success" id="fm-success" data-closable>
 		<h5><i class="fa fa-check-circle"></i> {{ __('success') }}</h5>
