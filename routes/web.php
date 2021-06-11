@@ -148,7 +148,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
 			Route::get('/{event}', "EventController@show")->name('show');
 
-			Route::prefix('{event}/e_a')->name('event_allotments-')->group(function ($event) {
+			Route::prefix('{event}/ea')->name('event_allotments-')->group(function ($event) {
 				Route::get('/add', 'AllotmentEventController@create')->name('add');
 				Route::get('/edit/{event_allotment}', 'AllotmentEventController@edit')->name('edit');
 				Route::post('/store', 'AllotmentEventController@store')->name('store');
@@ -226,6 +226,15 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::post('/store', 'HotelController@store')->name('store');
 			Route::delete('/destroy/{hotel}', 'HotelController@destroy')->name('destroy');
 			Route::get('/show/{hotel}', 'HotelController@show')->name('show');
+
+			Route::prefix('{hotel}/hra')->name('hotel_room_allotments-')->group(function ($event) {
+				Route::get('/add', 'AllotmentHotelRoomController@create')->name('add');
+				Route::get('/edit/{hotel_room_allotment}', 'AllotmentHotelRoomController@edit')->name('edit');
+				Route::post('/store', 'AllotmentHotelRoomController@store')->name('store');
+				Route::put('/update/{hotel_room_allotment}', 'AllotmentHotelRoomController@update')->name('update');
+				Route::delete('/remove', 'AllotmentHotelRoomController@remove')->name('remove');
+				Route::get('/restore/{hotel_room_allotment_id}', 'AllotmentHotelRoomController@restore')->name('restore');
+			});			
 		});
 	
 	});

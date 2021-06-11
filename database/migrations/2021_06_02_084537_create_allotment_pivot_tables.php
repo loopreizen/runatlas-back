@@ -20,6 +20,7 @@ class CreateAllotmentPivotTables extends Migration
             $table->string('bas_supplier')->nullable();
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
+            $table->string('type');
             $table->dateTime('from');
             $table->dateTime('till');
             $table->double('price')->nullable();

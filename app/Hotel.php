@@ -50,6 +50,11 @@ class Hotel extends Model implements Searchable
 		return $this->belongsToMany('App\Arrangement');
 	}
 
+	public function allotments()
+	{
+		return $this->hasMany('App\Models\AllotmentHotelRoom');
+	}
+
 	public function basSupplier()
 	{
 		return $this->belongsTo('App\BasSupplier', 'bas_supplier', 'code');
