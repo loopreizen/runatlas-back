@@ -80,7 +80,7 @@
         <div class="grid-x grid-padding-x">
             <div class="cell auto">
                 <fieldset class="fieldset">
-                    <h4>Arrangements</h4>
+                    <h4>Trips</h4>
                     @bhrtable
                         @slot('thead')
                             <th>Range</th>
@@ -90,13 +90,13 @@
                             <th><a href="{{ route('bhr-events-create', [$wp->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('new')) }}</a></th>
                         @endslot
 
-                        @if($event->arrangements->count() <= 0)
+                        @if($event->trips->count() <= 0)
                             <tr>
-                                <td colspan="5" class="text-center"><a href="{{ route('bhr-events-event_allotments-add',[$wp->uuid, $event->id]) }}" class="text primary">NO ARRANGEMENT FOR EVENT FOUND</a></td>
+                                <td colspan="5" class="text-center"><a href="{{ route('bhr-events-event_allotments-add',[$wp->uuid, $event->id]) }}" class="text primary">NO TRIP FOR EVENT FOUND</a></td>
                             </tr>
                         @else
 
-                            @foreach ($event->arrangements as $arrangement)
+                            @foreach ($event->trips as $trip)
                                 <tr>
                                     <td></td>
                                     <td></td>

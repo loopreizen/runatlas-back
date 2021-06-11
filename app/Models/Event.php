@@ -22,9 +22,9 @@ class Event extends Model
 
     protected $appends = [];
 
-    public function arrangements()
+    public function trips()
     {
-        return $this->hasMany('App\Arrangement');
+        return $this->hasMany('App\Models\Trip');
     }
 
     # These two don't belong here..
