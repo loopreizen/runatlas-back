@@ -7,6 +7,7 @@
   <li><a href="{{ route('bhr-webprofiles-home') }}">
     @icon('b-book-library') <span class="app-dashboard-sidebar-text">Web Profiles</span>
   </a></li>
+  <li><a href="{{ route('bhr-flight_plans-home') }}">Flight Plans</a></li>
   @env('local')
   <li class="section-end"><a href="{{ route('bhr-booking-home') }}">@icon('b-user-group') <span class="app-dashboard-sidebar-text">Bookings</span></a></li>    
   @endenv

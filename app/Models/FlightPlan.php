@@ -11,8 +11,4 @@ class FlightPlan extends Model
         return $this->hasMany('App\Models\Flight');
     }
 
-    public function events()
-    {
-        return $this->belognsToMany('App\Event', 'allotment_flight_plan');
-    }
 }

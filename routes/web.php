@@ -44,15 +44,16 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
 	});
 
-	Route::prefix('flight-plans')->name('flight-plans-')->group(function (){
+	Route::prefix('flight-plans')->name('flight_plans-')->group(function (){
 		Route::get('/', 'FlightPlanController@index')->name('home');
 		Route::get('/create', 'FlightPlanController@create')->name('create');
-		Route::get('/edit/{flight_plan_id}', 'FlightPlanController@edit')->name('edit');
+		Route::get('/edit/{flight_plan}', 'FlightPlanController@edit')->name('edit');
 		Route::post('/create', 'FlightPlanController@store')->name('store');
-		Route::put('/edit/{flight_plan_id}', 'FlightPlanController@update')->name('update');
+		Route::put('/edit/{flight_plan}', 'FlightPlanController@update')->name('update');
 		Route::get('/{flight_plan_id}', 'FlightPlanController@show')->name('show');
-		Route::delete('/destroy', 'FlightPlanController@destroy')->name('destroy');
+		Route::delete('/remove', 'FlightPlanController@remove')->name('remove');
 		Route::patch('/restore/{flight_plan_id}', 'FlightPlanController@restore')->name('restore');
+		Route::delete('/destroy', 'FlightPlanController@destroy')->name('destroy');
 	});
 
 	Route::prefix('flights')->name('flights-')->group(function () {
