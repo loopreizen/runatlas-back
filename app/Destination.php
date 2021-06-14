@@ -52,6 +52,7 @@ class Destination extends Model implements Searchable
 		return $this->hasMany('App\Hotel');
 	}
 
+	// This will be the extra's
 	public function excursions()
 	{
 		return $this->hasMany('App\Hotel');
@@ -70,6 +71,11 @@ class Destination extends Model implements Searchable
 	public function files()
 	{
 		return $this->hasManyThrough('App\File', 'App\Library', 'key');
+	}
+
+	public function events()
+	{
+		return $this->hasMany('App\Models\Event');
 	}
 
    /**

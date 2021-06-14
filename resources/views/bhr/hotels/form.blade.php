@@ -25,11 +25,11 @@
 @endpush
 
 @section('form')
-@isset ($hotel)
+@if ($hotel->exists())
 {!! Form::model($hotel, ['route' => ['bhr-hotels-update', $d->uuid, $hotel->uuid], 'method' => 'PUT']) !!}
 @else
 {!! Form::open(['route' => ['bhr-hotels-store', $d->uuid], 'method' => 'POST']) !!}
-@endisset
+@endif
 	<div class="grid-x grid-padding-x">
 		<div class="large-9 xlarge-6 cell">
 			<fieldset class="fieldset">	
@@ -70,7 +70,7 @@
 			</fieldset>
 		</div>
 		<div class="large-3 xlarge-6 cell">
-			@isset ($hotel)
+			@if ($hotel->exists())
 			<fieldset class="fieldset">
 				<legend>{{ ucfirst(__('images')) }}</legend>
 
@@ -92,25 +92,7 @@
 					</div>
 				</div>
 			</fieldset>
-
-			<fieldset class="fieldset">
-				<legend>{{ ucfirst(__('files')) }}</legend>
-				<p class="subheader">Uploading a new file will open up a new window. after uploading, refresh the page to see the uploaded files</p>
-				<div class="clearfix">
-					<div class="float-right">
-						{{-- <a class="button success round" href="{{ route('bhr-files-create', $hotel->library_uuid) }}" target="_blank"><span class="text white">@icon('b-plus')</span></a> --}}
-					</div>
-					<div class="float-left">
-						{{-- @foreach ($hotel->files as $file)
-						<p>
-							<a href="{{ route('bhr-files-edit', [$file->library_uuid, $file->uuid]) }}" class="text warning">@icon('b-pencil')</a> <code><strong>{{ strtoupper(get_last("/", $file->mime_type)) }}</strong></code> {{ $file->name }}<br>
-							<a href="{{ asset('/storage'.$file->path) }}" target="_blank">/storage{{ $file->path }}</a>
-						</p>
-						@endforeach --}}
-					</div>
-				</div>
-			</fieldset>
-			@endisset
+			@endif
 		</div>
 	</div>
 	{!! Form::close() !!}
@@ -141,20 +123,14 @@
 	};
 
 	var description_quill = new Quill('#description_quill', options);
-	// var including_quill = new Quill('#including_quill', options);
-	// var excluding_quill = new Quill('#excluding_quill', options);
 
 	var form = document.querySelector('form');
 	form.onsubmit = function() {
 		
-	  // Populate hidden form on submit
-	  var description = document.querySelector('input[name=description]');
-	  // var including = document.querySelector('input[name=including]');
-	  // var excluding = document.querySelector('input[name=excluding]');
+		// Populate hidden form on submit
+		var description = document.querySelector('input[name=description]');
 
-	  description.value = description_quill.root.innerHTML;
-	  // including.value = including_quill.root.innerHTML;
-	  // excluding.value = excluding_quill.root.innerHTML;
+		description.value = description_quill.root.innerHTML;
 	};
 
     var quill = new Quill('#editor', {

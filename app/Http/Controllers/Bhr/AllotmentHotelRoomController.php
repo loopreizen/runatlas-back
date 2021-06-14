@@ -44,6 +44,10 @@ class AllotmentHotelRoomController extends Controller
      */
     public function store($wp, hotel $hotel, Request $request)
     {
+        $request->validate([
+            'till' => 'required|after:from',
+        ]);
+
         $allotment = new AllotmentHotelRoom();
 
         $allotment->hotel_uuid = $hotel->uuid;
@@ -99,6 +103,10 @@ class AllotmentHotelRoomController extends Controller
      */
     public function update($wp, hotel $hotel, Request $request, AllotmentHotelRoom $hotel_room_allotment)
     {
+        $request->validate([
+            'till' => 'required|after:from',
+        ]);
+
         $hotel_room_allotment->bas_supplier = $request->bas_supplier;
         $hotel_room_allotment->total = $request->total;
         $hotel_room_allotment->from = cpdate($request->from)->format('Y-m-d');

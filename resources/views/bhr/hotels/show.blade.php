@@ -62,7 +62,7 @@
 			@slot('thead')
 				<th>Range</th>
 				<th>Total rooms</th>
-				<th></th>
+				<th>Total booked rooms</th>
 				<th></th>
 				<th><a href="{{ route('bhr-hotels-hotel_room_allotments-add', [$d->uuid, $hotel->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('new')) }}</a></th>
 			@endslot
@@ -75,9 +75,9 @@
 
 				@foreach ($hotel->allotments as $hra_allotment)
 					<tr>
-						<td></td>
-						<td></td>
-						<td></td>
+						<td>{{ $hra_allotment->from->format('d-m-Y') }} <small>t/m</small> {{ $hra_allotment->till->format('d-m-Y') }}</td>
+						<td>{{ $hra_allotment->total }}</td>
+						<td>{{ $hra_allotment->booked }}</td>
 						<td></td>
 						<td>
 							<a class="button clear warning" href="{{ route('bhr-hotels-hotel_room_allotments-edit', [$d->uuid, $hotel->uuid, $hra_allotment->id]) }}">@icon('b-pencil')</a>
@@ -98,22 +98,6 @@
 				<div class="auto cell">
 					<h5>{{ ucfirst(__('hotel description')) }}</h5>
 					{!! $hotel->description !!}
-				</div>
-				<div class="auto cell">
-					<div class="grid-x grid-padding-x">
-						<div class="auto cell">
-							<h6>{{ ucfirst(__('including')) }}</h6>
-							<blockquote>
-								{!! $hotel->including !!}
-							</blockquote>
-						</div>
-						<div class="auto cell">
-							<h6>{{ ucfirst(__('excluding')) }}</h6>
-							<blockquote>
-								{!! $hotel->excluding !!}
-							</blockquote>
-						</div>
-					</div>
 				</div>
 			</div>
 		</fieldset>

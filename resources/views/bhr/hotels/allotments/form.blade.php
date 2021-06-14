@@ -9,12 +9,11 @@
 @endsection
 
 @section('form')
-@isset($hotel_room_allotment)
-
-{!! Form::model($hotel_room_allotment, ['route' => ['bhr-hotels-hotel_room_allotments-update', $d->uuid, $hotel->uuid, $hotel_room_allotment->id], 'method' => 'PUT']) !!}
+@if($hotel_room_allotment->exists())
+{!! Form::model($hotel_room_allotment, ['route' => ['bhr-hotels-hotel_room_allotments-update', $hotel->destination->uuid, $hotel->uuid, $hotel_room_allotment->id], 'method' => 'PUT']) !!}
 @else
 {!! Form::open(['route' => ['bhr-hotels-hotel_room_allotments-store', $wp->uuid, $hotel->uuid], 'method' => 'POST']) !!}
-@endisset
+@endif
     <div class="grid-x grid-padding-x grid-padding-y" id="core-information" style="border-bottom: 1px solid #cacaca">
         <div class="cell large-3">
             <h4 class="subheader">Allotment information</h4>
@@ -28,8 +27,8 @@
                             {!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
                             {!! Form::select('bas_supplier', $bas_suppliers, $hotel_room_allotment->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
                         </div>
-                        {!! Form::inputWithIcon('date', 'from', 'Valid from', true, 'b-calendar', $hotel_room_allotmetn->from ?? null) !!}
-                        {!! Form::inputWithIcon('date', 'till', 'Valid till', true, 'b-calendar', $hotel_room_allotmetn->till ?? null) !!}
+                        {!! Form::inputWithIcon('date', 'from', 'Valid from', true, 'b-calendar', $hotel_room_allotment->from->format('Y-m-d') ?? null) !!}
+                        {!! Form::inputWithIcon('date', 'till', 'Valid till', true, 'b-calendar', $hotel_room_allotment->till->format('Y-m-d') ?? null) !!}
                         
                         {!! Form::label('type', ucfirst(__('Room type'))) !!}
                         {!! Form::select('type', ['1PK', '2PK', '3PK', '4PK'], $hotel_room_allotment->type ?? null, ['placeholder' => ucfirst('select a room type').'...', 'class' => 'select2']) !!}
