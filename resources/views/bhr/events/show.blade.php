@@ -1,7 +1,8 @@
 @extends('bhr.layouts.showview')
 
 @section('title')
-    {{ ucfirst(__('view')) }} {{$wp->name}} > <a href="{{ $wp->url }}/{{ $event->url_slug }}" target="_blank">{{ "{$event->name}" }}</a>
+    {{ ucfirst(__('view')) }} {{$wp->name}} > <a href="{{ $wp->url }}/{{ $event->url_slug }}" target="_blank">{{ "{$event->name}" }}</a><br>
+    <h6 class="subheader">{{ ucfirst(__('destination')) }} > <a href="{{ route('bhr-destinations-show', [$wp->uuid, $event->destination->uuid]) }}">{{ $event->destination->name }}</a></h6>
 @endsection
 
 @section('title-navigation')
@@ -36,7 +37,6 @@
             <p class="lead">Quick menu</p>
         </div>
         <ul class="menu align-right">
-            <li><a href="{{ route('bhr-destinations-show', [$wp->uuid, $event->destination->uuid]) }}">@icon('b-map') {{ __('view destination') }}</a></li>
             <li><a href="{{ route('bhr-media-home') }}">@icon('b-folder') {{ __('media') }}</a></li>
 
             <li><a class="button warning" href="{{ route('bhr-events-edit', [$wp->uuid, $event->id]) }}">@icon('b-pencil') {{ __('edit') }}</a></li>

@@ -17,7 +17,7 @@ class EventController extends Controller
 
     public function index($wp)
     {
-        $events = Event::all();
+        $events = Event::where('webprofile_uuid', $wp->uuid)->get();
         return view('bhr.events.index', compact('wp', 'events'));
     }
 
