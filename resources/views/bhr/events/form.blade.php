@@ -23,8 +23,13 @@
                     <div class="cell large-8">
                         {!! Form::zfInput('text', 'name', 'Name of the event', true) !!}
 
-						<div class="grid-x grid-padding-y grid-margin-y">
-
+						<div class="grid-x grid-padding-x grid-padding-y">
+							<div class="cell auto">
+								{!! Form::inputWithIcon('date', 'due_date', 'event date', true, 'b-calendar', $event->due_date ?? null) !!}
+							</div>
+							<div class="cell auto">
+								{!! Form::inputWithIcon('time', 'start_time', 'start time', true, 'b-clock', $event->start_time ?? null, ['step' => '0']) !!}
+							</div>
 						</div>
 						<br>
 

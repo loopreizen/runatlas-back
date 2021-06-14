@@ -143,9 +143,11 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/', "EventController@index")->name('home');
 			Route::get('/create', "EventController@create")->name('create');
 			Route::get('/edit/{event}', "EventController@edit")->name('edit');
+			Route::get('/restore/{event_id}', "EventController@restore")->name('restore');
 			Route::post('/create', "EventController@store")->name('store');
 			Route::put('/edit/{event}', "EventController@update")->name('update');
-			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
+			Route::delete('/remove', "EventController@remove")->name('remove');
+			Route::delete('/destroy', "EventController@destroy")->name('destroy');
 			Route::get('/{event}', "EventController@show")->name('show');
 
 			Route::prefix('{event}/ea')->name('event_allotments-')->group(function ($event) {

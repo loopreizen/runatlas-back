@@ -11,7 +11,9 @@ class Event extends Model
     use SoftDeletes;
     use FormAccessible;
 
-    protected $dates = [];
+    protected $dates = [
+        'due_date'
+    ];
 
     protected $casts = [
         'slides' => 'object',

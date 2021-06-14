@@ -93,6 +93,9 @@ class EventController extends Controller
         $event->airtrade_api_active = checkbox($request->airtrade_api_active);
         $event->shirt_excluded = checkbox($request->shirt_excluded);
         
+        $event->due_date = $request->due_date;
+        $event->start_time = $request->start_time;
+
         $event->description = $request->description;
         $event->pasta = $request->pasta;
         $event->expo = $request->expo;
@@ -183,6 +186,9 @@ class EventController extends Controller
         $event->airtrade_api_active = checkbox($request->airtrade_api_active);
         $event->shirt_excluded = checkbox($request->shirt_excluded);
 
+        $event->due_date = $request->due_date;
+        $event->start_time = $request->start_time;
+
         $event->description = $request->description;
         $event->pasta = $request->pasta;
         $event->expo = $request->expo;
@@ -204,11 +210,22 @@ class EventController extends Controller
 
         $event->save();
 
-        return redirect()->route('bhr-events-show', [$wp->uuid, $event->id])->with('success', __('event has been created successfuly'));
+        return redirect()->route('bhr-events-show', [$wp->uuid, $event->id])->with('success', __('event has been updated successfuly'));
     }
 
-    public function destroy()
+    public function remove($wp, Request $request)
     {
+        Event::findOrFail($request->event_id)->delete();
+        return redirect()->route('bhr-events-home', [$wp->uuid])->with('info_undo', "Event has been deleted. <a href=\"" . route('bhr-events-restore', [$wp->uuid, $request->event_id]) . "\">Undo?</a>");
+    }
 
+    public function restore($wp, $event_id)
+    {
+        Event::withTrashed()->findOrFail($event_id)->restore();
+        return redirect()->route('bhr-events-home', [$wp->uuid])->with('success', "Event has been restored");
+    }
+
+    public function destroy($wp, Request $request){
+        return null;
     }
 }
