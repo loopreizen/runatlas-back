@@ -18,14 +18,16 @@ class CreateFlightPlansTable extends Migration
             $table->id();
             $table->string('plan_code')->unique();
             $table->string('bas_supplier')->nullable();
+            $table->string('flight_type')->nullable();
             
             $table->boolean('concept')->default(0);
             $table->boolean('transfer_included')->default(0);
             $table->boolean('transfer_optional')->default(0);
             
             $table->string('start_port')->nullable();
-            $table->string('end_port')->nullable();
             $table->dateTime('departure')->nullable();
+            $table->integer('total')->nullable();
+            $table->integer('booked')->nullable()->default(0);
             $table->text('extras')->nullable();
 
             $table->softDeletesTz();

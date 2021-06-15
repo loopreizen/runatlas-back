@@ -41,11 +41,11 @@ class ArrangementController extends Controller
     public function createPDF($wp, Arrangement $arrangement) {
         // retreive all records from db
         $arrangement = Arrangement::where('uuid', 'LIKE', "$arrangement->uuid")->firstOrFail();
-  
+
         // share data to view
         view()->share('arrangement', $arrangement);
         $pdf = PDF::loadView('arrangement_pdf', $arrangement);
-  
+
         // download PDF file with download method
         return $pdf->download('arrangement_overview.pdf');
     }
@@ -237,8 +237,8 @@ class ArrangementController extends Controller
         // }
 
         return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 
-                                                     'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps', 
-                                                     'slides', 'bas_suppliers'));
+                                                    'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps', 
+                                                    'slides', 'bas_suppliers'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)

@@ -8,8 +8,8 @@
 	@bhrtable
 
 		@slot('thead')
-		<th>Hash</th>
-		<th>Airport</th>
+		<th>Plan Code</th>
+		<th>Departure</th>
 		<th>Step overs</th>
 		<th>Departure</th>
 		<th>Arrival</th>
@@ -24,13 +24,17 @@
 				</td>
 			</tr>
 		@else
-			@foreach ($flight_plan as $fp)
+			@foreach ($flight_plans as $fp)
 				<tr>
-					<td>HASH</td>
-					<td>HASH</td>
-					<td>HASH</td>
-					<td>HASH</td>
-					<td>HASH</td>
+					<td>{{ $fp->plan_code }}</td>
+					<td>
+						<h6 class="dashboard-table-text">{{ $fp->departure->format('d-m-Y H:i') }}</h6>
+						<span class="dashboard-table-timestamp">{{ $fp->start_port }} </span>
+					</td>
+					<td>{{ count($fp->flights) }}</td>
+					<td>{{ $fp->departure->format('d-m-Y H:i') }}</td>
+					<td>fp flights last value</td>
+					<td>fp flights sum count</td>
 					<td>
 						<form action="{{ route('bhr-flight_plans-remove') }}" method="POST">
 							@csrf
