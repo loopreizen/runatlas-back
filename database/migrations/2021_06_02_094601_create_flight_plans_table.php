@@ -38,14 +38,15 @@ class CreateFlightPlansTable extends Migration
             $table->id();
             $table->unsignedBigInteger('flight_plan_id');
 
-            $table->string('flight_number');
-            $table->string('bas_supplier');
-            $table->string('organizer')->nullable();
-            $table->string('base_port');
-            $table->string('foreign_port');
+            $table->string('bas_supplier')->nullable();
+            $table->string('number')->nullable();
+            $table->string('carrier')->nullable();
+            $table->string('base_port')->nullable();
+            $table->string('foreign_port')->nullable();
+            $table->string('class')->nullable();
 
-            $table->dateTime('departure');
-            $table->dateTime('arrival');
+            $table->dateTime('departure')->nullable();
+            $table->dateTime('arrival')->nullable();
 
             $table->softDeletesTz();
             $table->timestamps();

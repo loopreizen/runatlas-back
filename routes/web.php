@@ -50,21 +50,22 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 		Route::get('/edit/{flight_plan}', 'FlightPlanController@edit')->name('edit');
 		Route::post('/create', 'FlightPlanController@store')->name('store');
 		Route::put('/edit/{flight_plan}', 'FlightPlanController@update')->name('update');
-		Route::get('/{flight_plan_id}', 'FlightPlanController@show')->name('show');
+		Route::get('/restore/{flight_plan_id}', 'FlightPlanController@restore')->name('restore');
 		Route::delete('/remove', 'FlightPlanController@remove')->name('remove');
-		Route::patch('/restore/{flight_plan_id}', 'FlightPlanController@restore')->name('restore');
 		Route::delete('/destroy', 'FlightPlanController@destroy')->name('destroy');
-	});
+		Route::get('/{flight_plan}', 'FlightPlanController@show')->name('show');
 
-	Route::prefix('flights')->name('flights-')->group(function () {
-		Route::get('/', 'FlightController@index')->name('home');
-		Route::get('/create', 'FlightController@create')->name('create');
-		Route::get('/edit/{flight_id}', 'FlightController@edit')->name('edit');
-		Route::post('/create', 'FlightController@store')->name('store');
-		Route::put('/edit/{flight_id}', 'FlightController@update')->name('update');
-		Route::get('/{flight_id}', 'FlightController@show')->name('show');
-		Route::delete('/destroy', 'FlightController@destroy')->name('destroy');
-		Route::patch('/restore/{flight_id}', 'FlightController@restore')->name('restore');
+		Route::prefix('{fp}/flights')->name('flights-')->group(function($fp){
+			Route::get('/', 'FlightController@index')->name('home');
+			Route::get('/create', 'FlightController@create')->name('create');
+			Route::get('/edit/{flight_id}', 'FlightController@edit')->name('edit');
+			Route::post('/create', 'FlightController@store')->name('store');
+			Route::put('/edit/{flight_id}', 'FlightController@update')->name('update');
+			Route::get('/{flight_id}', 'FlightController@show')->name('show');
+			Route::get('/restore/{flight_id}', 'FlightController@restore')->name('restore');
+			Route::delete('/remove', 'FlightController@remove')->name('remove');
+			Route::delete('/destroy', "FlightController@destroy")->name('destroy');
+		});
 	});
 
 	# Routes that need a webprofile

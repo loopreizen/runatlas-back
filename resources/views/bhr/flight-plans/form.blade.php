@@ -1,7 +1,12 @@
 @extends('bhr.layouts.formview')
 
 @section('title')
-Creating flight plan!
+    @isset($flight_plan)
+    {{ ucfirst(__('updating flight plan :code', ['code' => $flight_plan->plan_code])) }}
+    @else
+    {{ ucfirst(__('creating flight plan')) }}
+    @endisset
+
 @endsection
 
 @section('form')
@@ -34,7 +39,7 @@ Creating flight plan!
                                     {!! Form::select('flight_type', ['return' => 'return', 'one-way' => 'one-way'], $flight_plan->flight_type ?? null, ['placeholder' => ucfirst('select a flight type').'...', 'class' => 'select2']) !!}
                                 </div>
                             </div>
-                            {!! Form::inputWithIcon('text', 'total', 'Total seats', true, 'b-user-family', $flight_plan->total ?? null) !!}
+                            {!! Form::inputWithIcon('text', 'total', 'Total seats', true, 'b-user-family', null) !!}
                             {!! Form::inputWithIcon('datetime-local', 'departure', 'Departure Date', true, 'b-calendar', null) !!}
 
                         </div>

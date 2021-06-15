@@ -13,12 +13,12 @@ class FlightController extends Controller
         return 'Flight - index';
     }
 
-    public function show($wp, Flight $flight)
+    public function show($fp, Flight $flight)
     {
         return "Flight - show";
     }
 
-    public function create($wp)
+    public function create($fp)
     {
         return "Flight Plan - create";
     }
