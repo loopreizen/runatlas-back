@@ -24,12 +24,14 @@
             <fieldset class="fieldset" style="margin-bottom: 0px;">
                 <div class="grid-x grid-padding-x">
                     <div class="cell auto">
-                        {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
-                        {!! Form::select('distance_uuid', $dis_selection, $event_allotment->distance->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
-
-                        {!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
-                        {!! Form::select('bas_supplier', $bas_suppliers, $event_allotment->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
-
+                        <div style="margin: 0xp 0px 20px 0px;">
+                            {!! Form::label('distance_uuid', ucfirst(__('distance'))) !!}
+                            {!! Form::select('distance_uuid', $dis_selection, $event_allotment->distance->uuid ?? "", ['placeholder' => ucfirst(__('select a distance')).'...', 'class' => 'select2']) !!}
+                        </div>
+                        <div style="margin: 20px 0px;">
+                            {!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+                            {!! Form::select('bas_supplier', $bas_suppliers, $event_allotment->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+                        </div>
                         {!! Form::inputWithIcon('date', 'event_date', 'Date of the event', true, 'b-calendar', null) !!}
                         {!! Form::inputWithIcon('text', 'edition', 'Event Edition', true, 'b-calendar', null) !!}
                     </div>
@@ -58,3 +60,9 @@
 {!! Form::close() !!}
 
 @endsection
+
+@push('scripts')
+    <script type="text/javascript">
+        $('.select2').select2();
+    </script>
+@endpush

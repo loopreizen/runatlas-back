@@ -237,8 +237,6 @@
         var pasta_quill = new Quill('#pasta_quill', options);
         var expo_quill = new Quill('#expo_quill', options);
         var course_quill = new Quill('#course_quill', options);
-        var including_quill = new Quill('#including_quill', options);
-        var excluding_quill = new Quill('#excluding_quill', options);
 
         var form = document.querySelector('form');
         form.onsubmit = function() {
@@ -248,15 +246,11 @@
             var pasta = document.querySelector('input[name=pasta]');
             var expo = document.querySelector('input[name=expo]');
             var course = document.querySelector('input[name=course]');
-            var including = document.querySelector('input[name=including]');
-            var excluding = document.querySelector('input[name=excluding]');
 
             description.value = description_quill.root.innerHTML;
             pasta.value = pasta_quill.root.innerHTML;
             expo.value = expo_quill.root.innerHTML;
             course.value = course_quill.root.innerHTML;
-            including.value = including_quill.root.innerHTML;
-            excluding.value = excluding_quill.root.innerHTML;
         };
 
         function imageHandler() {
