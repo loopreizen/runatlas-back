@@ -32,12 +32,6 @@
                                 <div class="cell auto">{!! Form::inputWithIcon('text', 'carrier', 'Carrier', true, 'b-airplane', $flight->carrier ?? null) !!}</div>
                             </div>
 
-                            <div class="grid-x grid-padding-x grid-padding-y grid-margin-y">
-                                <div class="cell auto">
-                                    {!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
-                                    {!! Form::select('bas_supplier', $bas_suppliers, $flight->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
-                                </div>
-                            </div>
                             <div class="grid-x grid-padding-x">
                                 <div class="cell auto">
                                     {!! Form::label('base_port', ucfirst(__('base port'))) !!}

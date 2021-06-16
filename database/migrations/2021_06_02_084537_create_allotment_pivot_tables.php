@@ -54,7 +54,6 @@ class CreateAllotmentPivotTables extends Migration
         {
             $table->id();
             $table->unsignedBigInteger('flight_plan_id');
-            $table->string('bas_supplier')->nullable();
             $table->integer('total');
             $table->integer('booked')->nullable()->default(0);
             $table->double('price')->nullable();

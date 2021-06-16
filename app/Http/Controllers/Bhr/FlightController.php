@@ -27,19 +27,13 @@ class FlightController extends Controller
         foreach ($iata_collection as $airport) {
             $iata_data[$airport->iata_code] = "$airport->iata_code - $airport->name";
         }
-
-        $suppliers = BasSupplier::select('code', 'brand')->get();
-        foreach ($suppliers as $sup) {
-            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
-        }
         
-        return view('bhr.flights.form', compact('fp', 'iata_data', 'bas_suppliers'));
+        return view('bhr.flights.form', compact('fp', 'iata_data'));
     }
 
     public function store(FlightPlan $fp, Request $request)
     {
         $request->validate([
-            'bas_supplier' => 'required',
             'number' => 'required',
             'carrier' => 'required',
             'departure' => 'required|date_format:d-m-Y H:i|after:today',
@@ -51,7 +45,6 @@ class FlightController extends Controller
         $flight = new Flight();
 
         $flight->flight_plan_id = $fp->id;
-        $flight->bas_supplier = $request->bas_supplier;
         $flight->number = $request->number;
         $flight->carrier = $request->carrier;
         $flight->class = $request->class;
@@ -62,7 +55,7 @@ class FlightController extends Controller
 
         $flight->save();
 
-        return redirect()->route('bhr-flight_plans-show', [$fp->id])->with('success', 'Flight has been added to ' . $fp->plan_code);
+        return redirect()->route('bhr-flight_plans-show', [$fp->id])->with('success', 'Flight has been added to ' . $fp->code);
     }
 
     public function edit(FlightPlan $fp, Flight $flight)
@@ -72,18 +65,12 @@ class FlightController extends Controller
             $iata_data[$airport->iata_code] = "$airport->iata_code - $airport->name";
         }
 
-        $suppliers = BasSupplier::select('code', 'brand')->get();
-        foreach ($suppliers as $sup) {
-            $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
-        }
-
-        return view('bhr.flights.form', compact('fp', 'iata_data', 'bas_suppliers', 'flight'));
+        return view('bhr.flights.form', compact('fp', 'iata_data', 'flight'));
     }
 
     public function update(FlightPlan $fp, Request $request, Flight $flight)
     {
         $request->validate([
-            'bas_supplier' => 'required',
             'number' => 'required',
             'carrier' => 'required',
             'departure' => 'required|date_format:d-m-Y H:i|after:today',
@@ -92,7 +79,6 @@ class FlightController extends Controller
             'foreign_port' => 'required'
         ]);
 
-        $flight->bas_supplier = $request->bas_supplier;
         $flight->number = $request->number;
         $flight->carrier = $request->carrier;
         $flight->class = $request->class;
@@ -103,7 +89,7 @@ class FlightController extends Controller
 
         $flight->save();
 
-        return redirect()->route('bhr-flight_plans-show', [$fp->id])->with('success', 'Flight has been added to ' . $fp->plan_code);
+        return redirect()->route('bhr-flight_plans-show', [$fp->id])->with('success', 'Flight has been added to ' . $fp->code);
     }
 
     public function remove(FlightPlan $fp, Request $request)

@@ -2,7 +2,7 @@
 
 @section('title')
     @isset($flight_plan)
-    {{ ucfirst(__('updating flight plan :code', ['code' => $flight_plan->plan_code])) }}
+    {{ ucfirst(__('updating flight plan :code', ['code' => $flight_plan->code])) }}
     @else
     {{ ucfirst(__('creating flight plan')) }}
     @endisset
@@ -31,8 +31,8 @@
 
                             <div class="grid-x grid-padding-x grid-padding-y grid-margin-y">
                                 <div class="cell auto">
-                                    {!! Form::label('start_port', ucfirst(__('start port'))) !!}
-                                    {!! Form::select('start_port', $iata_data, $flight_plan->start_port ?? null, ['placeholder' => ucfirst('select a start port').'...', 'class' => 'select2']) !!}
+                                    {!! Form::label('port', ucfirst(__('Start port'))) !!}
+                                    {!! Form::select('port', $iata_data, $flight_plan->port ?? null, ['placeholder' => ucfirst('select a start port').'...', 'class' => 'select2']) !!}
                                 </div>
                                 <div class="cell auto">
                                     {!! Form::label('flight_type', ucfirst(__('flight type'))) !!}

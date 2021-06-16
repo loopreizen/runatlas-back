@@ -42,22 +42,22 @@ class FlightPlanController extends Controller
     {
         $request->validate([
             'bas_supplier' => 'required',
-            'start_port' => 'required',
+            'port' => 'required',
             'flight_type' => 'required',
             'departure' => 'required|date_format:d-m-Y H:i|after:today',
         ]);
 
-        $plan_code = "$request->bas_supplier:$request->start_port:" .strtoupper($request->flight_type).":".cpdate($request->departure)->format('YmdHi');
+        $plan_code = "$request->bas_supplier:$request->port:" .strtoupper($request->flight_type).":".cpdate($request->departure)->format('YmdHi');
         $flight_plan = new FlightPlan();
 
-        $flight_plan->plan_code = $plan_code;
+        $flight_plan->code = $plan_code;
         $flight_plan->bas_supplier = $request->bas_supplier;
 
         $flight_plan->concept = checkbox($request->concept);
         $flight_plan->transfer_included = checkbox($request->transfer_included);
         $flight_plan->transfer_optional = checkbox($request->transfer_optional);
 
-        $flight_plan->start_port = $request->start_port;
+        $flight_plan->port = $request->port;
         $flight_plan->flight_type = $request->flight_type;
         $flight_plan->departure = $request->departure;
 
@@ -88,21 +88,21 @@ class FlightPlanController extends Controller
     {
         $request->validate([
             'bas_supplier' => 'required',
-            'start_port' => 'required',
+            'port' => 'required',
             'flight_type' => 'required',
             'departure' => 'required|date_format:d-m-Y H:i|after:today',
         ]);
 
-        $plan_code = "$request->bas_supplier:$request->start_port:" . strtoupper($request->flight_type) . ":" . cpdate($request->departure)->format('YmdHi');
+        $plan_code = "$request->bas_supplier:$request->port:" . strtoupper($request->flight_type) . ":" . cpdate($request->departure)->format('YmdHi');
 
-        $flight_plan->plan_code = $plan_code;
+        $flight_plan->code = $plan_code;
         $flight_plan->bas_supplier = $request->bas_supplier;
 
         $flight_plan->concept = checkbox($request->concept);
         $flight_plan->transfer_included = checkbox($request->transfer_included);
         $flight_plan->transfer_optional = checkbox($request->transfer_optional);
 
-        $flight_plan->start_port = $request->start_port;
+        $flight_plan->port = $request->port;
         $flight_plan->flight_type = $request->flight_type;
         $flight_plan->departure = $request->departure;
 

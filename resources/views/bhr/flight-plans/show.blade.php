@@ -2,7 +2,7 @@
 
 @section('title')
     <a href="{{ route('bhr-flight_plans-home') }}" class="text primary">
-        @icon('b-chevron-left') {{ ucfirst(__('flight plan :code', ['code' => $flight_plan->plan_code])) }}
+        @icon('b-chevron-left') {{ ucfirst(__('flight plan :code', ['code' => $flight_plan->code])) }}
     </a>
 @endsection
 
@@ -41,11 +41,11 @@
                     <h6>{{ $flight->base_port }}</h6>
                     <span>{{ $flight->departure->format('d-m-Y H:i') }}</span>
                 </td>
-                <td onclick="window.location.href={{ route('bhr-flight_plans-flights-edit', [$flight_plan->id, $flight->id]) }}" style="cursor: pointer;">
+                <td onclick="window.location.href='{{ route('bhr-flight_plans-flights-edit', [$flight_plan->id, $flight->id]) }}'" style="cursor: pointer;">
                     <h6>{{ $flight->foreign_port }}</h6>
                     <span>{{ $flight->arrival->format('d-m-Y H:i') }}</span>
                 </td>
-                <td onclick="window.location.href={{ route('bhr-flight_plans-flights-edit', [$flight_plan->id, $flight->id]) }}" style="cursor: pointer;">{{ $flight->class }}</td>
+                <td onclick="window.location.href='{{ route('bhr-flight_plans-flights-edit', [$flight_plan->id, $flight->id]) }}'" style="cursor: pointer;">{{ $flight->class }}</td>
                 <td>
                     <form action="{{ route('bhr-flight_plans-flights-remove', [$flight_plan->id]) }}" method="POST">
                         @csrf
