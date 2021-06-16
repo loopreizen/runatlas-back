@@ -61,8 +61,8 @@
                                 {!! Form::select('destination_uuid', $des_selection, $d->uuid ?? "", ['placeholder' => ucfirst(__('select a destination')).'...', 'class' => 'select2']) !!}
                             </div>
 							<div class="cell auto">
-								{!! Form::label('bas_supplier_code', ucfirst(__('bas supplier'))) !!}
-								{!! Form::select('bas_supplier_code', $bas_suppliers, $arrangement->bas_supplier_code ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
+								{!! Form::label('bas_supplier', ucfirst(__('bas supplier'))) !!}
+								{!! Form::select('bas_supplier', $bas_suppliers, $event->bas_supplier ?? null, ['placeholder' => ucfirst('select a supplier').'...', 'class' => 'select2']) !!}
 							</div>
                         </div>
                     </div>

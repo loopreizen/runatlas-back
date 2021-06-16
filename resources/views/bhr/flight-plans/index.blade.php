@@ -10,7 +10,7 @@
 		@slot('thead')
 		<th>Plan Code</th>
 		<th>Departure</th>
-		<th>Step overs</th>
+		<th>Flights</th>
 		<th>Flight Type</th>
 		<th><a href="{{ route('bhr-flight_plans-create') }}" class="text success">@icon('b-plus') NEW</a></th>
 		@endslot
@@ -24,16 +24,16 @@
 		@else
 			@foreach ($flight_plans as $fp)
 				<tr>
-					<td>
+					<td onclick="window.location.href='{{ route('bhr-flight_plans-show', [$fp->id]) }}'" style="cursor: pointer;">
 						<h6 class="dashboard-table-text">{{ $fp->plan_code }}</h6>
 						<span class="dashboard-table-timestamp">Created at: {{ $fp->created_at->format('d-m-Y') }}</span>
 					</td>
-					<td>
+					<td onclick="window.location.href='{{ route('bhr-flight_plans-show', [$fp->id]) }}'" style="cursor: pointer;">
 						<h6 class="dashboard-table-text">{{ $fp->departure }}</h6>
 						<span class="dashboard-table-timestamp">{{ $fp->start_port }} </span>
 					</td>
-					<td>{{ count($fp->flights) }}</td>
-					<td>{{ strtoupper($fp->flight_type) }}</td>
+					<td onclick="window.location.href='{{ route('bhr-flight_plans-show', [$fp->id]) }}'" style="cursor: pointer;">{{ count($fp->flights) }}</td>
+					<td onclick="window.location.href='{{ route('bhr-flight_plans-show', [$fp->id]) }}'" style="cursor: pointer;">{{ strtoupper($fp->flight_type) }}</td>
 					<td style="width: 250px;">
 						<form action="{{ route('bhr-flight_plans-remove') }}" method="POST">
 							@csrf
