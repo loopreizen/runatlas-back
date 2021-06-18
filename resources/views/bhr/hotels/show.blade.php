@@ -64,12 +64,12 @@
 				<th>Total rooms</th>
 				<th>Total booked rooms</th>
 				<th></th>
-				<th><a href="{{ route('bhr-hotels-hotel_room_allotments-add', [$d->uuid, $hotel->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('new')) }}</a></th>
+				<th><a href="{{ route('bhr-hotels-allotment_hotel_rooms-add', [$d->uuid, $hotel->uuid]) }}" class="text success">@icon('b-plus') {{ strtoupper(__('new')) }}</a></th>
 			@endslot
 
 			@if($hotel->allotments->count() <= 0)
 				<tr>
-					<td colspan="5" class="text-center"><a href="{{ route('bhr-hotels-hotel_room_allotments-add',[$d->uuid, $hotel->uuid]) }}" class="text primary">NO ALLOTMENT FOR HOTEL FOUND</a></td>
+					<td colspan="5" class="text-center"><a href="{{ route('bhr-hotels-allotment_hotel_rooms-add',[$d->uuid, $hotel->uuid]) }}" class="text primary">NO ALLOTMENT FOR HOTEL FOUND</a></td>
 				</tr>
 			@else
 
@@ -80,8 +80,8 @@
 						<td>{{ $hra_allotment->booked }}</td>
 						<td></td>
 						<td>
-							<a class="button clear warning" href="{{ route('bhr-hotels-hotel_room_allotments-edit', [$d->uuid, $hotel->uuid, $hra_allotment->id]) }}">@icon('b-pencil')</a>
-							<a class="button clear alert" href="{{ route('bhr-hotels-hotel_room_allotments-remove', [$d->uuid, $hotel->uuid, $hra_allotment->id]) }}">@icon('b-bin')</a>
+							<a class="button clear warning" href="{{ route('bhr-hotels-allotment_hotel_rooms-edit', [$d->uuid, $hotel->uuid, $hra_allotment->id]) }}">@icon('b-pencil')</a>
+							<a class="button clear alert" href="{{ route('bhr-hotels-allotment_hotel_rooms-remove', [$d->uuid, $hotel->uuid, $hra_allotment->id]) }}">@icon('b-bin')</a>
 						</td>
 					</tr>
 				@endforeach

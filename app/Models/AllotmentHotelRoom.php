@@ -28,8 +28,17 @@ class AllotmentHotelRoom extends Model
         return $this->hasMany('App\Models\Trip');
     }
 
-    public function formFromAttribute()
+
+    /*
+    * Form Accessors
+    */
+    public function formFromAttribute($value)
     {
-        return $this->from->format("Y-m-d");
+        return $value->format("Y-m-d");
+    }
+
+    public function formTillAttribute($value)
+    {
+        return $value->format("Y-m-d");
     }
 }

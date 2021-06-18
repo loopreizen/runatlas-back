@@ -17,8 +17,8 @@ class AllotmentHotelRoomController extends Controller
      */
     public function index()
     {
-        $hotel_room_allotments = AllotmentHotelRoom::all();
-        return view('bhr.allotments.hotels.index', compact('hotel_room_allotments'));
+        $allotment_hotel_rooms = AllotmentHotelRoom::all();
+        return view('bhr.allotments.hotels.index', compact('allotment_hotel_rooms'));
     }
 
     /**
@@ -73,7 +73,7 @@ class AllotmentHotelRoomController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show(AllotmentHotelRoom $hotel_room_allotment)
+    public function show(AllotmentHotelRoom $allotment_hotel_room)
     {
         //
     }
@@ -84,14 +84,14 @@ class AllotmentHotelRoomController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($wp, hotel $hotel, AllotmentHotelRoom $hotel_room_allotment)
+    public function edit($wp, hotel $hotel, AllotmentHotelRoom $allotment_hotel_room)
     {
         $suppliers = BasSupplier::select('code', 'brand')->get();
         foreach ($suppliers as $sup) {
             $bas_suppliers[$sup->code] = "$sup->code - $sup->brand";
         }
 
-        return view('bhr.hotels.allotments.form', compact('wp', 'hotel', 'bas_suppliers', 'hotel_room_allotment'));
+        return view('bhr.hotels.allotments.form', compact('wp', 'hotel', 'bas_suppliers', 'allotment_hotel_room'));
     }
 
     /**
@@ -101,24 +101,24 @@ class AllotmentHotelRoomController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update($wp, hotel $hotel, Request $request, AllotmentHotelRoom $hotel_room_allotment)
+    public function update($wp, hotel $hotel, Request $request, AllotmentHotelRoom $allotment_hotel_room)
     {
         $request->validate([
             'till' => 'required|after:from',
         ]);
 
-        $hotel_room_allotment->bas_supplier = $request->bas_supplier;
-        $hotel_room_allotment->total = $request->total;
-        $hotel_room_allotment->from = cpdate($request->from)->format('Y-m-d');
-        $hotel_room_allotment->till = cpdate($request->till)->format('Y-m-d');
-        $hotel_room_allotment->type = $request->type;
-        $hotel_room_allotment->price = $request->price;
-        $hotel_room_allotment->profit = $request->profit;
-        $hotel_room_allotment->single_room_fee = $request->single_room_fee;
-        $hotel_room_allotment->sold_out = checkbox($request->sold_out);
-        $hotel_room_allotment->limited = checkbox($request->limited);
+        $allotment_hotel_room->bas_supplier = $request->bas_supplier;
+        $allotment_hotel_room->total = $request->total;
+        $allotment_hotel_room->from = cpdate($request->from)->format('Y-m-d');
+        $allotment_hotel_room->till = cpdate($request->till)->format('Y-m-d');
+        $allotment_hotel_room->type = $request->type;
+        $allotment_hotel_room->price = $request->price;
+        $allotment_hotel_room->profit = $request->profit;
+        $allotment_hotel_room->single_room_fee = $request->single_room_fee;
+        $allotment_hotel_room->sold_out = checkbox($request->sold_out);
+        $allotment_hotel_room->limited = checkbox($request->limited);
 
-        $hotel_room_allotment->save();
+        $allotment_hotel_room->save();
 
         return redirect()->route('bhr-hotels-show', [$wp->uuid, $hotel->uuid])->with('success', 'hotel allotment has been saved');
     }
@@ -131,8 +131,8 @@ class AllotmentHotelRoomController extends Controller
      */
     public function remove($wp, hotel $hotel, Request $request)
     {
-        AllotmentHotelRoom::findOrFail($request->hotel_room_allotment_id)->delete();
-        return redirect()->route('bhr-hotels-show', [$wp->uuid, $hotel->uuid])->with('info_undo', "Allotment has been deleted. <a href=\"" . route('bhr-hotels-hotel_room_allotments-restore', [$wp->uuid, $hotel->uuid, $request->hotel_room_allotment_id]) . "\">Undo?</a>");
+        AllotmentHotelRoom::findOrFail($request->allotment_hotel_room_id)->delete();
+        return redirect()->route('bhr-hotels-show', [$wp->uuid, $hotel->uuid])->with('info_undo', "Allotment has been deleted. <a href=\"" . route('bhr-hotels-allotment_hotel_rooms-restore', [$wp->uuid, $hotel->uuid, $request->allotment_hotel_room_id]) . "\">Undo?</a>");
     }
 
     /**
@@ -141,9 +141,9 @@ class AllotmentHotelRoomController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function restore($wp, hotel $hotel, $hotel_room_allotment_id)
+    public function restore($wp, hotel $hotel, $allotment_hotel_room_id)
     {
-        AllotmentHotelRoom::withTrashed()->findOrFail($hotel_room_allotment_id)->restore();
+        AllotmentHotelRoom::withTrashed()->findOrFail($allotment_hotel_room_id)->restore();
         return redirect()->route('bhr-hotels-show', [$wp->uuid, $hotel->uuid])->with('success', "Allotment has been restored");
     }
 
@@ -153,7 +153,7 @@ class AllotmentHotelRoomController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($wp, hotel $hotel, AllotmentHotelRoom $hotel_room_allotment)
+    public function destroy($wp, hotel $hotel, AllotmentHotelRoom $allotment_hotel_room)
     {
 
     }

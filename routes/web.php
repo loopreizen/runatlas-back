@@ -231,13 +231,13 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::delete('/destroy/{hotel}', 'HotelController@destroy')->name('destroy');
 			Route::get('/show/{hotel}', 'HotelController@show')->name('show');
 
-			Route::prefix('{hotel}/hra')->name('hotel_room_allotments-')->group(function ($event) {
+			Route::prefix('{hotel}/hra')->name('allotment_hotel_rooms-')->group(function ($event) {
 				Route::get('/add', 'AllotmentHotelRoomController@create')->name('add');
-				Route::get('/edit/{hotel_room_allotment}', 'AllotmentHotelRoomController@edit')->name('edit');
+				Route::get('/edit/{allotment_hotel_room}', 'AllotmentHotelRoomController@edit')->name('edit');
 				Route::post('/store', 'AllotmentHotelRoomController@store')->name('store');
-				Route::put('/update/{hotel_room_allotment}', 'AllotmentHotelRoomController@update')->name('update');
+				Route::put('/update/{allotment_hotel_room}', 'AllotmentHotelRoomController@update')->name('update');
 				Route::delete('/remove', 'AllotmentHotelRoomController@remove')->name('remove');
-				Route::get('/restore/{hotel_room_allotment_id}', 'AllotmentHotelRoomController@restore')->name('restore');
+				Route::get('/restore/{allotment_hotel_room_id}', 'AllotmentHotelRoomController@restore')->name('restore');
 			});			
 		});
 	

@@ -25,11 +25,11 @@
 @endpush
 
 @section('form')
-@if ($hotel->exists())
-{!! Form::model($hotel, ['route' => ['bhr-hotels-update', $d->uuid, $hotel->uuid], 'method' => 'PUT']) !!}
-@else
-{!! Form::open(['route' => ['bhr-hotels-store', $d->uuid], 'method' => 'POST']) !!}
-@endif
+	@isset ($hotel)
+	{!! Form::model($hotel, ['route' => ['bhr-hotels-update', $d->uuid, $hotel->uuid], 'method' => 'PUT']) !!}
+	@else
+	{!! Form::open(['route' => ['bhr-hotels-store', $d->uuid], 'method' => 'POST']) !!}
+	@endisset
 	<div class="grid-x grid-padding-x">
 		<div class="large-9 xlarge-6 cell">
 			<fieldset class="fieldset">	
@@ -70,7 +70,7 @@
 			</fieldset>
 		</div>
 		<div class="large-3 xlarge-6 cell">
-			@if ($hotel->exists())
+			@isset ($hotel)
 			<fieldset class="fieldset">
 				<legend>{{ ucfirst(__('images')) }}</legend>
 
@@ -92,7 +92,7 @@
 					</div>
 				</div>
 			</fieldset>
-			@endif
+			@endisset
 		</div>
 	</div>
 	{!! Form::close() !!}
