@@ -1,4 +1,6 @@
 <?php
+
+use Illuminate\Support\Str;
 // Helpers function page
 if (!function_exists('social_url')) {
     function social_url($platform = "facebook")
@@ -180,9 +182,9 @@ if(!function_exists('csvToArray'))
 if(!function_exists('lib_model')){
     function lib_model($model)
     {
-        $pieces = explode('-', \Str::kebab(get_last('\\', $model)));
+        $pieces = explode('-', Str::kebab(get_last('\\', $model)));
         for ($i = 0; $i < count($pieces); $i++) {
-            $pieces[$i] = \Str::plural($pieces[$i]);
+            $pieces[$i] = Str::plural($pieces[$i]);
         }
 
         return implode('-', $pieces);

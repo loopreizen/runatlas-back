@@ -64,7 +64,7 @@ class HomeController extends Controller
         $frw = new FadiroRecapWriter($booking);
         $frw->openMemory();
         $frw->setIndent(true);
-        $frw->setIndentString('     ');
+        $frw->setIndentString(' ');
 
         $frw->startDocument('1.0', 'UTF-8');
 
@@ -75,13 +75,57 @@ class HomeController extends Controller
         $frw->createElement('RecapResponse');
         $frw->createElement('ProvidersInThisBooking');
 
-        $frw->createElement('Provider', ["Type" => "Flight"]);
-        
-        $frw->createElement('Name', null, "Transavia");
+        if(count($booking->transports) >= 1){
+            $frw->createElement('Provider', ["Type" => "Flight"]);
+
+            $frw->createElement('Name', null, $booking->transports->first()->arrangement_airport->organizer);
+            $frw->endElement();
+
+            $frw->createElement("Supplier", ["ID" => $booking->transports->first()->arrangement_airport->basSupplier->code], $booking->transports->first()->arrangement_airport->basSupplier->brand);
+            $frw->endElement();
+
+            $frw->endElement();
+        }
+
+        if(count($booking->hotel_rooms) >= 1){
+            $frw->createElement('Provider', ["Type" => "Accommodation"]);
+
+            $frw->createElement('Name', null, $booking->hotel_rooms->first()->hotel->basSupplier->code);
+            $frw->endElement();
+
+            $frw->createElement("Supplier", ["ID" => $booking->hotel_rooms->first()->hotel->basSupplier->code], $booking->hotel_rooms->first()->hotel->basSupplier->brand);
+            $frw->endElement();
+
+            $frw->endElement();
+        }
+
+        if(count($booking->bibs) >= 1){        
+            foreach ($booking->bibs->unique('arrangement') as $bib){
+                $frw->createElement('Provider', ["Type" => "Transfer"]);
+
+                $frw->createElement('Name', null, $bib->arrangement->basSupplier->code);
+                $frw->endElement();
+
+                $frw->createElement("Supplier", ["ID" => $bib->arrangement->basSupplier->code], $bib->arrangement->basSupplier->brand);
+                $frw->endElement();
+
+                $frw->endElement();
+            }
+        }
+
         $frw->endElement();
 
-        $frw->createElement("Supplier", ["ID" => "HV"], "Transavia Airlines C.V.");
+        $frw->createElement('NumberOfAdults', null, $booking->traveler_count);
         $frw->endElement();
+
+        $frw->createElement('PaxDetails');
+        foreach ($booking->travelers as $traveler)
+        {
+            $frw->createPaxElement($traveler);
+        }
+
+        $frw->createHomeStayElement($booking);
+        $frw->createContactElement($booking);
 
         $frw->endElement();
 
