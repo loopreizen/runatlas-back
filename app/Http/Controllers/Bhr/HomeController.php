@@ -14,7 +14,8 @@ use App\Repositories\Bhr\WebProfileRepository;
 class HomeController extends Controller
 {
 
-    public function __construct(WebProfileRepository $webprofiles){
+    public function __construct(WebProfileRepository $webprofiles)
+    {
         $this->webprofiles = $webprofiles;
     }
 
@@ -38,16 +39,16 @@ class HomeController extends Controller
      */
     public function show()
     {
-    	$json = Storage::disk('lang')->get('nl.json');
+        $json = Storage::disk('lang')->get('nl.json');
         return view('bhr.home.test', compact('json'));
     }
 
     public function edit(Request $request)
     {
-    	// dd(json_decode($request->data));
-    	Storage::disk('lang')->put('nl.json', $request->data);
+        // dd(json_decode($request->data));
+        Storage::disk('lang')->put('nl.json', $request->data);
 
-    	return redirect()->route('bhr-test')->with('success', "Aangepast!");
+        return redirect()->route('bhr-test')->with('success', "Aangepast!");
     }
 
     public function dump()
@@ -56,84 +57,26 @@ class HomeController extends Controller
         return view('bhr.home.dump', compact('dump'));
     }
 
-    public function testWriter()
+    public function fadiroWriter()
     {
 
         $booking = Core::find('ac195b6a-d7e1-11eb-8d40-00155d01940c');
 
-        $frw = new FadiroRecapWriter($booking);
+        $flight = count($booking->transports) >= 1 ? $booking->transports->first()->arrangement_airport : null;
+        $chosen_hotel = $booking->hotel_rooms->first()->hotel;
+        $payment = $booking->payments->where('status', 'paid')->first();
+
+        $frw = new FadiroRecapWriter($booking, $flight, $chosen_hotel, $payment);
         $frw->openMemory();
         $frw->setIndent(true);
         $frw->setIndentString(' ');
 
         $frw->startDocument('1.0', 'UTF-8');
 
-        $frw->createElement('DynamicPackageMessage', ["VersionID" => "1.0"]);
-        $frw->createControlHeader();
+        $frw->generate();
 
-        $frw->createElement('DPResponse');
-        $frw->createElement('RecapResponse');
-        $frw->createElement('ProvidersInThisBooking');
-
-        if(count($booking->transports) >= 1){
-            $frw->createElement('Provider', ["Type" => "Flight"]);
-
-            $frw->createElement('Name', null, $booking->transports->first()->arrangement_airport->organizer);
-            $frw->endElement();
-
-            $frw->createElement("Supplier", ["ID" => $booking->transports->first()->arrangement_airport->basSupplier->code], $booking->transports->first()->arrangement_airport->basSupplier->brand);
-            $frw->endElement();
-
-            $frw->endElement();
-        }
-
-        if(count($booking->hotel_rooms) >= 1){
-            $frw->createElement('Provider', ["Type" => "Accommodation"]);
-
-            $frw->createElement('Name', null, $booking->hotel_rooms->first()->hotel->basSupplier->code);
-            $frw->endElement();
-
-            $frw->createElement("Supplier", ["ID" => $booking->hotel_rooms->first()->hotel->basSupplier->code], $booking->hotel_rooms->first()->hotel->basSupplier->brand);
-            $frw->endElement();
-
-            $frw->endElement();
-        }
-
-        if(count($booking->bibs) >= 1){        
-            foreach ($booking->bibs->unique('arrangement') as $bib){
-                $frw->createElement('Provider', ["Type" => "Transfer"]);
-
-                $frw->createElement('Name', null, $bib->arrangement->basSupplier->code);
-                $frw->endElement();
-
-                $frw->createElement("Supplier", ["ID" => $bib->arrangement->basSupplier->code], $bib->arrangement->basSupplier->brand);
-                $frw->endElement();
-
-                $frw->endElement();
-            }
-        }
-
-        $frw->endElement();
-
-        $frw->createElement('NumberOfAdults', null, $booking->traveler_count);
-        $frw->endElement();
-
-        $frw->createElement('PaxDetails');
-        foreach ($booking->travelers as $traveler)
-        {
-            $frw->createPaxElement($traveler);
-        }
-
-        $frw->createHomeStayElement($booking);
-        $frw->createContactElement($booking);
-
-        $frw->endElement();
-
-        $frw->endDocument();
         return response($frw->outputMemory())->withHeaders([
             'Content-Type' => 'text/xml',
         ]);
     }
-
-
 }

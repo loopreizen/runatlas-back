@@ -34,7 +34,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 	Route::get('/dump', 'HomeController@dump')->name('dump');
 	Route::get('/test', 'HomeController@show')->name('test');
 	Route::put('/test/edit', 'HomeController@edit')->name('edit');
-	Route::get('/fadiro-recap-writer-test', 'HomeController@testWriter');
+	Route::get('/fadiro-recap-writer', 'HomeController@fadiroWriter');
 
 	# Bookings section
 	Route::prefix('booking')->name('booking-')->group(function () {
