@@ -153,7 +153,9 @@
                             <span class="label {{ $arrangement->isSoldOut() ?: "secondary" }}">Sold Out</span>
                             <span class="label {{ $arrangement->isCancelled() ?: "secondary" }}">Cancelled</span>
                             <span class="label {{ $arrangement->isExpired() ? "warning" : "secondary" }}">Expired</span>
-                            <span class="label {{ $arrangement->isPreSignUp() ?: "secondary" }}">Pre Sign Up</span> <br />
+                            <span class="label {{ $arrangement->isPreSignUp() ?: "secondary" }}">Pre Sign Up</span> 
+                            <span class="label {{ $arrangement->isOnRequest() ?: "secondary" }}">On Request</span>
+                            <span class="label {{ $arrangement->isResBooking() ?: "secondary" }}">Res Booking</span> <br />
                             <span class="label {{ $arrangement->isBookable() ? "cta" : "secondary" }}">Bookable</span>
                             <span class="label {{ $arrangement->inSpotlight() ?: "secondary" }}">In Spotlight</span>
                             <span class="label {{ $arrangement->isLimited() ?: "secondary" }}">Limited</span>
@@ -185,6 +187,8 @@
                             <li><span class="label {!! $arrangement->limited ? "warning" : "secondary" !!}">limited</span></li>
                             <li><span class="label {!! $arrangement->spotlight ? "cta" : "secondary" !!}">spotlight</span></li>
                             <li><span class="label {!! $arrangement->pre_sign_up ? "cta" : "secondary" !!}">pre sign-up</span></li>
+                            <li><span class="label {!! $arrangement->on_request ? "primary" : "secondary" !!}">on request</span></li>
+                            <li><span class="label {!! $arrangement->res_booking_active ? "primary" : "secondary" !!}">res booking</span></li>
                             <li><span class="label {!! $arrangement->no_date_known ?: "secondary" !!}">No Date Known</span></li>
                             {{-- <li><span class="label {!! $arrangement->allotment ?: "secondary" !!}"> allotment</span></li> --}}
                         </ul>

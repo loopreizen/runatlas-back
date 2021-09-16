@@ -85,6 +85,7 @@
 									<li>{!! Form::zfCheckbox('pre_sign_up', 'pre sign-up') !!}</li>
 									<li>{!! Form::zfCheckbox('sold_out', 'sold out') !!}</li>
 									<li>{!! Form::zfCheckbox('on_request', 'on request') !!}</li>
+									<li>{!! Form::zfCheckbox('res_booking_active', 'Res Booking') !!}</li>
 								</ul>
 							</div>
 							<div class="cell auto">
