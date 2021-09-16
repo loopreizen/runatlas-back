@@ -148,6 +148,7 @@ class ArrangementController extends Controller
         $arrangement->spotlight = checkbox($request->spotlight);
         $arrangement->no_date_known = checkbox($request->no_date_known);
         $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
+        $arrangement->res_booking_active = checkbox($request->res_booking_active);
 
         $arrangement->intro = $request->intro;
         $arrangement->description = $request->description;
@@ -275,6 +276,7 @@ class ArrangementController extends Controller
         $arrangement->spotlight = checkbox($request->spotlight);
         $arrangement->no_date_known = checkbox($request->no_date_known);
         $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
+        $arrangement->res_booking_active = checkbox($request->res_booking_active);
 
         $arrangement->intro = $request->intro;
         $arrangement->description = $request->description;
@@ -391,6 +393,7 @@ class ArrangementController extends Controller
         $copy->spotlight = false;
         $copy->no_date_known = false;
         $copy->pre_sign_up = false;
+        $copy->res_booking_active = false;
 
         $copy->intro = $arrangement->intro;
         $copy->description = $arrangement->description;
