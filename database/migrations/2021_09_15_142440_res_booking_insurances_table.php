@@ -15,8 +15,8 @@ class ResBookingInsurancesTable extends Migration
     {
         Schema::create('res_booking_insurances', function (Blueprint $table) {
             $table->id();
-            $table->foreignUuid('booking_core_uuid')->references('uuid')->on('booking_cores')->onDelete('cascade');
-            $table->foreignUuid('booking_traveler_uuid')->references('uuid')->on('booking_travelers')->onDelete('cascade');
+            $table->foreignUuid('res_booking_core_uuid')->references('uuid')->on('res_booking_cores')->onDelete('cascade');
+            $table->foreignUuid('res_booking_traveler_uuid')->references('uuid')->on('res_booking_travelers')->onDelete('cascade');
             $table->string('type')->length(50);
             $table->double('subtotal');
             $table->timestamps();

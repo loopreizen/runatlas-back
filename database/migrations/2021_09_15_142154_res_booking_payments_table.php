@@ -15,7 +15,7 @@ class ResBookingPaymentsTable extends Migration
     {
         Schema::create('res_booking_payments', function (Blueprint $table) {
             $table->id();
-            $table->uuid('booking_core_uuid');
+            $table->uuid('res_booking_core_uuid');
             $table->string('mollie_id')->length(40);
             $table->double('amount');
             $table->string('status')->length(30)->default('open');

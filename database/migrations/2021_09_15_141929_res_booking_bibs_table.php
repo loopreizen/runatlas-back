@@ -15,9 +15,9 @@ class ResBookingBibsTable extends Migration
     {
         Schema::create('res_booking_bibs', function (Blueprint $table) {
             $table->id();
-            $table->foreignUuid('booking_core_uuid')->references('uuid')->on('booking_cores')->onDelete('cascade');
+            $table->foreignUuid('res_booking_core_uuid')->references('uuid')->on('res_booking_cores')->onDelete('cascade');
             $table->foreignUuid('arrangement_uuid')->references('uuid')->on('arrangements');
-            $table->uuid('booking_traveler_uuid')->nullable();
+            $table->uuid('res_booking_traveler_uuid')->nullable();
             $table->double('price');
             $table->softDeletes();
             $table->timestamps();

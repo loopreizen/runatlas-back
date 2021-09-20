@@ -15,7 +15,7 @@ class ResBookingExtrasTable extends Migration
     {
         Schema::create('res_booking_extras', function (Blueprint $table) {
             $table->id();
-            $table->uuid('booking_core_uuid');
+            $table->uuid('res_booking_core_uuid');
             $table->unsignedBigInteger('extra_id');
             $table->timestamps();
         });
