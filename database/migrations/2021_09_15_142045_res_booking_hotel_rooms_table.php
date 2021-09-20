@@ -15,7 +15,7 @@ class ResBookingHotelRoomsTable extends Migration
     {
         Schema::create('res_booking_hotel_rooms', function (Blueprint $table) {
             $table->id();
-            $table->foreignUuid('booking_core_uuid')->references('uuid')->on('booking_cores')->onDelete('cascade');
+            $table->foreignUuid('res_booking_core_uuid')->references('uuid')->on('res_booking_cores')->onDelete('cascade');
             $table->foreignUuid('hotel_uuid')->references('uuid')->on('hotels');
             $table->string('room_type');
             $table->double('price_per_person');

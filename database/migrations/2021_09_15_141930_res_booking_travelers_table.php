@@ -15,7 +15,7 @@ class ResBookingTravelersTable extends Migration
     {
         Schema::create('res_booking_travelers', function (Blueprint $table) {
             $table->uuid('uuid')->primary();
-            $table->foreignUuid('booking_core_uuid')->references('uuid')->on('booking_cores')->onDelete('cascade');
+            $table->foreignUuid('res_booking_core_uuid')->references('uuid')->on('res_booking_cores')->onDelete('cascade');
 
             // Booking info
             $table->boolean('leader')->default(false);

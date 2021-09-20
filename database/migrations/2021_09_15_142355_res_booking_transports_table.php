@@ -15,8 +15,8 @@ class ResBookingTransportsTable extends Migration
     {
         Schema::create('res_booking_transports', function (Blueprint $table) {
             $table->id();
-            $table->foreignUuid('booking_core_uuid')->references('uuid')->on('booking_cores')->onDelete('cascade');
-            $table->foreignUuid('booking_traveler_uuid')->references('uuid')->on('booking_travelers');
+            $table->foreignUuid('res_booking_core_uuid')->references('uuid')->on('res_booking_cores')->onDelete('cascade');
+            $table->foreignUuid('res_booking_traveler_uuid')->references('uuid')->on('res_booking_travelers');
             $table->foreignId('arrangement_airport_pivot_id')->references('id')->on('arrangement_airport');
             $table->integer('price')->nullable();
             $table->integer('transfer_price')->nullable();
