@@ -48,6 +48,7 @@ class ResBookingCoresTable extends Migration
             $table->boolean('mail_send')->default(false);
             $table->boolean('completed')->default(false);
             $table->integer('booking_version')->default(1);
+            $table->boolean('wants_newsletter')->default(false);
 
             $table->softDeletes();
             $table->timestamps();
