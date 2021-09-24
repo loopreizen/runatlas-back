@@ -98,15 +98,15 @@
 				<p class="subheader">Uploading a new file will open up a new window. after uploading, refresh the page to see the uploaded files</p>
 				<div class="clearfix">
 					<div class="float-right">
-						<a class="button success round" href="{{ route('bhr-files-create', $hotel->library_uuid) }}" target="_blank"><span class="text white">@icon('b-plus')</span></a>
+						{{-- <a class="button success round" href="{{ route('bhr-files-create', $hotel->library_uuid) }}" target="_blank"><span class="text white">@icon('b-plus')</span></a> --}}
 					</div>
 					<div class="float-left">
-						@foreach ($hotel->files as $file)
+						{{-- @foreach ($hotel->files as $file)
 						<p>
 							<a href="{{ route('bhr-files-edit', [$file->library_uuid, $file->uuid]) }}" class="text warning">@icon('b-pencil')</a> <code><strong>{{ strtoupper(get_last("/", $file->mime_type)) }}</strong></code> {{ $file->name }}<br>
 							<a href="{{ asset('/storage'.$file->path) }}" target="_blank">/storage{{ $file->path }}</a>
 						</p>
-						@endforeach
+						@endforeach --}}
 					</div>
 				</div>
 			</fieldset>
