@@ -22,6 +22,9 @@ class ResBookingCoresTable extends Migration
             $table->date('homecoming_date');
             $table->integer('duration');
             $table->integer('traveler_count');
+            $table->integer('adults');
+            $table->integer('kids')->default(0)->nullable();
+            $table->integer('babies')->default(0)->nullable();
             $table->double('price_total')->nullable();
 
             // Info about leader
