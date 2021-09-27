@@ -20,7 +20,7 @@
     "foundation-sites": "6.5.3",
     "jquery": "^3.5.1",
     "laravel-mix": "^4.0.7",
-    "lodash": "^4.17.20",
+    "lodash": "^4.17.21",
     "motion-ui": "^2.0.3",
     "popper.js": "^1.12",
     "postcss": "^7.0.36",
