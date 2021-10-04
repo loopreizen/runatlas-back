@@ -27,14 +27,15 @@ class CreateResBookingBibOnliesTable extends Migration
             $table->string('phone')->nullable();
 
             # Request details
-            $table->integer('runners')->nullable();
-            $table->integer('supporters')->nullable();
-            $table->integer('kids')->nullable();
+            $table->integer('park_access_adults')->nullable();
+            $table->float('park_access_adult_price')->nullable();
+            $table->integer('park_access_kids')->nullable();
+            $table->float('park_access_kid_price')->nullable();
             $table->json('bibs')->nullable();
             $table->float('price_total')->nullable();
 
             # Extra information
-            $table->text('comment')->nullable();
+            $table->text('comments')->nullable();
             $table->boolean('wants_newsletter')->default(false);
 
             # Statuses
