@@ -177,13 +177,13 @@
 					<div class="cell auto">
 						<div class="grid-x grid-padding-x large-up-4">
 							<div class="cell">
-								{!! Form::inputWithIcon('number', 'bibs_only_runner_price', ucfirst(__('price for a runner')), true, 'b-euro') !!}
+								{!! Form::inputWithIcon('number', 'bibs_only_runner_price', ucfirst(__('price for a runner')), false, 'b-euro') !!}
 							</div>
 							<div class="cell">
-								{!! Form::inputWithIcon('number', 'bibs_only_supporter_price', ucfirst(__('price for a supporter')), true, 'b-euro') !!}
+								{!! Form::inputWithIcon('number', 'bibs_only_supporter_price', ucfirst(__('price for a supporter')), false, 'b-euro') !!}
 							</div>
 							<div class="cell">
-								{!! Form::inputWithIcon('number', 'bibs_only_kid_supporter_price', ucfirst(__('price for a kid supporter')), true, 'b-euro') !!}
+								{!! Form::inputWithIcon('number', 'bibs_only_kid_supporter_price', ucfirst(__('price for a kid supporter')), false, 'b-euro') !!}
 							</div>
 						</div>						
 					</div>
