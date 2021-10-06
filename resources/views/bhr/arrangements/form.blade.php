@@ -85,6 +85,7 @@
 									<li>{!! Form::zfCheckbox('pre_sign_up', 'pre sign-up') !!}</li>
 									<li>{!! Form::zfCheckbox('sold_out', 'sold out') !!}</li>
 									<li>{!! Form::zfCheckbox('on_request', 'on request') !!}</li>
+									<li>{!! Form::zfCheckbox('res_booking_active', 'Res Booking') !!}</li>
 								</ul>
 							</div>
 							<div class="cell auto">
@@ -148,6 +149,58 @@
 							</div>
 						</div>
 						
+					</div>
+				</div>
+			</fieldset>
+
+            <div class="fieldset-footer" style="background-color:#eee; margin-top: 0px; border: 1px solid #cacaca; border-top: 0px;">
+                <div class="clearfix">
+                    <div class="float-right">
+                        <button class="button" type="submit" style="margin: 1.1rem;">Save</button>
+                    </div>
+                </div>
+            </div>
+		</div>
+	</div>
+
+	<div class="grid-x grid-padding-x grid-padding-y" id="date-and-time" style="border-bottom: 1px solid #cacaca">
+		<div class="cell large-3">
+			<h4 class="subheader">@icon('b-ticket') Bibs Only</h4>
+			<p class="lead">Use this section if you want the bibs only route of the booking flow</p>
+		</div>
+		<div class="cell large-9">
+			<fieldset class="fieldset" style="margin-bottom: 0px;">
+				<div class="grid-x grid-padding-x grid-padding-y">
+					<div class="cell auto">{!! Form::zfCheckbox('bibs_only_active', 'Use bibs only route?') !!}</div>		
+				</div>
+				<div class="grid-x grid-padding-x">
+					<div class="cell auto">
+						<div class="grid-x grid-padding-x large-up-4">
+							<div class="cell">
+								{!! Form::inputWithIcon('number', 'bibs_only_runner_price', ucfirst(__('price for a runner')), false, 'b-euro') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('number', 'bibs_only_supporter_price', ucfirst(__('price for a supporter')), false, 'b-euro') !!}
+							</div>
+							<div class="cell">
+								{!! Form::inputWithIcon('number', 'bibs_only_kid_supporter_price', ucfirst(__('price for a kid supporter')), false, 'b-euro') !!}
+							</div>
+						</div>						
+					</div>
+				</div>
+				<div class="grid-x grid-padding-x">
+					<div class="cell auto">
+						<div class="grid-x grid-padding-x large-up-3">
+							<div class="cell">
+								{!! Form::quill('bibs_only_including', null, $arrangement->bibs_only_including ?? null) !!}
+							</div>
+							<div class="cell">
+								{!! Form::quill('bibs_only_excluding', null, $arrangement->bibs_only_excluding ?? null) !!}
+							</div>
+							<div class="cell">
+								{!! Form::quill('bibs_only_description', null, $arrangement->bibs_only_description ?? null) !!}
+							</div>
+						</div>						
 					</div>
 				</div>
 			</fieldset>
@@ -331,39 +384,36 @@
 	var course_quill = new Quill('#course_quill', options);
 	var including_quill = new Quill('#including_quill', options);
 	var excluding_quill = new Quill('#excluding_quill', options);
+	var bibs_only_including_quill = new Quill('#bibs_only_including_quill', options);
+	var bibs_only_excluding_quill = new Quill('#bibs_only_excluding_quill', options);
+	var bibs_only_description_quill = new Quill('#bibs_only_description_quill', options);
 
 	var form = document.querySelector('form');
 	form.onsubmit = function() {
 		
 	  // Populate hidden form on submit
-	  var intro = document.querySelector('input[name=intro]');
-	  var description = document.querySelector('input[name=description]');
-	  var pasta = document.querySelector('input[name=pasta]');
-	  var expo = document.querySelector('input[name=expo]');
-	  var course = document.querySelector('input[name=course]');
-	  var including = document.querySelector('input[name=including]');
-	  var excluding = document.querySelector('input[name=excluding]');
+		var intro = document.querySelector('input[name=intro]');
+		var description = document.querySelector('input[name=description]');
+		var pasta = document.querySelector('input[name=pasta]');
+		var expo = document.querySelector('input[name=expo]');
+		var course = document.querySelector('input[name=course]');
+		var including = document.querySelector('input[name=including]');
+		var excluding = document.querySelector('input[name=excluding]');
+		var bibs_only_including = document.querySelector('input[name=bibs_only_including]');
+		var bibs_only_excluding = document.querySelector('input[name=bibs_only_excluding]');
+		var bibs_only_description = document.querySelector('input[name=bibs_only_description]');
 
-	  intro.value = intro_quill.root.innerHTML;
-	  description.value = description_quill.root.innerHTML;
-	  pasta.value = pasta_quill.root.innerHTML;
-	  expo.value = expo_quill.root.innerHTML;
-	  course.value = course_quill.root.innerHTML;
-	  including.value = including_quill.root.innerHTML;
-	  excluding.value = excluding_quill.root.innerHTML;
+		intro.value = intro_quill.root.innerHTML;
+		description.value = description_quill.root.innerHTML;
+		pasta.value = pasta_quill.root.innerHTML;
+		expo.value = expo_quill.root.innerHTML;
+		course.value = course_quill.root.innerHTML;
+		including.value = including_quill.root.innerHTML;
+		excluding.value = excluding_quill.root.innerHTML;
+		bibs_only_including.value = bibs_only_including_quill.root.innerHTML;
+		bibs_only_excluding.value = bibs_only_excluding_quill.root.innerHTML;
+		bibs_only_description.value = bibs_only_description_quill.root.innerHTML;
 	};
-
-    var quill = new Quill('#editor', {
-        theme: 'snow',
-        modules: {
-            toolbar: {
-                container: toolbarOpts,
-                handlers: {
-                    image: imageHandler
-                }
-            }
-        },
-    });
 
     function imageHandler() {
         var range = this.quill.getSelection();

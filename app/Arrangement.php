@@ -52,7 +52,10 @@ class Arrangement extends Model
 		'allotment' => 'boolean',
 		'no_date_known' => 'boolean',
 		'pre_sign_up' => 'boolean',
-		'shirt_excluded' => 'boolean'
+		'res_booking_active' => 'boolean',
+		'on_request' => 'boolean',
+		'shirt_excluded' => 'boolean',
+		'bibs_only_active' => 'boolean',
 	];
 	protected $appends = [
 		'departure_date_raw',
@@ -290,6 +293,24 @@ class Arrangement extends Model
 			$this->cancelled === true;
 	}
 
+	public function isOnRequest()
+	{
+		return $this->isOnline() &&
+			$this->on_request === true;
+	}
+
+	public function isPreSignUp()
+	{
+		return $this->isOnline() &&
+			$this->pre_sign_up === true;
+	}
+
+	public function isResBooking()
+	{
+		return $this->isOnline() &&
+			$this->res_booking_active === true;
+	}
+
 	public function isSellable()
 	{
 		return $this->isOnline() &&
@@ -303,16 +324,12 @@ class Arrangement extends Model
 			Carbon::parse($this->deadline)->isPast();
 	}
 
-	public function isPreSignUp()
-	{
-		return $this->isOnline() &&
-			$this->pre_sign_up === true;
-	}
-
 	public function isBookable()
 	{
 		return $this->isSellable() &&
 			!$this->isExpired() &&
+			!$this->isResBooking() &&
+			!$this->isOnRequest() &&
 			!$this->isPreSignUp();
 	}
 

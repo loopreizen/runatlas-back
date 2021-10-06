@@ -148,6 +148,7 @@ class ArrangementController extends Controller
         $arrangement->spotlight = checkbox($request->spotlight);
         $arrangement->no_date_known = checkbox($request->no_date_known);
         $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
+        $arrangement->res_booking_active = checkbox($request->res_booking_active);
 
         $arrangement->intro = $request->intro;
         $arrangement->description = $request->description;
@@ -161,6 +162,14 @@ class ArrangementController extends Controller
         $arrangement->event_memory = $request->event_memory;
         $arrangement->warming_up = $request->warming_up;
         $arrangement->creation_method = "manual";
+
+        $arrangement->bibs_only_active = checkbox($request->bibs_only_active);
+        $arrangement->bibs_only_runner_price = $request->bibs_only_runner_price;
+        $arrangement->bibs_only_supporter_price = $request->bibs_only_supporter_price;
+        $arrangement->bibs_only_kid_supporter_price = $request->bibs_only_kid_supporter_price;
+        $arrangement->bibs_only_including = $request->bibs_only_including;
+        $arrangement->bibs_only_excluding = $request->bibs_only_excluding;
+        $arrangement->bibs_only_description = $request->bibs_only_description;
 
         $arrangement->geo_expo = $this->formatGeo($request->expo_address);
         $arrangement->geo_start = $this->formatGeo($request->start_address);
@@ -235,8 +244,8 @@ class ArrangementController extends Controller
         // }
 
         return view('bhr.arrangements.form', compact('wp', 'des_selection', 'dis_selection', 'arrangement', 
-                                                     'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps', 
-                                                     'slides', 'bas_suppliers'));
+                                                    'selection', 'd', 'l', 'headers', 'squares', 'cards', 'maps', 
+                                                    'slides', 'bas_suppliers'));
     }
 
     public function update($wp, Request $request, Arrangement $arrangement)
@@ -275,6 +284,7 @@ class ArrangementController extends Controller
         $arrangement->spotlight = checkbox($request->spotlight);
         $arrangement->no_date_known = checkbox($request->no_date_known);
         $arrangement->pre_sign_up = checkbox($request->pre_sign_up);
+        $arrangement->res_booking_active = checkbox($request->res_booking_active);
 
         $arrangement->intro = $request->intro;
         $arrangement->description = $request->description;
@@ -287,6 +297,14 @@ class ArrangementController extends Controller
         $arrangement->weather = $request->weather;
         $arrangement->event_memory = $request->event_memory;
         $arrangement->warming_up = $request->warming_up;
+
+        $arrangement->bibs_only_active = checkbox($request->bibs_only_active);
+        $arrangement->bibs_only_runner_price = $request->bibs_only_runner_price;
+        $arrangement->bibs_only_supporter_price = $request->bibs_only_supporter_price;
+        $arrangement->bibs_only_kid_supporter_price = $request->bibs_only_kid_supporter_price;
+        $arrangement->bibs_only_including = $request->bibs_only_including;
+        $arrangement->bibs_only_excluding = $request->bibs_only_excluding;
+        $arrangement->bibs_only_description = $request->bibs_only_description;
 
         $arrangement->geo_expo = $this->formatGeo($request->expo_address);
         $arrangement->geo_start = $this->formatGeo($request->start_address);
@@ -391,18 +409,27 @@ class ArrangementController extends Controller
         $copy->spotlight = false;
         $copy->no_date_known = false;
         $copy->pre_sign_up = false;
+        $copy->res_booking_active = false;
 
         $copy->intro = $arrangement->intro;
         $copy->description = $arrangement->description;
         $copy->including = $arrangement->including;
         $copy->excluding = $arrangement->excluding;
-        $arrangement->shirt_excluded = false;
+        $copy->shirt_excluded = false;
         $copy->pasta = $arrangement->pasta;
         $copy->expo = $arrangement->expo;
         $copy->course = $arrangement->course;
         $copy->weather = $arrangement->weather;
         $copy->event_memory = $arrangement->event_memory;
         $copy->creation_method = "manual copy";
+
+        $copy->bibs_only_active = checkbox($request->bibs_only_active);
+        $copy->bibs_only_runner_price = $request->bibs_only_runner_price;
+        $copy->bibs_only_supporter_price = $request->bibs_only_supporter_price;
+        $copy->bibs_only_kid_supporter_price = $request->bibs_only_kid_supporter_price;
+        $copy->bibs_only_including = $request->bibs_only_including;
+        $copy->bibs_only_excluding = $request->bibs_only_excluding;
+        $copy->bibs_only_description = $request->bibs_only_description;
 
         $copy->geo_expo  = $arrangement->geo_expo;
         $copy->geo_start = $arrangement->geo_start;
