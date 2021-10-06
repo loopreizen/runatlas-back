@@ -55,6 +55,7 @@ class Arrangement extends Model
 		'res_booking_active' => 'boolean',
 		'on_request' => 'boolean',
 		'shirt_excluded' => 'boolean',
+		'bibs_only_active' => 'boolean',
 	];
 	protected $appends = [
 		'departure_date_raw',
