@@ -14,7 +14,7 @@ class AddBibsOnlyFieldsToArrangementsTable extends Migration
     public function up()
     {
         Schema::table('arrangements', function (Blueprint $table) {
-            $table->boolean('bibs_only_active')->after('airtrade_api_active')->default(false);
+            $table->boolean('bibs_only_active')->after('no_date_known')->default(false);
             $table->double('bibs_only_runner_price')->after('price')->nullable();
             $table->double('bibs_only_supporter_price')->after('bibs_only_runner_price')->nullable();
             $table->double('bibs_only_kid_supporter_price')->after('bibs_only_supporter_price')->nullable();
