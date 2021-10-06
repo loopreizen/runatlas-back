@@ -17,6 +17,7 @@ class CreateResBookingBibOnliesTable extends Migration
             $table->uuid('uuid')->primary();
 
             # Reservation info
+            $table->string('arrangement_uuid')->nullable();
             $table->string('code')->length(25);
 
             # Contact info
