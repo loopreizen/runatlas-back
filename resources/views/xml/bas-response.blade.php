@@ -103,13 +103,12 @@
 					<AccommodationID>{{ $booking->code }}_ACCO</AccommodationID>
 					<DateArrive>{{ cpdate($booking->departure_date)->format('Y-m-d') }}</DateArrive>
 					<DateDepart>{{ cpdate($booking->homecoming_date)->format('Y-m-d') }}</DateDepart>
-					<RoomAssignment>
 @foreach ($booking->hotel_rooms as $room)
-						<Room>
+					<RoomAssignment>
 							<RoomID>{{ $room->id }}</RoomID>
 							<Quantity>1</Quantity>
 							<BoardAssignment>
-								<BoardType />
+								<BoardType>LG</BoardType>
 @foreach($room->travelers as $t)
 								<PaxID>{{ $t->uuid }}</PaxID>
 @endforeach
@@ -117,9 +116,8 @@
 @foreach($room->travelers as $t)
 							<PaxID>{{ $t->uuid }}</PaxID>
 @endforeach
-						</Room>
-@endforeach
 					</RoomAssignment>
+@endforeach
 				</AccommodationAssignment>
 @if(count($booking->bibs) >= 1)
 @foreach($booking->bibs as $bib)
@@ -227,6 +225,9 @@
 						<AccommodationType ID="1" Code="HOT">Hotel</AccommodationType>
 						<Name>{{ $chosen_hotel->name }}</Name>
 						<Class />
+						<Boards>
+							<Board Type="LG" ID="LG" Addition="0">Logies</Board>
+						</Boards>
 						<Country Code="{{ $chosen_hotel->geo->country->code }}">{{ ucfirst($chosen_hotel->geo->country->name) }}</Country>
 						<Place>{{ ucfirst($chosen_hotel->geo->city) }}</Place>
 						<Description />
@@ -239,14 +240,18 @@
 								<Hash />
 								<ID>{{ $room->id }}</ID>
 								<Type>1PK</Type>
-								<Name>SINGLEROOM</Name>
+								<Name>Single room</Name>
 								<Supplier ID="{{ $chosen_hotel->basSupplier->code }}" Code="{{ $chosen_hotel->basSupplier->code }}">{{ $chosen_hotel->basSupplier->brand }}</Supplier>
 								<MinOccupancy>1</MinOccupancy>
 								<MaxOccupancy>1</MaxOccupancy>
-								<Allotment>1</Allotment>
-								<Boards />
+								<Allotment>99</Allotment>
+								<RequiredNumber>1</RequiredNumber>
+								<Boards>
+									<Board Type="LG" ID="LG" Addition="0">Logies</Board>
+								</Boards>
 								<PriceInfo>
 									<Price Currency="EUR" PricePer="KA" NetPrice="{{ $room->truetotal*100 }}">{{ $room->truetotal*100 }}</Price>
+									<Occupancy>1</Occupancy>
 								</PriceInfo>
 								<Status>
 									<StatusID>1</StatusID>
@@ -259,14 +264,18 @@
 								<Hash />
 								<ID>{{ $room->id }}</ID>
 								<Type>3PK</Type>
-								<Name>TRIPLEROOM</Name>
+								<Name>Triple room</Name>
 								<Supplier ID="{{ $chosen_hotel->basSupplier->code }}" Code="{{ $chosen_hotel->basSupplier->code }}">{{ $chosen_hotel->basSupplier->brand }}</Supplier>
 								<MinOccupancy>3</MinOccupancy>
 								<MaxOccupancy>3</MaxOccupancy>
-								<Allotment>1</Allotment>
-								<Boards />
+								<Allotment>99</Allotment>
+								<RequiredNumber>1</RequiredNumber>
+								<Boards>
+									<Board Type="LG" ID="LG" Addition="0">Logies</Board>
+								</Boards>
 								<PriceInfo>
 									<Price Currency="EUR" NetPrice="{{ $room->truetotal*100 }}">{{ $room->truetotal*100 }}</Price>
+									<Occupancy>3</Occupancy>
 								</PriceInfo>
 								<Status>
 									<StatusID>1</StatusID>
@@ -279,14 +288,18 @@
 								<Hash />
 								<ID>{{ $room->id }}</ID>
 								<Type>2PK</Type>
-								<Name>DOUBLEROOM</Name>
+								<Name>Double room</Name>
 								<Supplier ID="{{ $chosen_hotel->basSupplier->code }}" Code="{{ $chosen_hotel->basSupplier->code }}">{{ $chosen_hotel->basSupplier->brand }}</Supplier>
 								<MinOccupancy>2</MinOccupancy>
 								<MaxOccupancy>2</MaxOccupancy>
-								<Allotment>1</Allotment>
-								<Boards />
+								<Allotment>99</Allotment>
+								<RequiredNumber>1</RequiredNumber>
+								<Boards>
+									<Board Type="LG" ID="LG" Addition="0">Logies</Board>
+								</Boards>
 								<PriceInfo>
 									<Price Currency="EUR" NetPrice="{{ $room->truetotal*100 }}">{{ $room->truetotal*100 }}</Price>
+									<Occupancy>2</Occupancy>
 								</PriceInfo>
 								<Status>
 									<StatusID>1</StatusID>
@@ -397,11 +410,11 @@
 						<DateOutbound>{{ cpdate($bib->arrangement->event_date)->format('Y-m-d') }}</DateOutbound>
 						<Description>Startbewijs voor {{ $bib->arrangement->basSupplier->code }}</Description>
 						<PriceInfo>
-							<Price Currency="EUR" PricePer="TP" NetPrice="{{ $bib->arrangement->price*100 }}">{{ $bib->arrangement->price*100 }}</Price>
+							<Price Currency="EUR" PricePer="PA" NetPrice="{{ $bib->arrangement->price*100 }}">{{ $bib->arrangement->price*100 }}</Price>
 							<PriceDetails>
-								<PriceDescription />
+								<PriceDescription>Startbewijs voor {{ $bib->arrangement->basSupplier->code }}</PriceDescription>
 								<PriceCode>1</PriceCode>
-								<Price Currency="EUR" PricePer="TP">{{ $bib->arrangement->price*100 }}</Price>
+								<Price Currency="EUR" PricePer="PA">{{ $bib->arrangement->price*100 }}</Price>
 								<Quantity>1</Quantity>
 							</PriceDetails>
 						</PriceInfo>
@@ -431,6 +444,14 @@
 							<PriceDescription>SGR Fee</PriceDescription>
 							<PriceCode>608</PriceCode>
 							<Price Currency="EUR" PricePer="PA">{{ ($booking->traveler_count*5)*100 }}</Price>
+							<Quantity>1</Quantity>
+						</PriceDetails>
+					</PriceInfo>
+					<PriceInfo>
+						<PriceDetails>
+							<PriceDescription>Calamiteitenfonds</PriceDescription>
+							<PriceCode>500</PriceCode>
+							<Price Currency="EUR" PricePer="PA">250</Price>
 							<Quantity>1</Quantity>
 						</PriceDetails>
 					</PriceInfo>
@@ -534,7 +555,7 @@
 				</PriceInfo>
 @endif
 				<PriceInfo Type="SGR">
-					<Description>SGR FEE</Description>
+					<Description>SGR heffing</Description>
 					<Price>{{ ($booking->traveler_count*5)*100 }}</Price>
 				</PriceInfo>
 				<Contact>

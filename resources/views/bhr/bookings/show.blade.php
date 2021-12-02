@@ -248,6 +248,7 @@
                     @else --}}
                 @bhrtable
                     @slot('thead')
+                    <th>{{ ucfirst(__('supplier')) }}</th>
                     <th>{{ ucfirst(__('hotel name')) }}</th>
                     <th>{{ ucfirst(__('roomtype')) }}</th>
                     <th>{{ ucfirst(__('travelers')) }}</th>
@@ -255,12 +256,13 @@
                     <th>{{ ucfirst(__('Total Price')) }}</th>
                     @endslot
                         @foreach ($booking->hotel_rooms as $room)
-                        <tr> 
+                        <tr>
+                            <td>{{ $room->hotel->bas_supplier }}</td> 
                             <td>{{ $room->hotel->name }}</td>
                             <td>{{ $room->room_type }}</td>
                             <td>
                             @foreach ($room->travelers as $traveler)
-                                {{ $traveler->first_name }}
+                                {{ $traveler->first_name }},
                             @endforeach
                             </td>
                             {{-- <td>{{ $room->travelers }}</td> --}}
