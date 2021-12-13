@@ -1,0 +1,906 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DynamicPackageMessage VersionID="1.0">
+  <Control Language="NL" Culture="nl-NL" Test="ja">
+    <Extended>
+      <SendingServer/>
+      <SendingAppID/>
+    </Extended>
+    <XRequestID/>
+    <CustomerIP/>
+    <SenderSessionID/>
+    <Date>2021-11-29</Date>
+    <Time>11:46</Time>
+    <SenderID/>
+    <SenderLocalID>9998</SenderLocalID>
+    <SenderRemoteID/>
+    <RequestID>RecapBooking</RequestID>
+  </Control>
+  <DPResponse>
+    <RecapResponse>
+      <ProvidersInThisBooking>
+        <Provider Type="Flight">
+          <Name>KLM</Name>
+          <Supplier ID="KLMN">KLM Nederland</Supplier>
+        </Provider>
+        <Provider Type="Accommodation">
+          <Name>ILISSOS</Name>
+          <Supplier ID="ILISSOS">Ilissos Hotel</Supplier>
+        </Provider>
+        <Provider Type="Transfer">
+          <Name>ATHM</Name>
+          <Supplier ID="ATHM">Athene Marathon</Supplier>
+        </Provider>
+      </ProvidersInThisBooking>
+      <NumberOfAdults>8</NumberOfAdults>
+      <PaxDetails>
+        <PaxDescription>
+          <PaxID>8e26c8ba-5101-11ec-b287-00155d01940c</PaxID>
+          <GivenNames>Test</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e2a189e-5101-11ec-8eec-00155d01940c</PaxID>
+          <GivenNames>Testelijn</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>V</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e2cbcb6-5101-11ec-afc0-00155d01940c</PaxID>
+          <GivenNames>Testeen</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e2e94c8-5101-11ec-b5fb-00155d01940c</PaxID>
+          <GivenNames>Testtwee</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e304a66-5101-11ec-8e72-00155d01940c</PaxID>
+          <GivenNames>Testdrie</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e3234de-5101-11ec-8fb8-00155d01940c</PaxID>
+          <GivenNames>Testvier</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e344e90-5101-11ec-aef3-00155d01940c</PaxID>
+          <GivenNames>Testvijf</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <PaxDescription>
+          <PaxID>8e36d502-5101-11ec-8859-00155d01940c</PaxID>
+          <GivenNames>Testzes</GivenNames>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <DateOfBirth>1970-01-01</DateOfBirth>
+          <Gender>M</Gender>
+          <Nationality Code="NL">NL</Nationality>
+        </PaxDescription>
+        <HomeStay>
+          <GivenNames>Developerino</GivenNames>
+          <Initials/>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <TelHome>
+            <CountryCode>+31</CountryCode>
+            <AreaNumber/>
+            <ClientNumber>010-4971180</ClientNumber>
+          </TelHome>
+        </HomeStay>
+        <Contact>
+          <FirstName>Test</FirstName>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <Gender>M</Gender>
+          <DateOfBirth/>
+          <Street>Escudostraat 2</Street>
+          <HouseNumber>1</HouseNumber>
+          <Zipcode>2991XV</Zipcode>
+          <Place>Barendrecht</Place>
+          <Country Code="NL">NL</Country>
+          <TelHome>
+            <CountryCode>+31</CountryCode>
+            <AreaNumber/>
+            <ClientNumber>010-4971180</ClientNumber>
+          </TelHome>
+          <TelMobile>
+            <CountryCode>0</CountryCode>
+            <AreaNumber/>
+            <ClientNumber/>
+          </TelMobile>
+          <Email>danny@loopreizen.nl</Email>
+        </Contact>
+      </PaxDetails>
+      <PaxAssignments>
+        <FlightAssignment>
+          <FlightID>LRNL-MFFM-SE4Z_FLIGHT</FlightID>
+          <DateDepart>2022-11-12</DateDepart>
+          <DateArrive>2022-11-16</DateArrive>
+          <PaxID>8e26c8ba-5101-11ec-b287-00155d01940c</PaxID>
+          <PaxID>8e2a189e-5101-11ec-8eec-00155d01940c</PaxID>
+          <PaxID>8e2cbcb6-5101-11ec-afc0-00155d01940c</PaxID>
+          <PaxID>8e2e94c8-5101-11ec-b5fb-00155d01940c</PaxID>
+          <PaxID>8e304a66-5101-11ec-8e72-00155d01940c</PaxID>
+          <PaxID>8e3234de-5101-11ec-8fb8-00155d01940c</PaxID>
+          <PaxID>8e344e90-5101-11ec-aef3-00155d01940c</PaxID>
+          <PaxID>8e36d502-5101-11ec-8859-00155d01940c</PaxID>
+        </FlightAssignment>
+        <AccommodationAssignment>
+          <AccommodationID>LRNL-MFFM-SE4Z_ACCO</AccommodationID>
+          <DateArrive>2022-11-12</DateArrive>
+          <DateDepart>2022-11-16</DateDepart>
+          <RoomAssignment>
+            <RoomID>680</RoomID>
+            <Quantity>1</Quantity>
+            <BoardAssignment>
+              <BoardType>LG</BoardType>
+              <PaxID>8e26c8ba-5101-11ec-b287-00155d01940c</PaxID>
+              <PaxID>8e2a189e-5101-11ec-8eec-00155d01940c</PaxID>
+            </BoardAssignment>
+            <PaxID>8e26c8ba-5101-11ec-b287-00155d01940c</PaxID>
+            <PaxID>8e2a189e-5101-11ec-8eec-00155d01940c</PaxID>
+          </RoomAssignment>
+          <RoomAssignment>
+            <RoomID>681</RoomID>
+            <Quantity>1</Quantity>
+            <BoardAssignment>
+              <BoardType>LG</BoardType>
+              <PaxID>8e2cbcb6-5101-11ec-afc0-00155d01940c</PaxID>
+              <PaxID>8e2e94c8-5101-11ec-b5fb-00155d01940c</PaxID>
+            </BoardAssignment>
+            <PaxID>8e2cbcb6-5101-11ec-afc0-00155d01940c</PaxID>
+            <PaxID>8e2e94c8-5101-11ec-b5fb-00155d01940c</PaxID>
+          </RoomAssignment>
+          <RoomAssignment>
+            <RoomID>682</RoomID>
+            <Quantity>1</Quantity>
+            <BoardAssignment>
+              <BoardType>LG</BoardType>
+              <PaxID>8e304a66-5101-11ec-8e72-00155d01940c</PaxID>
+              <PaxID>8e3234de-5101-11ec-8fb8-00155d01940c</PaxID>
+            </BoardAssignment>
+            <PaxID>8e304a66-5101-11ec-8e72-00155d01940c</PaxID>
+            <PaxID>8e3234de-5101-11ec-8fb8-00155d01940c</PaxID>
+          </RoomAssignment>
+          <RoomAssignment>
+            <RoomID>683</RoomID>
+            <Quantity>1</Quantity>
+            <BoardAssignment>
+              <BoardType>LG</BoardType>
+              <PaxID>8e344e90-5101-11ec-aef3-00155d01940c</PaxID>
+              <PaxID>8e36d502-5101-11ec-8859-00155d01940c</PaxID>
+            </BoardAssignment>
+            <PaxID>8e344e90-5101-11ec-aef3-00155d01940c</PaxID>
+            <PaxID>8e36d502-5101-11ec-8859-00155d01940c</PaxID>
+          </RoomAssignment>
+        </AccommodationAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_BIBS_713</TransferID>
+          <DateInBound>2022-11-14</DateInBound>
+          <DateOutBound>2022-11-14</DateOutBound>
+          <PaxId>8e26c8ba-5101-11ec-b287-00155d01940c</PaxId>
+        </TransferAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_BIBS_714</TransferID>
+          <DateInBound>2022-11-14</DateInBound>
+          <DateOutBound>2022-11-14</DateOutBound>
+          <PaxId>8e2a189e-5101-11ec-8eec-00155d01940c</PaxId>
+        </TransferAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_BIBS_715</TransferID>
+          <DateInBound>2022-11-14</DateInBound>
+          <DateOutBound>2022-11-14</DateOutBound>
+          <PaxId>8e2cbcb6-5101-11ec-afc0-00155d01940c</PaxId>
+        </TransferAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_BIBS_716</TransferID>
+          <DateInBound>2022-11-14</DateInBound>
+          <DateOutBound>2022-11-14</DateOutBound>
+          <PaxId>8e2e94c8-5101-11ec-b5fb-00155d01940c</PaxId>
+        </TransferAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_BIBS_717</TransferID>
+          <DateInBound>2022-11-14</DateInBound>
+          <DateOutBound>2022-11-14</DateOutBound>
+          <PaxId>8e304a66-5101-11ec-8e72-00155d01940c</PaxId>
+        </TransferAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_BIBS_718</TransferID>
+          <DateInBound>2022-11-14</DateInBound>
+          <DateOutBound>2022-11-14</DateOutBound>
+          <PaxId>8e3234de-5101-11ec-8fb8-00155d01940c</PaxId>
+        </TransferAssignment>
+        <TransferAssignment>
+          <TransferID>LRNL-MFFM-SE4Z_TRNS</TransferID>
+          <DateInbound>2022-11-12</DateInbound>
+          <DateOutbound>2022-11-16</DateOutbound>
+          <PaxID>8e26c8ba-5101-11ec-b287-00155d01940c</PaxID>
+          <PaxID>8e2a189e-5101-11ec-8eec-00155d01940c</PaxID>
+          <PaxID>8e2cbcb6-5101-11ec-afc0-00155d01940c</PaxID>
+          <PaxID>8e2e94c8-5101-11ec-b5fb-00155d01940c</PaxID>
+          <PaxID>8e304a66-5101-11ec-8e72-00155d01940c</PaxID>
+          <PaxID>8e3234de-5101-11ec-8fb8-00155d01940c</PaxID>
+          <PaxID>8e344e90-5101-11ec-aef3-00155d01940c</PaxID>
+          <PaxID>8e36d502-5101-11ec-8859-00155d01940c</PaxID>
+          <FlightAssignment>
+            <Inbound>
+              <AirportDepart>AMS</AirportDepart>
+              <AirportArrive>ATH</AirportArrive>
+              <DateTimeDepart Date="2022-11-12" Time="1225"/>
+              <DateTimeArrive Date="2022-11-12" Time="1635"/>
+              <FlightNumber>KL1575</FlightNumber>
+              <Supplier ID="KLMN" Code="KLMN">KLM Nederland</Supplier>
+            </Inbound>
+            <Outbound>
+              <AirportDepart>ATH</AirportDepart>
+              <AirportArrive>AMS</AirportArrive>
+              <DateTimeDepart Date="2022-11-16" Time="1720"/>
+              <DateTimeArrive Date="2022-11-16" Time="2000"/>
+              <FlightNumber>KL1576</FlightNumber>
+              <Supplier ID="KLMN" Code="KLMN">KLM Nederland</Supplier>
+            </Outbound>
+          </FlightAssignment>
+          <AccommodationAssignment>
+            <Name>Ilissos</Name>
+            <Place>Athene</Place>
+            <Street>Kallirrois</Street>
+            <HouseNumber>72</HouseNumber>
+          </AccommodationAssignment>
+        </TransferAssignment>
+      </PaxAssignments>
+      <Segments>
+        <Flights>
+          <Flight SegmentCount="1" ID="LRNL-MFFM-SE4Z_FLIGHT">
+            <Provider>LRNL-MFFM-SE4Z_FLIGHT</Provider>
+            <ProviderName>KLM Nederland</ProviderName>
+            <Type>Return</Type>
+            <FlightTo>
+              <Stopovers Available="no" Amount="0">
+                <Stopover Sequence="0">
+                  <AirportDepart Code="AMS">AMS</AirportDepart>
+                  <AirportArrive Code="ATH">ATH</AirportArrive>
+                  <DateTimeDepart Date="2022-11-12" Time="1225"/>
+                  <DateTimeArrive Date="2022-11-12" Time="1635"/>
+                  <FlightNumber>KL1575</FlightNumber>
+                  <Class/>
+                  <Supplier ID="KLMN" Code="KLMN">KLM Nederland</Supplier>
+                </Stopover>
+              </Stopovers>
+              <AirportDepart Code="AMS">AMS</AirportDepart>
+              <AirportArrive Code="ATH">ATH</AirportArrive>
+              <DateTimeDepart Date="2022-11-12" Time="1225"/>
+              <DateTimeArrive Date="2022-11-12" Time="1635"/>
+              <FlightNumber>KL1575</FlightNumber>
+              <Classes/>
+              <Supplier ID="KLMN" Code="KLMN">KLM Nederland</Supplier>
+            </FlightTo>
+            <FlightFrom>
+              <Stopovers Available="no" Amount="0">
+                <Stopover Sequence="0">
+                  <AirportDepart ID="84" Code="ATH">ATH</AirportDepart>
+                  <AirportArrive ID="66" Code="AMS">AMS</AirportArrive>
+                  <DateTimeDepart Date="2022-11-16" Time="1720"/>
+                  <DateTimeArrive Date="2022-11-16" Time="2000"/>
+                  <FlightNumber>KL1576</FlightNumber>
+                  <Class/>
+                  <Supplier ID="KLMN" Code="KLMN">KLM Nederland</Supplier>
+                </Stopover>
+              </Stopovers>
+              <AirportDepart ID="84" Code="ATH">ATH</AirportDepart>
+              <AirportArrive ID="66" Code="AMS">AMS</AirportArrive>
+              <DateTimeDepart Date="2022-11-16" Time="1720"/>
+              <DateTimeArrive Date="2022-11-16" Time="2000"/>
+              <FlightNumber>KL1576</FlightNumber>
+              <Classes/>
+              <Supplier ID="KLMN" Code="KLMN">KLM Nederland</Supplier>
+            </FlightFrom>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="35000">35000</Price>
+            </PriceInfo>
+          </Flight>
+        </Flights>
+        <Accommodations>
+          <Accommodation SegmentCount="1" ID="LRNL-MFFM-SE4Z_ACCO" WaverunnerID="" Label="">
+            <Provider>ILISSOS</Provider>
+            <ProviderName>Ilissos</ProviderName>
+            <Dates Arrive="2022-11-12" Depart="2022-11-16"/>
+            <AccommodationType ID="1" Code="HOT">Hotel</AccommodationType>
+            <Name>Ilissos</Name>
+            <Class/>
+            <Boards>
+              <Board Type="LG" ID="LG" Addition="0">Logies</Board>
+            </Boards>
+            <Country Code="GR">Greece</Country>
+            <Place>Athene</Place>
+            <Description/>
+            <Image/>
+            <Rooms>
+              <Room>
+                <Hash/>
+                <ID>680</ID>
+                <Type>2PK</Type>
+                <Name>Double room</Name>
+                <Supplier ID="ILISSOS" Code="ILISSOS">Ilissos Hotel</Supplier>
+                <MinOccupancy>2</MinOccupancy>
+                <MaxOccupancy>2</MaxOccupancy>
+                <Allotment>99</Allotment>
+                <RequiredNumber>1</RequiredNumber>
+                <Boards>
+                  <Board Type="LG" ID="LG" Addition="0">Logies</Board>
+                </Boards>
+                <PriceInfo>
+                  <Price Currency="EUR" NetPrice="66000">66000</Price>
+                  <Occupancy>2</Occupancy>
+                </PriceInfo>
+                <Status>
+                  <StatusID>1</StatusID>
+                  <Description>OK</Description>
+                </Status>
+              </Room>
+              <Room>
+                <Hash/>
+                <ID>681</ID>
+                <Type>2PK</Type>
+                <Name>Double room</Name>
+                <Supplier ID="ILISSOS" Code="ILISSOS">Ilissos Hotel</Supplier>
+                <MinOccupancy>2</MinOccupancy>
+                <MaxOccupancy>2</MaxOccupancy>
+                <Allotment>99</Allotment>
+                <RequiredNumber>1</RequiredNumber>
+                <Boards>
+                  <Board Type="LG" ID="LG" Addition="0">Logies</Board>
+                </Boards>
+                <PriceInfo>
+                  <Price Currency="EUR" NetPrice="66000">66000</Price>
+                  <Occupancy>2</Occupancy>
+                </PriceInfo>
+                <Status>
+                  <StatusID>1</StatusID>
+                  <Description>OK</Description>
+                </Status>
+              </Room>
+              <Room>
+                <Hash/>
+                <ID>682</ID>
+                <Type>2PK</Type>
+                <Name>Double room</Name>
+                <Supplier ID="ILISSOS" Code="ILISSOS">Ilissos Hotel</Supplier>
+                <MinOccupancy>2</MinOccupancy>
+                <MaxOccupancy>2</MaxOccupancy>
+                <Allotment>99</Allotment>
+                <RequiredNumber>1</RequiredNumber>
+                <Boards>
+                  <Board Type="LG" ID="LG" Addition="0">Logies</Board>
+                </Boards>
+                <PriceInfo>
+                  <Price Currency="EUR" NetPrice="66000">66000</Price>
+                  <Occupancy>2</Occupancy>
+                </PriceInfo>
+                <Status>
+                  <StatusID>1</StatusID>
+                  <Description>OK</Description>
+                </Status>
+              </Room>
+              <Room>
+                <Hash/>
+                <ID>683</ID>
+                <Type>2PK</Type>
+                <Name>Double room</Name>
+                <Supplier ID="ILISSOS" Code="ILISSOS">Ilissos Hotel</Supplier>
+                <MinOccupancy>2</MinOccupancy>
+                <MaxOccupancy>2</MaxOccupancy>
+                <Allotment>99</Allotment>
+                <RequiredNumber>1</RequiredNumber>
+                <Boards>
+                  <Board Type="LG" ID="LG" Addition="0">Logies</Board>
+                </Boards>
+                <PriceInfo>
+                  <Price Currency="EUR" NetPrice="66000">66000</Price>
+                  <Occupancy>2</Occupancy>
+                </PriceInfo>
+                <Status>
+                  <StatusID>1</StatusID>
+                  <Description>OK</Description>
+                </Status>
+              </Room>
+            </Rooms>
+            <ExtendedInformation/>
+          </Accommodation>
+        </Accommodations>
+        <Transfers>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_713">
+            <Provider>ATHM</Provider>
+            <ProviderName>Athene Marathon</ProviderName>
+            <SearchType>Return</SearchType>
+            <Description>Startbewijs voor ATHM</Description>
+            <DateTimeInbound Date="2022-11-14" Time="0800"/>
+            <DateTimeOutbound Date="2022-11-14" Time="0800"/>
+            <Name>ATHM</Name>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="10000">10000</Price>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_714">
+            <Provider>ATHM</Provider>
+            <ProviderName>Athene Marathon</ProviderName>
+            <SearchType>Return</SearchType>
+            <Description>Startbewijs voor ATHM</Description>
+            <DateTimeInbound Date="2022-11-14" Time="0800"/>
+            <DateTimeOutbound Date="2022-11-14" Time="0800"/>
+            <Name>ATHM</Name>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="10000">10000</Price>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_715">
+            <Provider>ATHM</Provider>
+            <ProviderName>Athene Marathon</ProviderName>
+            <SearchType>Return</SearchType>
+            <Description>Startbewijs voor ATHM</Description>
+            <DateTimeInbound Date="2022-11-14" Time="0800"/>
+            <DateTimeOutbound Date="2022-11-14" Time="0800"/>
+            <Name>ATHM</Name>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="10000">10000</Price>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_716">
+            <Provider>ATHM</Provider>
+            <ProviderName>Athene Marathon</ProviderName>
+            <SearchType>Return</SearchType>
+            <Description>Startbewijs voor ATHM</Description>
+            <DateTimeInbound Date="2022-11-14" Time="0800"/>
+            <DateTimeOutbound Date="2022-11-14" Time="0800"/>
+            <Name>ATHM</Name>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="10000">10000</Price>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_717">
+            <Provider>ATHM</Provider>
+            <ProviderName>Athene Marathon</ProviderName>
+            <SearchType>Return</SearchType>
+            <Description>Startbewijs voor ATHM</Description>
+            <DateTimeInbound Date="2022-11-14" Time="0800"/>
+            <DateTimeOutbound Date="2022-11-14" Time="0800"/>
+            <Name>ATHM</Name>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="10000">10000</Price>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_718">
+            <Provider>ATHM</Provider>
+            <ProviderName>Athene Marathon</ProviderName>
+            <SearchType>Return</SearchType>
+            <Description>Startbewijs voor ATHM</Description>
+            <DateTimeInbound Date="2022-11-14" Time="0800"/>
+            <DateTimeOutbound Date="2022-11-14" Time="0800"/>
+            <Name>ATHM</Name>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="10000">10000</Price>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_TRNS">
+            <Provider>LRNL-MFFM-SE4Z_TRNS</Provider>
+            <ProviderName/>
+            <SearchType>Return</SearchType>
+            <Airport Code="ATH"/>
+            <Location>Ilissos</Location>
+            <DateTimeInbound Date="2022-11-12" Time="0000"/>
+            <DateTimeOutbound Date="2022-11-16" Time="0000"/>
+            <Name/>
+            <TravelTime/>
+            <Description/>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="0">0</Price>
+            </PriceInfo>
+          </Transfer>
+        </Transfers>
+      </Segments>
+      <AdditionalProducts/>
+      <PricesResponse>
+        <Flights>
+          <Flight ID="LRNL-MFFM-SE4Z_FLIGHT">
+            <Provider>LRNL-MFFM-SE4Z_FLIGHT</Provider>
+            <Type>Return</Type>
+            <DateDepart>2022-11-12</DateDepart>
+            <DateArrive>2022-11-16</DateArrive>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="35000">35000</Price>
+              <PriceDetails>
+                <PriceDescription>AMS - ATH</PriceDescription>
+                <PriceCode>001</PriceCode>
+                <Price Currency="EUR" PricePer="PA">17500</Price>
+                <SegmentType>Outbound</SegmentType>
+                <Quantity>8</Quantity>
+              </PriceDetails>
+              <PriceDetails>
+                <PriceDescription>ATH - AMS</PriceDescription>
+                <PriceCode>001</PriceCode>
+                <Price Currency="EUR" PricePer="PA">17500</Price>
+                <SegmentType>Inbound</SegmentType>
+                <Quantity>8</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+            <Message>
+              <MessageID>0</MessageID>
+              <MessageType>erratum</MessageType>
+              <Description/>
+            </Message>
+          </Flight>
+        </Flights>
+        <Accommodations>
+          <Accommodation ID="LRNL-MFFM-SE4Z_ACCO">
+            <Provider>ILISSOS</Provider>
+            <DateArrive>2022-11-12</DateArrive>
+            <DateDepart>2022-11-16</DateDepart>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="264000">264000</Price>
+              <PriceDetails>
+                <PriceDescription>doubleroom</PriceDescription>
+                <PriceCode>001</PriceCode>
+                <Price currency="EUR" Price="PA">66000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+              <PriceDetails>
+                <PriceDescription>doubleroom</PriceDescription>
+                <PriceCode>001</PriceCode>
+                <Price currency="EUR" Price="PA">66000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+              <PriceDetails>
+                <PriceDescription>doubleroom</PriceDescription>
+                <PriceCode>001</PriceCode>
+                <Price currency="EUR" Price="PA">66000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+              <PriceDetails>
+                <PriceDescription>doubleroom</PriceDescription>
+                <PriceCode>001</PriceCode>
+                <Price currency="EUR" Price="PA">66000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Accommodation>
+        </Accommodations>
+        <Transfers>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_713" Type="et">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <Description>Startbewijs voor ATHM</Description>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="PA" NetPrice="10000">10000</Price>
+              <PriceDetails>
+                <PriceDescription>Startbewijs voor ATHM</PriceDescription>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="PA">10000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_714" Type="et">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <Description>Startbewijs voor ATHM</Description>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="PA" NetPrice="10000">10000</Price>
+              <PriceDetails>
+                <PriceDescription>Startbewijs voor ATHM</PriceDescription>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="PA">10000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_715" Type="et">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <Description>Startbewijs voor ATHM</Description>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="PA" NetPrice="10000">10000</Price>
+              <PriceDetails>
+                <PriceDescription>Startbewijs voor ATHM</PriceDescription>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="PA">10000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_716" Type="et">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <Description>Startbewijs voor ATHM</Description>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="PA" NetPrice="10000">10000</Price>
+              <PriceDetails>
+                <PriceDescription>Startbewijs voor ATHM</PriceDescription>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="PA">10000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_717" Type="et">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <Description>Startbewijs voor ATHM</Description>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="PA" NetPrice="10000">10000</Price>
+              <PriceDetails>
+                <PriceDescription>Startbewijs voor ATHM</PriceDescription>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="PA">10000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_718" Type="et">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <Description>Startbewijs voor ATHM</Description>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="PA" NetPrice="10000">10000</Price>
+              <PriceDetails>
+                <PriceDescription>Startbewijs voor ATHM</PriceDescription>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="PA">10000</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_TRNS">
+            <Provider>LRNL-MFFM-SE4Z_TRNS</Provider>
+            <DateInbound>2022-11-12</DateInbound>
+            <DateOutbound>2022-11-16</DateOutbound>
+            <PriceInfo>
+              <Price Currency="EUR" PricePer="TP" NetPrice="0">0</Price>
+              <PriceDetails>
+                <PriceDescription/>
+                <PriceCode>1</PriceCode>
+                <Price Currency="EUR" PricePer="TP">0</Price>
+                <Quantity>1</Quantity>
+              </PriceDetails>
+            </PriceInfo>
+          </Transfer>
+        </Transfers>
+        <Global>
+          <PriceInfo>
+            <PriceDetails>
+              <PriceDescription>SGR Fee</PriceDescription>
+              <PriceCode>608</PriceCode>
+              <Price Currency="EUR" PricePer="PA">4000</Price>
+              <Quantity>1</Quantity>
+            </PriceDetails>
+          </PriceInfo>
+          <PriceInfo>
+            <PriceDetails>
+              <PriceDescription>Calamiteitenfonds</PriceDescription>
+              <PriceCode>500</PriceCode>
+              <Price Currency="EUR" PricePer="PA">250</Price>
+              <Quantity>1</Quantity>
+            </PriceDetails>
+          </PriceInfo>
+        </Global>
+      </PricesResponse>
+      <BookResponse>
+        <Flights>
+          <Flight ID="LRNL-MFFM-SE4Z_FLIGHT">
+            <DateDepart>2021-12-02</DateDepart>
+            <DateArrive>2021-12-02</DateArrive>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_FLIGHT</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:58:40</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Flight>
+        </Flights>
+        <Accommodations>
+          <Accommodation ID="LRNL-MFFM-SE4Z_ACCO">
+            <DateArrive>2022-11-12</DateArrive>
+            <DateDepart>2022-11-16</DateDepart>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_ACCO</BookID>
+              <Date>2021-11-29</Date>
+              <Time>00:00:00</Time>
+              <OptionDate>2021-11-29</OptionDate>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+              <Reference/>
+            </BookData>
+          </Accommodation>
+        </Accommodations>
+        <Transfers>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_713">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_BIBS_713</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_714">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_BIBS_714</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_715">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_BIBS_715</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_716">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_BIBS_716</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_717">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_BIBS_717</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_BIBS_718">
+            <Provider>ATHM</Provider>
+            <DateInbound>2022-11-14</DateInbound>
+            <DateOutbound>2022-11-14</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_BIBS_718</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+          <Transfer ID="LRNL-MFFM-SE4Z_TRNS">
+            <Provider>LRNL-MFFM-SE4Z_TRNS</Provider>
+            <DateInbound>2022-11-12</DateInbound>
+            <DateOutbound>2022-11-16</DateOutbound>
+            <BookData>
+              <BookID>LRNL-MFFM-SE4Z_TRNS</BookID>
+              <Date>2021-11-29</Date>
+              <Time>11:46</Time>
+              <Status>
+                <StatusID>1</StatusID>
+                <Description>OK</Description>
+              </Status>
+            </BookData>
+          </Transfer>
+        </Transfers>
+        <BookData>
+          <BookID>LRNL-MFFM-SE4Z</BookID>
+          <Date>2021-11-29</Date>
+          <Time>11:46</Time>
+          <Status>
+            <StatusID>1</StatusID>
+            <Description>OK</Description>
+          </Status>
+        </BookData>
+      </BookResponse>
+      <XRecapAdditions>
+        <BookingReference>LRNL-MFFM-SE4Z</BookingReference>
+        <PaymentFee>
+          <Description>Betalingskosten iDEAL/iDEAL</Description>
+          <Price>0</Price>
+          <PaymentID>TR_testbooking</PaymentID>
+          <Reference/>
+          <PayedAmount>304125</PayedAmount>
+          <IsDownPayment>false</IsDownPayment>
+        </PaymentFee>
+        <PriceInfo Type="CALAMITEITEN">
+          <Description>Calamiteitenfonds</Description>
+          <Price>250</Price>
+        </PriceInfo>
+        <PriceInfo Type="SGR">
+          <Description>SGR heffing</Description>
+          <Price>4000</Price>
+        </PriceInfo>
+        <Contact>
+          <PaxID/>
+          <Initials>T</Initials>
+          <Infix/>
+          <Name>van Testenstein</Name>
+          <Gender>M</Gender>
+          <Address>Escudostraat 2</Address>
+          <Zipcode>2991XV</Zipcode>
+          <Place>Barendrecht</Place>
+          <Country>NL</Country>
+          <TelHome>010-4971180</TelHome>
+          <TelMobile/>
+          <Email>danny@loopreizen.nl</Email>
+        </Contact>
+      </XRecapAdditions>
+    </RecapResponse>
+  </DPResponse>
+</DynamicPackageMessage>
