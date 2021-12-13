@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Bhr;
 
-use Barryvdh\DomPDF\Facade as PDF;
 use App\Models\Booking\Core;
 use Illuminate\Http\Request;
 use TeamTNT\TNTSearch\TNTSearch;
+use Barryvdh\DomPDF\Facade as PDF;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Response;
 
 class BookingController extends Controller
 {
@@ -112,8 +115,22 @@ class BookingController extends Controller
         $chosen_hotel = $booking->hotel_rooms->first()->hotel;
         $payment = $booking->payments->where('status', 'paid')->first();
 
-        $output = response()->view('xml.bas-response', compact('booking', 'flight', 'chosen_hotel', 'payment'))->header('Content-Type', 'text/xml');
-        Storage::disk('documents')->put('booking/xml/' . $booking->uuid . '.xml', $output);
-        return $output;
+        $file_contents = View::make('xml.bas-response', compact('booking', 'flight', 'chosen_hotel', 'payment'))->render();
+        Storage::disk('documents')->put('booking/xml/' . $booking->uuid . '.xml', $file_contents);
+        return Response::make($file_contents, 200)->header('Content-Type', 'application/xml');
+
+        // $output = response()->view('xml.bas-response', compact('booking', 'flight', 'chosen_hotel', 'payment'))->header('Content-Type', 'application/xml');
+        // Storage::disk('documents')->put('booking/xml/' . $booking->uuid . '.xml', $output);
+        // return $output;
+    }
+
+    public function postBasXml(Core $booking)
+    {
+        $response = Http::withHeaders(['Content-Type' => 'application/xml'])
+                        ->withBody(Storage::disk('documents')->get('booking/xml/' . $booking->uuid . '.xml'), 'application/xml')
+                        ->post('https://accept.2bas.nl/basV2/extern/loopreizen/pssr.php');
+        
+        $response->throw();
+        
     }
 }

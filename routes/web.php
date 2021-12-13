@@ -34,12 +34,15 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 	Route::get('/dump', 'HomeController@dump')->name('dump');
 	Route::get('/test', 'HomeController@show')->name('test');
 	Route::put('/test/edit', 'HomeController@edit')->name('edit');
+	Route::get('/migrate-to-new-system', 'HomeController@migrateToNewSystem')->name('migrate-index');
+	Route::get('/migrate-to-new-system/{destination}', 'HomeController@migrateToNewSystemShowDestinations')->name('migrate-show-destination');
 
 	# Bookings section
 	Route::prefix('booking')->name('booking-')->group(function () {
 		Route::get('/', 'BookingController@index')->name('home');
 		Route::get('/show/{booking}', 'BookingController@show')->name('show');
 		Route::get('/xml/{booking}', "BookingController@basXml")->name('xml');
+		Route::get('/xml/post/{booking}', "BookingController@postBasXml")->name('post-xml');
 		Route::get('/show/{booking}/pdf', 'BookingController@createPDF')->name('pdf');
 	});
 
@@ -113,6 +116,17 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 			Route::get('/files', 'CopyController@files')->name('files');
 			Route::get('/hotels', 'CopyController@hotels')->name('hotels');
 			Route::get('/airports', 'CopyController@airports')->name('airports');
+		});
+
+		# Event section
+		Route::prefix('events')->name('events-')->group(function($wp){
+			Route::get('/', "EventController@index")->name('index');
+			Route::get('/create', "EventController@create")->name('create');
+			Route::get('/update/{event}', "EventController@edit")->name('edit');
+			Route::post('/create', "EventController@store")->name('store');
+			Route::put('/update/{event}', "EventController@update")->name('update');
+			Route::put('/destroy/{event}', "EventController@destroy")->name('destroy');
+			Route::get('/{event}', "EventController@show")->name('show');
 		});
 
 		# Arrangement Section
