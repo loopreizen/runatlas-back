@@ -193,24 +193,33 @@
                                                 <tr>
                                                     <th>Airport</th>
                                                     <th>Carrier</th>
-                                                    <th>Prijs p.p.</th>
                                                     <th>Transfer</th>
+                                                    <th>Prijs p.p.</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 @foreach ($arrangement->airports as $airport)
                                                 <tr>
                                                     <td>{{ $airport->name }}</td>
-                                                    <td>{{ $airport->package->organizer }}</td>
+                                                    <td>{{ $airport->package->organizer }} ({{ $airport->package->bas_supplier }})</td>
+                                                    <td>{!! $airport->package->transfer_included ? 'INCLUSIEF' : '&euro; ' . price($hotel->package->transfer_price, true) !!}</td>
                                                     <td>&euro; {{ $hotel->package->price }},-</td>
-                                                    <td>{{ $airport->package->transfer_included ? 'INCLUSIEF' : "&euro;". price($hotel->package->transfer_price, true) }}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td>{{ $airport->departure_flight_number }}</td>
-                                                    <td>{{ $airport->base_haven }}: {{ $airport->departure_from_date }}</td>
-                                                    <td></td>
-                                                    <td></td>
-                                                </tr>   
+                                                    <td>{{ $airport->package->departure_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
+                                                    <td>{{ $airport->package->base_haven }}: {{ $airport->package->departure_from_date }}</td>
+                                                    <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->departure_till_date }}</td>
+                                                    <td>{{ cpdate($airport->package->departure_from_date)->diffInHours(cpdate($airport->package->departure_till_date)) }} uur</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>{{ $airport->package->homecoming_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
+                                                    <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->homecoming_from_date }}</td>
+                                                    <td>{{ $airport->package->base_haven }}: {{ $airport->package->homecoming_till_date }}</td>
+                                                    <td>{{ cpdate($airport->package->homecoming_from_date)->diffInHours(cpdate($airport->package->homecoming_till_date)) }} uur</td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4">{!! $airport->package->description ?? "NO DESCRIPTION GIVEN" !!}
+                                                </tr>
                                                 @endforeach
                                             </tbody>
                                         </table>
@@ -291,6 +300,16 @@
                                     <td>Geo start locatie</td>
                                     <td><strong>Start adres: {{ $arrangement->start_address }}</strong> <br />
                                         geo locatie object: {{ var_dump($arrangement->geo_start) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Geo finish locatie</td>
+                                    <td><strong>Finish adres: {{ $arrangement->finish_address }}</strong> <br />
+                                        geo locatie object: {{ var_dump($arrangement->geo_finish) }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Geo expo locatie</td>
+                                    <td><strong>Expo adres: {{ $arrangement->finish_address }}</strong> <br />
+                                        geo locatie object: {{ var_dump($arrangement->geo_finish) }}</td>
                                 </tr>
                                 <tr>
                                     <td>Afbeeldingen</td>
