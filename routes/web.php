@@ -34,6 +34,8 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 	Route::get('/dump', 'HomeController@dump')->name('dump');
 	Route::get('/test', 'HomeController@show')->name('test');
 	Route::put('/test/edit', 'HomeController@edit')->name('edit');
+	Route::get('/migrate-to-new-system', 'HomeController@migrateToNewSystem')->name('migrate-index');
+	Route::get('/migrate-to-new-system/{destination}', 'HomeController@migrateToNewSystemShowDestinations')->name('migrate-show-destination');
 
 	# Bookings section
 	Route::prefix('booking')->name('booking-')->group(function () {
