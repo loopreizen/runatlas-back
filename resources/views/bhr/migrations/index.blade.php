@@ -11,15 +11,15 @@
 <body>
 
     <main>
-        <section>
-        <h1 class="h4">Migrate to new system Loopreizen.nl</h1>
+        <section id="intro">
+        <h1 class="h4">Migratie RunAtlas - Loopreizen.nl naar GEMS</h1>
         <p class="lead">
-            Om het overzetten van de gegevens binnen RunAtlas naar GEMS makkelijker te maken, is hier een document voor aangemaakt met daarin alle inhoud uit de database. <br />
+            Om het overzetten van de gegevens binnen RunAtlas van Loopreizen.nl naar GEMS makkelijker te maken, is hier een document voor aangemaakt met daarin alle inhoud uit de database. <br />
             Het kopieeren en plakken vanuit een word document zou in Wordpress goed moeten gaan. <br /><br />
             De opstelling van dit document is alsvolgt: <br />
             <ul>
                 <li>
-                    Bestemmingen
+                    <a href="#bestemmingen">Bestemmingen</a>
                     <ul>
                         <li>Tekst over bestemming</li>
                         <li>Afbeelding namen</li>
@@ -28,24 +28,31 @@
                     </ul>
                 </li>
                 <li>
-                    Arrangementen
+                    <a href="#arrangementen">Arrangementen</a>
                     <ul>
                         <li>Inhoud</li>
                         <li>Gekoppelde hotels</li>
                         <li>Gekoppelde luchthavens</li>
                     </ul>
                 </li>
+                <li>
+                    <a href="#hotels">Hotels</a>
+                    <ul>
+                        <li></li>
+                    </ul>
+                </li>
             </ul>
         </p>
         </section>
-        <section id="destinations">
+        <section id="bestemmingen">
             <h2 class="h3">Bestemmingen</h2>
                 @foreach ($destinations as $destination)
                 <hr />
                 <div class="grid-x grid-padding-x" id="destination-{{ $destination->cleanname }}">
                     <div class="cell large-3">
                         <span class="h3">{{ $destination->name }}</span><br />
-                        <a href="{{ route('bhr-migrate-show-destination', ["destination" => $destination->uuid]) }}">Klik hier om te isoleren</a>
+                        <a href="{{ route('bhr-migrate-show-destination', ["destination" => $destination->uuid]) }}">Klik hier om te isoleren</a> <br />
+                        <a href="#intro">Terug naar top</a>
                     </div>
                     <div class="cell large-9">
                         <table>
@@ -69,6 +76,24 @@
                                     <td>{{ $destination->country_isocode }}</td>
                                 </tr>
                                 <tr>
+                                    <td>Hotels</td>
+                                    <td>
+                                        @foreach ($destination->hotels as $hotel)
+                                            <a href="#hotel-{{ $hotel->cleanname }}">{{ $hotel->name }}</a>;
+                                        @endforeach
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Arrangements</td>
+                                    <td>
+                                        @foreach ($destination->arrangements as $arrangement)
+                                            @if ($arrangement->name !== null)
+                                            <a href="#arrangement-{{ $arrangement->cleanname }}">{{ $arrangement->name ?? "NO NAME FOUND" }}</a>;
+                                            @endif
+                                        @endforeach
+                                    </td>
+                                </tr>
+                                <tr>
                                     <td>concept</td>
                                     <td>{{ $destination->concept ? "JA" : "NEE" }}</td>
                                 </tr>
@@ -87,24 +112,6 @@
                                         {{ $destination->images->display ?? "NO DISPLAY IMAGE" }}
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>Hotels</td>
-                                    <td>
-                                        @foreach ($destination->hotels as $hotel)
-                                            <a href="#hotel-{{ $hotel->cleanname }}">{{ $hotel->name }}</a>;
-                                        @endforeach
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Arrangements</td>
-                                    <td>
-                                        @foreach ($destination->arrangements as $arrangement)
-                                            @if ($arrangement->name !== null)
-                                            <a href="#arrangement-{{ $arrangement->cleanname }}">{{ $arrangement->name ?? "NO NAME FOUND" }}</a>;
-                                            @endif
-                                        @endforeach
-                                    </td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -112,7 +119,7 @@
                 @endforeach
             </section>
         </section>
-        <section id="arrangements">
+        <section id="arrangementen">
             <h2 class="h3">Arrangementen</h2>
                 @foreach ($arrangements as $arrangement)
                 @if(is_null($arrangement))
@@ -124,7 +131,8 @@
                 <hr />
                 <div class="grid-x grid-padding-x" id="arrangement-{{ $arrangement->cleanname }}">
                     <div class="cell large-3">
-                        <span class="h3">{{ $arrangement->name }}</span>
+                        <span class="h3">{{ $arrangement->name }}</span><br />
+                        <a href="#intro">Terug naar top</a>
                     </div>
                     <div class="cell large-9">
                         <table>
@@ -146,6 +154,22 @@
                                 <tr>
                                     <td>bestemming</td>
                                     <td><a href="#destination-{{ $arrangement->destination->cleanname }}">{{ $arrangement->destination->name }}</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Hotels</td>
+                                    <td>
+                                        @foreach ($arrangement->hotels as $hotel)
+                                            <a href="#hotel-{{ $hotel->cleanname }}">{{ $hotel->name }}</a>;
+                                        @endforeach
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Flights</td>
+                                    <td>
+                                        @foreach ($arrangement->airports as $airport)
+                                            <a href="#{{ $airport->cleanname }}">{{ $airport->name }}</a>;
+                                        @endforeach
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Data</td>
@@ -326,22 +350,6 @@
 
                                     </td>
                                 </tr>
-                                <tr>
-                                    <td>Hotels</td>
-                                    <td>
-                                        @foreach ($arrangement->hotels as $hotel)
-                                            <a href="#hotel-{{ $hotel->cleanname }}">{{ $hotel->name }}</a>;
-                                        @endforeach
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Flights</td>
-                                    <td>
-                                        @foreach ($arrangement->airports as $airport)
-                                            <a href="#{{ $airport->cleanname }}">{{ $airport->name }}</a>;
-                                        @endforeach
-                                    </td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -351,12 +359,14 @@
         </section>
 
         <section id="hotels">
-            <h2 class="h3">Hotels</h2>
+            <h2 class="h3">Hotels ({{ $hotels->count() }} total)</h2>
+
                 @foreach ($hotels as $hotel)
                 <hr />
                 <div class="grid-x grid-padding-x" id="hotel-{{ $hotel->cleanname }}">
                     <div class="cell large-3">
-                        <span class="h3">{{ $hotel->name }}</span>
+                        <span class="h3">{{ $hotel->name }}</span><br />
+                        <a href="#intro">Terug naar top</a>
                     </div>
                     <div class="cell large-9">
                         <table>
@@ -374,6 +384,14 @@
                                 <tr>
                                     <td>bestemming</td>
                                     <td><a href="#destination-{{ $hotel->destination->cleanname }}">{{ $hotel->destination->name }}</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Gekoppelde arrangementen</td>
+                                    <td>
+                                        @foreach ($hotel->arrangements as $arrangement)
+                                        <a href="#arrangement-{{ $arrangement->cleanname }}">{{ $arrangement->name }}</a>;
+                                        @endforeach
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Sterren</td>
