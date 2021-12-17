@@ -60,14 +60,44 @@ class HomeController extends Controller
 
     public function migrateToNewSystem()
     {
-        $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->orderBy('name')->get();
-        $arrangements = Arrangement::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereNotNull('name')->orderBy('name')->get();
+        // $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->orderBy('name')->get();
+        // $arrangements = Arrangement::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereNotNull('name')->orderBy('name')->get();
+
+        //Create a collection
+        $events_collection = [];
+
+        //create list of destinations
+        $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereHas('arrangements', function ($query) {
+            $query->online();
+        })->orderBy('name')->get();
+
+        //foreach desination
+        foreach ($destinations as $destination) {
+            $events_collection[$destination->name] = [];
+            // Get the available dates
+            $available_dates = Arrangement::with('hotels')->distinct('event_date')
+            ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['event_date']);
+
+            // foreach available dates, get the events that take place
+            foreach ($available_dates as $date) {
+                $events = Arrangement::where('destination_uuid', $destination->uuid)
+                    ->whereBetween('event_date', [cpdate($date->event_date)->subDays(2), cpdate($date->event_date)->addDays(2)])->online()->get();
+                // And place them in the collection
+                if ($events) {
+                    $events_collection[$destination->name][$date->event_date] = $events;
+                }
+            }
+        }
 
         $hotels = Hotel::whereHas('destination', function($query){
             $query->where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db');
         })->orderBy('name')->get();
         
-        return View::make('bhr.migrations.index', compact('destinations', 'arrangements', 'hotels', 'events'));
+        return View::make('bhr.migrations.index', [
+            'destinations' => $destinations,
+            'events' => $events_collection, 
+            'hotels' => $hotels
+        ]);
     }
 
     public function migrateToNewSystemShowDestinations(Destination $destination)
