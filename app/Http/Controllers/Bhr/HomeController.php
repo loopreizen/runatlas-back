@@ -75,16 +75,16 @@ class HomeController extends Controller
         foreach ($destinations as $destination) {
             $events_collection[$destination->name] = [];
             // Get the available dates
-            $available_dates = Arrangement::with('hotels')->distinct('event_date')
-            ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['event_date']);
+            $available_dates = Arrangement::with('hotels')
+                ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
 
             // foreach available dates, get the events that take place
-            foreach ($available_dates as $date) {
+            foreach ($available_dates as $range) {
                 $events = Arrangement::where('destination_uuid', $destination->uuid)
-                    ->whereBetween('event_date', [cpdate($date->event_date)->subDays(2), cpdate($date->event_date)->addDays(2)])->online()->get();
+                ->whereBetween('event_date', [cpdate($range->departure_date)->subDays(2), cpdate($range->homecoming_date)->addDays(2)])->online()->get();
                 // And place them in the collection
                 if ($events) {
-                    $events_collection[$destination->name][$date->event_date] = $events;
+                    $events_collection[$destination->name][$range->departure_date] = $events;
                 }
             }
         }
@@ -112,7 +112,7 @@ class HomeController extends Controller
 
         //create list of destinations
         $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereHas('arrangements', function($query){
-            $query->online();
+            $query->online()->orderBy('departure_date');
         })->get();
 
         //foreach desination
@@ -120,19 +120,18 @@ class HomeController extends Controller
         {
             $events_collection[$destination->name] = [];
             // Get the available dates
-            $available_dates = Arrangement::with('hotels')->distinct('event_date')
-                ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['event_date']);
+            $available_dates = Arrangement::with('hotels')
+                ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
             
             // foreach available dates, get the events that take place
-            foreach ($available_dates as $date) {
+            foreach ($available_dates as $range) {
                 $events = Arrangement::where('destination_uuid', $destination->uuid)
-                    ->whereBetween('event_date', [cpdate($date->event_date)->subDays(2), cpdate($date->event_date)->addDays(2)])->online()->get();
+                    ->whereBetween('event_date', [cpdate($range->departure_date)->subDays(2), cpdate($range->homecoming_date)->addDays(2)])->online()->get();
                 // And place them in the collection
                 if($events){
-                    $events_collection[$destination->name][$date->event_date] = $events;
+                    $events_collection[$destination->name][$range->departure_date] = $events;
                 }
             }
-
         }
 
         // dd($events_collection);

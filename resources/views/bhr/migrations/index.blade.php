@@ -61,7 +61,8 @@
                             <li>
                                 <a href="#hotels">Hotels</a>
                                 <ul>
-                                    <li></li>
+                                    <li>Inhoud</li>
+                                    <li>Gekoppelde races</li>
                                 </ul>
                             </li>
                         </ul>
