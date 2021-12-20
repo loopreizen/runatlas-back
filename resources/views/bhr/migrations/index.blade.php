@@ -126,8 +126,18 @@
                                 <tr>
                                     <td>Afbeeldingen</td>
                                     <td>
-                                        {{ $destination->images->header ?? "NO HEADER IMAGE" }} <br />
-                                        {{ $destination->images->display ?? "NO DISPLAY IMAGE" }}
+                                        @if (object_image_exists($destination->images,'header'))
+                                            <figure>
+                                                <img loading="lazy" src="{{ asset('media'.$destination->images->header) }}" alt="">
+                                                <figcaption>header</figcaption>
+                                            </figure>
+                                        @endif
+                                        @if (object_image_exists($destination->images,'display'))
+                                            <figure>
+                                                <img loading="lazy" src="{{ asset('media'.$destination->images->display) }}" alt="">
+                                                <figcaption>display</figcaption>
+                                            </figure>
+                                        @endif
                                     </td>
                                 </tr>
                                 <tr>
@@ -359,11 +369,36 @@
                                                                     @if (is_null($arrangement->images))
                                                                         NO IMAGES FOUND
                                                                     @else
-                                                                    header: {{ $arrangement->images->header ?? "NO IMAGE FOUND"}} <br />
-                                                                    square: {{ $arrangement->images->square ?? "NO IMAGE FOUND"}} <br />
-                                                                    coursemap: {{ $arrangement->images->coursemap ?? "NO IMAGE FOUND"}} <br />
-                                                                    elevationmap: {{ $arrangement->images->elevationmap ?? "NO IMAGE FOUND"}} <br />
-                                                                    spotlight-card: {{ $arrangement->images->{'spotlight-card'} ?? "NO IMAGE FOUND"}}
+                                                                        @if (object_image_exists($arrangement->images,'header'))
+                                                                    <figure>
+                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->header) }}" alt="">
+                                                                        <figcaption>header</figcaption>
+                                                                    </figure>
+                                                                        @endif
+                                                                        @if (object_image_exists($arrangement->images,'square'))
+                                                                    <figure>
+                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->square) }}" alt="">
+                                                                        <figcaption>square</figcaption>
+                                                                    </figure>
+                                                                        @endif
+                                                                        @if (object_image_exists($arrangement->images,'coursemap'))
+                                                                    <figure>
+                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->coursemap) }}" alt="">
+                                                                        <figcaption>coursemap</figcaption>
+                                                                    </figure>
+                                                                        @endif
+                                                                        @if (object_image_exists($arrangement->images,'elevationmap'))
+                                                                    <figure>
+                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->elevationmap) }}" alt="">
+                                                                        <figcaption>elevationmap</figcaption>
+                                                                    </figure>
+                                                                        @endif
+                                                                        @if (object_image_exists($arrangement->images,'spotlight-card'))
+                                                                    <figure>
+                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->{'spotlight-card'}) }}" alt="">
+                                                                        <figcaption>spotlight-card</figcaption>
+                                                                    </figure>
+                                                                        @endif
                                                                     @endif
 
                                                                 </td>
@@ -456,9 +491,24 @@
                                 <tr>
                                     <td>Afbeeldingen</td>
                                     <td>
-                                        {{ $hotel->images->front ?? "NO FRONT IMAGE" }} <br />
-                                        {{ $hotel->images->beds ?? "NO BEDS IMAGE" }} <br />
-                                        {{ $hotel->images->other ?? "NO OHTER IMAGE" }}
+                                        @if (object_image_exists($hotel->images,'front'))
+                                        <figure>
+                                            <img loading="lazy" src="{{ asset('media'.$hotel->images->front) }}" alt="">
+                                            <figcaption>front</figcaption>
+                                        </figure>
+                                        @endif
+                                        @if (object_image_exists($hotel->images,'beds'))
+                                        <figure>
+                                            <img loading="lazy" src="{{ asset('media'.$hotel->images->beds) }}" alt="">
+                                            <figcaption>beds</figcaption>
+                                        </figure>
+                                        @endif
+                                        @if (object_image_exists($hotel->images,'other'))
+                                        <figure>
+                                            <img loading="lazy" src="{{ asset('media'.$hotel->images->other) }}" alt="">
+                                            <figcaption>other</figcaption>
+                                        </figure>
+                                        @endif
                                     </td>
                                 </tr>
                             </tbody>
