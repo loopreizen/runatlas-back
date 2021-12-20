@@ -173,6 +173,12 @@ class Arrangement extends Model
 		return Carbon::parse($value)->format('d-m-Y H:i');
 	}
 
+	public function getEventTimeAttribute($value)
+	{
+		return Carbon::parse($value)->format('H:i');
+	}
+
+
 	public function getEventDatetimeAttribute($value)
 	{
 		return Carbon::parse($value)->format('d-m-Y H:i');

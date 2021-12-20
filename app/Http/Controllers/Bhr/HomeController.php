@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Storage;
 use App\Repositories\Bhr\WebProfileRepository;
+use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
@@ -59,17 +60,92 @@ class HomeController extends Controller
 
     public function migrateToNewSystem()
     {
-        $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->orderBy('name')->get();
-        $arrangements = Arrangement::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereNotNull('name')->orderBy('name')->get();
+        // $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->orderBy('name')->get();
+        // $arrangements = Arrangement::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereNotNull('name')->orderBy('name')->get();
+
+        //Create a collection
+        $events_collection = [];
+
+        //create list of destinations
+        $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereHas('arrangements', function ($query) {
+            $query->online();
+        })->orderBy('name')->get();
+
+        //foreach desination
+        foreach ($destinations as $destination) {
+            $events_collection[$destination->name] = [];
+            // Get the available dates
+            $available_dates = Arrangement::with('hotels')
+                ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
+
+            // foreach available dates, get the events that take place
+            foreach ($available_dates as $range) {
+                $events = Arrangement::where('destination_uuid', $destination->uuid)
+                ->whereBetween('event_date', [cpdate($range->departure_date)->subDays(2), cpdate($range->homecoming_date)->addDays(2)])->online()->get();
+                // And place them in the collection
+                if ($events) {
+                    $events_collection[$destination->name][$range->departure_date] = $events;
+                }
+            }
+        }
+
         $hotels = Hotel::whereHas('destination', function($query){
             $query->where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db');
         })->orderBy('name')->get();
         
-        return View::make('bhr.migrations.index', compact('destinations', 'arrangements', 'hotels'));
+        return View::make('bhr.migrations.index', [
+            'destinations' => $destinations,
+            'events' => $events_collection, 
+            'hotels' => $hotels
+        ]);
     }
 
     public function migrateToNewSystemShowDestinations(Destination $destination)
     {
         return View::make('bhr.migrations.show', compact('destination'));
+    }
+
+    public function migrateToNewSystemEvents()
+    {
+        //Create a collection
+        $events_collection = [];
+
+        //create list of destinations
+        $destinations = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereHas('arrangements', function($query){
+            $query->online()->orderBy('departure_date');
+        })->get();
+
+        //foreach desination
+        foreach($destinations as $destination)
+        {
+            $events_collection[$destination->name] = [];
+            // Get the available dates
+            $available_dates = Arrangement::with('hotels')
+                ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
+            
+            // foreach available dates, get the events that take place
+            foreach ($available_dates as $range) {
+                $events = Arrangement::where('destination_uuid', $destination->uuid)
+                    ->whereBetween('event_date', [cpdate($range->departure_date)->subDays(2), cpdate($range->homecoming_date)->addDays(2)])->online()->get();
+                // And place them in the collection
+                if($events){
+                    $events_collection[$destination->name][$range->departure_date] = $events;
+                }
+            }
+        }
+
+        // dd($events_collection);
+
+        // $events = Arrangement::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->online()->orderBy('departure_date')->get()->groupBy('departure_date');
+        // $events = Destination::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->whereHas('arrangements', function($query)
+        // {
+        //     $query->online()->orderBy('departure_date')->groupBy('departure_date');
+        // });
+
+        // $events = Arrangement::with('hotels')
+        //     ->where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')
+        //     ->whereBetween('event_date', [cpdate('')]);
+
+        return View::make('bhr.migrations.events', ['events' => collect($events_collection)]); 
     }
 }
