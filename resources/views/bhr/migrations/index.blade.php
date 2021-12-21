@@ -294,44 +294,48 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td>beschrijving</td>
+                                                                <td>Beschrijving</td>
                                                                 <td>{!! $arrangement->description !!}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>including</td>
+                                                                <td>Tijdslimiet</td>
+                                                                <td>{{ $arrangement->time_limit }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Starttijd</td>
+                                                                <td>{{ $arrangement->event_time }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Inclusief</td>
                                                                 <td>{!! $arrangement->including !!}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>excluding</td>
+                                                                <td>Exclusief</td>
                                                                 <td>{!! $arrangement->excluding !!}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>pasta party</td>
+                                                                <td>Pasta party</td>
                                                                 <td>{!! $arrangement->pasta !!}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>expo</td>
+                                                                <td>Expo tekst</td>
                                                                 <td>{!! $arrangement->expo !!}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>course</td>
+                                                                <td>Parcoursbeschrijving</td>
                                                                 <td>{!! $arrangement->course !!}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>warming_up</td>
+                                                                <td>Warming up</td>
                                                                 <td>{{ $arrangement->warming_up }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>weather</td>
+                                                                <td>Weersomschrijving</td>
                                                                 <td>{{ $arrangement->weather }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>evenement herinnering</td>
                                                                 <td>{{ $arrangement->event_memory }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Tijdslimiet</td>
-                                                                <td>{{ $arrangement->time_limit }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Van dag tot dag</td>
