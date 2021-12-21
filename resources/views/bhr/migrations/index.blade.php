@@ -211,7 +211,18 @@
                                                             <tr>
                                                                 <td>Prijzen</td>
                                                                 <td>
-                                                                    Startbewijs: &euro; {{ $arrangement->price }} <br />
+                                                                    <table>
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>Startbewijs</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td>&euro; {{ price($arrangement->price, true) }}</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
                                                                     <table>
                                                                         <thead>
                                                                             <tr>
@@ -354,18 +365,15 @@
                                                             </tr>
                                                             <tr>
                                                                 <td>Geo start locatie</td>
-                                                                <td><strong>Start adres: {{ $arrangement->start_address }}</strong> <br />
-                                                                    geo locatie object: {{ var_dump($arrangement->geo_start) }}</td>
+                                                                <td>{{ $arrangement->start_address }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Geo finish locatie</td>
-                                                                <td><strong>Finish adres: {{ $arrangement->finish_address }}</strong> <br />
-                                                                    geo locatie object: {{ var_dump($arrangement->geo_finish) }}</td>
+                                                                <td>{{ $arrangement->finish_address }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Geo expo locatie</td>
-                                                                <td><strong>Expo adres: {{ $arrangement->finish_address }}</strong> <br />
-                                                                    geo locatie object: {{ var_dump($arrangement->geo_finish) }}</td>
+                                                                <td>{{ $arrangement->finish_address }}</td>
                                                             </tr>
                                                             <tr>
                                                                 <td>Afbeeldingen</td>
