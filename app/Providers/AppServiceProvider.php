@@ -79,7 +79,7 @@ class AppServiceProvider extends ServiceProvider
             return false;
         });
 
-        setlocale(LC_TIME, 'nl_NL.utf-8');
-        Carbon::setLocale('nl_NL.utf-8');
+        setlocale(LC_TIME, 'nl_NL.utf8');
+        Carbon::setLocale('nl_NL.utf8');
     }
 }
