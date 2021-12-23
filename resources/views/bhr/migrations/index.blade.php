@@ -202,9 +202,8 @@
                                                             <tr>
                                                                 <td>Data</td>
                                                                 <td>
-                                                                    Evenement datum: {{ cpdate($arrangement->event_date)->format('d-m-Y') }} <br />
-                                                                    Boekbare data: {{ $arrangement->bookable_from_date }} t/m {{ $arrangement->bookable_till_date }} <br />
-                                                                    Reis data: {{ $arrangement->departure_date }} t/m {{ $arrangement->homecoming_date }} <br />
+                                                                    Evenement datum: {{ cpdate($arrangement->event_date)->format('d/m/Y') }} <br />
+                                                                    Reis data: {{ cpdate($arrangement->departure_date)->format('d/m/Y') }} t/m {{ cpdate($arrangement->homecoming_date)->format('d/m/Y') }} <br />
                                                                     Reis dagen: {{ $arrangement->duration }} nachten, {{ $arrangement->duration + 1 }} dagen
                                                                 </td>
                                                             </tr>
@@ -356,7 +355,7 @@
                                                                         NO DAY BY DAY FOUND
                                                                     @else
                                                                     @foreach ($arrangement->day_by_day as $dbd)
-                                                                        <dt>{{ cpdate($dbd->date)->formatLocalized('%A, %d %B %Y') }}</dt>
+                                                                        <dt>{{ cpdate($dbd->date)->formatLocalized('%A %d %B %Y') }}</dt>
                                                                         <dd>{{ $dbd->description }}</dd>
                                                                     @endforeach
                                                                     @endif
