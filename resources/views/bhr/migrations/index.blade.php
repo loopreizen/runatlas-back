@@ -350,16 +350,18 @@
                                                             <tr>
                                                                 <td>Van dag tot dag</td>
                                                                 <td>
-                                                                    <dl>
+                                                                    <code>
                                                                     @if (is_null($arrangement->day_by_day))
                                                                         NO DAY BY DAY FOUND
                                                                     @else
                                                                     @foreach ($arrangement->day_by_day as $dbd)
-                                                                        <dt>{{ cpdate($dbd->date)->formatLocalized('%A %d %B %Y') }}</dt>
-                                                                        <dd>{{ $dbd->description }}</dd>
+                                                                        &lt;strong&gt;{{ cpdate($dbd->date)->formatLocalized('%A %d %B %Y') }}&lt;/strong&gt;<br />
+                                                                        &lt;br /&gt;<br />
+                                                                        &lt;p&gt;{{ $dbd->description }}&lt;/p&gt;<br />
+                                                                        &lt;br /&gt;&lt;br /&gt;
                                                                     @endforeach
                                                                     @endif
-                                                                    </dl>
+                                                                    </code>
                                                                 </td>
                                                             </tr>
                                                             <tr>
