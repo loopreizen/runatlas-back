@@ -514,6 +514,19 @@
                                                             </thead>
                                                             <tbody>
                                                                 <tr>
+                                                                    <td>Kaart</td>
+                                                                    <td>
+                                                                    @if (!is_null($arrangement->images))
+                                                                        @if (object_image_exists($arrangement->images,'coursemap'))
+                                                                        <figure>
+                                                                            <img loading="lazy" src="{{ asset('media'.$arrangement->images->coursemap) }}" alt="">
+                                                                            <figcaption></figcaption>
+                                                                        </figure>
+                                                                        @endif
+                                                                    @endif
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
                                                                     <td>Titel</td>
                                                                     <td>Parcoursbeschrijving</td>
                                                                 </tr>
