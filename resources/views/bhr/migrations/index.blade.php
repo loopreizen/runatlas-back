@@ -163,261 +163,455 @@
                                             <li class="accordion-item" data-accordion-item>
                                                 <a href="#" class="accordion-title">{{ $arrangement->name }}</a>
                                                 <div class="accordion-content" data-tab-content>
-                                                    <table>
-                                                        <thead>
-                                                            <tr>
-                                                                <th>Veld naam</th>
-                                                                <th>Inhoud</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>naam</td>
-                                                                <td>{{ $arrangement->name }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>BAS leverancier</td>
-                                                                <td>{{ $arrangement->bas_supplier_code ?? "NO 2BAS SUPPLIER GIVEN" }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>bestemming</td>
-                                                                <td><a href="#destination-{{ $arrangement->destination->cleanname }}">{{ $arrangement->destination->name }}</a></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Hotels</td>
-                                                                <td>
-                                                                    @foreach ($arrangement->hotels as $hotel)
-                                                                        <a href="#hotel-{{ $hotel->cleanname }}">{{ $hotel->name }}</a>;
-                                                                    @endforeach
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Flights</td>
-                                                                <td>
-                                                                    @foreach ($arrangement->airports as $airport)
-                                                                        <a href="#{{ $airport->cleanname }}">{{ $airport->name }}</a>;
-                                                                    @endforeach
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Data</td>
-                                                                <td>
-                                                                    Evenement datum: {{ cpdate($arrangement->event_date)->format('d/m/Y') }} <br />
-                                                                    Reis data: {{ cpdate($arrangement->departure_date)->format('d/m/Y') }} t/m {{ cpdate($arrangement->homecoming_date)->format('d/m/Y') }} <br />
-                                                                    Reis dagen: {{ $arrangement->duration }} nachten, {{ $arrangement->duration + 1 }} dagen
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Prijzen</td>
-                                                                <td>
-                                                                    <table>
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th>Startbewijs</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>&euro; {{ price($arrangement->price, true) }}</td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                    <table>
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th>Hotel</th>
-                                                                                <th>Prijs per double room</th>
-                                                                                <th>Prijs singleroom fee</th>
-                                                                                <th>Marge</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            @foreach ($arrangement->hotels as $hotel)
-                                                                            <tr>
-                                                                                <td>{{ $hotel->name }}</td>
-                                                                                <td>&euro; {{ $hotel->package->price }},-</td>
-                                                                                <td>&euro; {{ $hotel->package->single_room_fee }},-</td>
-                                                                                <td>&euro; {{ $hotel->package->profit }},-</td>    
-                                                                            </tr>    
-                                                                            @endforeach
-                                                                            @foreach ($arrangement->airports as $airport)
-                                                                            <tr>
-                                                                                <td>{{ $airport->organizer }}</td>
-                                                                                <td>&euro; {{ $hotel->package->price }},-</td>
-                                                                                <td>&euro; {{ $hotel->package->transfer_price }},-</td>
-                                                                                <td>&euro; {{ $hotel->package->profit }},-</td>    
-                                                                            </tr>    
-                                                                            @endforeach
-                                                                        </tbody>
-                                                                    </table>
-                                                                    <table>
-                                                                        <thead>
-                                                                            <tr>
-                                                                                <th>Airport</th>
-                                                                                <th>Carrier</th>
-                                                                                <th>Transfer</th>
-                                                                                <th>Prijs p.p.</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            @foreach ($arrangement->airports as $airport)
-                                                                            <tr>
-                                                                                <td>{{ $airport->name }}</td>
-                                                                                <td>{{ $airport->package->organizer }} ({{ $airport->package->bas_supplier }})</td>
-                                                                                <td>{!! $airport->package->transfer_included ? 'INCLUSIEF' : '&euro; ' . price($hotel->package->transfer_price, true) !!}</td>
-                                                                                <td>&euro; {{ $hotel->package->price }},-</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td>{{ $airport->package->departure_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
-                                                                                <td>{{ $airport->package->base_haven }}: {{ $airport->package->departure_from_date }}</td>
-                                                                                <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->departure_till_date }}</td>
-                                                                                <td>{{ cpdate($airport->package->departure_from_date)->diffInHours(cpdate($airport->package->departure_till_date)) }} uur</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td>{{ $airport->package->homecoming_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
-                                                                                <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->homecoming_from_date }}</td>
-                                                                                <td>{{ $airport->package->base_haven }}: {{ $airport->package->homecoming_till_date }}</td>
-                                                                                <td>{{ cpdate($airport->package->homecoming_from_date)->diffInHours(cpdate($airport->package->homecoming_till_date)) }} uur</td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td colspan="4">{!! $airport->package->description ?? "NO DESCRIPTION GIVEN" !!}
-                                                                            </tr>
-                                                                            @endforeach
-                                                                        </tbody>
-                                                                    </table>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>statussen</td>
-                                                                <td>
-                                                                    <dl>
-                                                                        Concept: {{ $arrangement->concept ? "JA" : "NEE" }} <br />
-                                                                        Offline: {{ $arrangement->offline ? "JA" : "NEE" }} <br />
-                                                                        Sold_out: {{ $arrangement->sold_out ? "JA" : "NEE" }} <br />
-                                                                        Cancelled: {{ $arrangement->cancelled ? "JA" : "NEE" }} <br />
-                                                                        On_request: {{ $arrangement->on_request ? "JA" : "NEE" }} <br />
-                                                                        Pre_sign_up: {{ $arrangement->pre_sign_up ? "JA" : "NEE" }} <br />
-                                                                        re_booking_active: {{ $arrangement->re_booking_active ? "JA" : "NEE" }} <br />
-                                                                        Limited: {{ $arrangement->limited ? "JA" : "NEE" }} <br />
-                                                                        Spotlight: {{ $arrangement->spotlight ? "JA" : "NEE" }} <br />
-                                                                        allotment: {{ $arrangement->allotment ? "JA" : "NEE" }} <br />
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Beschrijving</td>
-                                                                <td>{!! $arrangement->description !!}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Tijdslimiet</td>
-                                                                <td>{{ $arrangement->time_limit }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Starttijd</td>
-                                                                <td>{{ $arrangement->event_time }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Inclusief</td>
-                                                                <td>{!! $arrangement->including !!}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Exclusief</td>
-                                                                <td>{!! $arrangement->excluding !!}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Pasta party</td>
-                                                                <td>{!! $arrangement->pasta !!}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Expo tekst</td>
-                                                                <td>{!! $arrangement->expo !!}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Parcoursbeschrijving</td>
-                                                                <td>{!! $arrangement->course !!}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Warming up</td>
-                                                                <td>{{ $arrangement->warming_up }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Weersomschrijving</td>
-                                                                <td>{{ $arrangement->weather }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>evenement herinnering</td>
-                                                                <td>{{ $arrangement->event_memory }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Van dag tot dag</td>
-                                                                <td>
-                                                                    <code>
-                                                                    @if (is_null($arrangement->day_by_day))
-                                                                        NO DAY BY DAY FOUND
-                                                                    @else
-                                                                    @foreach ($arrangement->day_by_day as $dbd)
-                                                                        &lt;strong&gt;{{ cpdate($dbd->date)->formatLocalized('%A %d %B %Y') }}&lt;/strong&gt;<br />
-                                                                        &lt;br /&gt;<br />
-                                                                        &lt;p&gt;{{ $dbd->description }}&lt;/p&gt;<br />
-                                                                        &lt;br /&gt;&lt;br /&gt;
-                                                                    @endforeach
-                                                                    @endif
-                                                                    </code>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Geo start locatie</td>
-                                                                <td>{{ $arrangement->start_address }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Geo finish locatie</td>
-                                                                <td>{{ $arrangement->finish_address }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Geo expo locatie</td>
-                                                                <td>{{ $arrangement->finish_address }}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Afbeeldingen</td>
-                                                                <td>
-                                                                    @if (is_null($arrangement->images))
-                                                                        NO IMAGES FOUND
-                                                                    @else
+                                                    <div>
+                                                        <h4 class="h4">Evenment details</h4>
+                                                        <p>Hoofd informatie waar ook de koppeling met de backend plaats vindt.</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Boeking slug</td>
+                                                                    <td>{{ $arrangement->cleanname ?? \Str::kebab($arrangment->destination->name." ".$arrangement->distance->name) }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Start datum</td>
+                                                                    <td>{{ cpdate($arrangement->departure_date)->format('d/m/Y') }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Eind datum</td>
+                                                                    <td>{{ cpdate($arrangement->homecoming_date)->format('d/m/Y') }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Evenement datum</td>
+                                                                    <td>{{ cpdate($arrangement->event_date)->format('d/m/Y') }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Boekbaar tot</td>
+                                                                    <td>{{ cpdate($arrangement->bookable_till_date) }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Vanaf prijs</td>
+                                                                    <td>&euro; {{ $arrangement->cheapest() ?? "???" }}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">1. Header with image</h4>
+                                                        <p>Hier komt een header image, titel van het evenement en subtitel. (Book now button aan)</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>header</td>
+                                                                    <td>
+                                                                    @if (!is_null($arrangement->images))
                                                                         @if (object_image_exists($arrangement->images,'header'))
-                                                                    <figure>
-                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->header) }}" alt="">
-                                                                        <figcaption>header</figcaption>
-                                                                    </figure>
-                                                                        @endif
-                                                                        @if (object_image_exists($arrangement->images,'square'))
-                                                                    <figure>
-                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->square) }}" alt="">
-                                                                        <figcaption>square</figcaption>
-                                                                    </figure>
-                                                                        @endif
-                                                                        @if (object_image_exists($arrangement->images,'coursemap'))
-                                                                    <figure>
-                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->coursemap) }}" alt="">
-                                                                        <figcaption>coursemap</figcaption>
-                                                                    </figure>
-                                                                        @endif
-                                                                        @if (object_image_exists($arrangement->images,'elevationmap'))
-                                                                    <figure>
-                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->elevationmap) }}" alt="">
-                                                                        <figcaption>elevationmap</figcaption>
-                                                                    </figure>
-                                                                        @endif
-                                                                        @if (object_image_exists($arrangement->images,'spotlight-card'))
-                                                                    <figure>
-                                                                        <img loading="lazy" src="{{ asset('media'.$arrangement->images->{'spotlight-card'}) }}" alt="">
-                                                                        <figcaption>spotlight-card</figcaption>
-                                                                    </figure>
+                                                                        <figure>
+                                                                            <img loading="lazy" src="{{ asset('media'.$arrangement->images->header) }}" alt="">
+                                                                            <figcaption></figcaption>
+                                                                        </figure>
                                                                         @endif
                                                                     @endif
-
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>naam</td>
+                                                                    <td>{{ $arrangement->name }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>sub titel</td>
+                                                                    <td>Geen gevonden.. Geef hier je eigen invulling aan</td>
+                                                                </tr>
+                                                                @if (!is_null($arrangement->slides))
+                                                                <tr>
+                                                                    <td>slides</td>
+                                                                    <td>
+                                                                        @foreach ($arrangement->slides as $slide)
+                                                                        <figure>
+                                                                            <img loading="lazy" src="{{ asset("media/$slide") }}" alt="">
+                                                                            <figcaption></figcaption>
+                                                                        </figure>
+                                                                        @endforeach
+                                                                    </td>
+                                                                </tr>                                                                    
+                                                                @endif
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">2. Includes</h4>
+                                                        <p>Hier komt alles wat inclusief in het pakket is (Vlucht, hotel, ontbijt, sbw, etc.) - image is een "icon" die daarbij past.</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Inclusief</td>
+                                                                    <td>{!! $arrangement->including !!}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">3. Event details</h4>
+                                                        <p>Onder event details vallen meerdere "subelementen"</p>
+                                                        <h6 class="h6">3.1 Event details</h6>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Evenement datum</td>
+                                                                    <td>{{ cpdate($arrangement->event_date)->format('d/m/Y') }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Starttijd</td>
+                                                                    <td>{{ $arrangement->event_time }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Tijdslimiet</td>
+                                                                    <td>{{ $arrangement->time_limit }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Tijdsregistratie</td>
+                                                                    <td>Chip</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Start locatie</td>
+                                                                    <td>{{ $arrangement->start_address }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Finish locatie</td>
+                                                                    <td>{{ $arrangement->finish_address }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Van dag tot dag</td>
+                                                                    <td>
+                                                                        <code>
+                                                                        @if (is_null($arrangement->day_by_day))
+                                                                            NO DAY BY DAY FOUND
+                                                                        @else
+                                                                        @foreach ($arrangement->day_by_day as $dbd)
+                                                                            &lt;strong&gt;{{ cpdate($dbd->date)->formatLocalized('%A %d %B %Y') }}&lt;/strong&gt;<br />
+                                                                            &lt;br /&gt;<br />
+                                                                            &lt;p&gt;{{ $dbd->description }}&lt;/p&gt;<br />
+                                                                            &lt;br /&gt;&lt;br /&gt;
+                                                                        @endforeach
+                                                                        @endif
+                                                                        </code>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Evenement herinnering</td>
+                                                                    <td>{{ $arrangement->event_memory }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Weersomschrijving</td>
+                                                                    <td>{{ $arrangement->weather }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Expo tekst</td>
+                                                                    <td>{!! $arrangement->expo !!}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <h6 class="h6">3.2 Price & Package</h6>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Startbewijs prijs</td>
+                                                                    <td>&euro; {{ price($arrangement->price, true) }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Type transport</td>
+                                                                    <td>
+                                                                        @if ($arrangement->airports->isEmpty())
+                                                                            Eigen vervoer
+                                                                        @else
+                                                                            Vluchten
+                                                                        @endif    
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <h6 class="h6">3.3 Lodging</h6>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Hotels</td>
+                                                                    <td>
+                                                                        @foreach ($arrangement->hotels as $hotel)
+                                                                        <a href="#hotel-{{ $hotel->cleanname }}">{{ $hotel->name }}</a>;
+                                                                        @endforeach
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        @if (!$arrangement->airports->isEmpty())
+                                                        <h6 class="h6">3.4 Transport</h6>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td></td>
+                                                                    <td>
+                                                                        <table>
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>Airport</th>
+                                                                                    <th>Carrier</th>
+                                                                                    <th>Transfer</th>
+                                                                                    <th>Prijs p.p.</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($arrangement->airports as $airport)
+                                                                                <tr>
+                                                                                    <td>{{ $airport->name }}</td>
+                                                                                    <td>{{ $airport->package->organizer }} ({{ $airport->package->bas_supplier }})</td>
+                                                                                    <td>{!! $airport->package->transfer_included ? 'INCLUSIEF' : '&euro; ' . price($hotel->package->transfer_price, true) !!}</td>
+                                                                                    <td>&euro; {{ $hotel->package->price }},-</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>{{ $airport->package->departure_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
+                                                                                    <td>{{ $airport->package->base_haven }}: {{ $airport->package->departure_from_date }}</td>
+                                                                                    <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->departure_till_date }}</td>
+                                                                                    <td>{{ cpdate($airport->package->departure_from_date)->diffInHours(cpdate($airport->package->departure_till_date)) }} uur</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>{{ $airport->package->homecoming_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
+                                                                                    <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->homecoming_from_date }}</td>
+                                                                                    <td>{{ $airport->package->base_haven }}: {{ $airport->package->homecoming_till_date }}</td>
+                                                                                    <td>{{ cpdate($airport->package->homecoming_from_date)->diffInHours(cpdate($airport->package->homecoming_till_date)) }} uur</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td colspan="4">{!! $airport->package->description ?? "NO DESCRIPTION GIVEN" !!}
+                                                                                </tr>
+                                                                                @endforeach
+                                                                            </tbody>
+                                                                        </table>    
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        @endif
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">4. Slider with text</h4>
+                                                        <p>Hier voeg je foto's toe van het evenement, subtitel en tekst over het evenement</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Titel</td>
+                                                                    <td>Geen gevonden.. eigen invulling aan geven</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Tekst</td>
+                                                                    <td>{!! $arrangement->intro !!}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">5. Slider with text</h4>
+                                                        <p>Naam van de stad/plaats en tekst over deze stad/plaats</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Titel</td>
+                                                                    <td>{{ $arrangement->destination->name }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Tekst</td>
+                                                                    <td>{!! $arrangement->destination->description !!}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">6. Google maps</h4>
+                                                        <p>Adressen selecteren (functie wordt later in gebruik genomen)</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Start locatie</td>
+                                                                    <td>{{ $arrangement->start_address }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Finish locatie</td>
+                                                                    <td>{{ $arrangement->finish_address }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Expo locatie</td>
+                                                                    <td>{{ $arrangement->expo_address }}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">7. Slider with text</h4>
+                                                        <p>Titel is altijd: Parcoursbeschrijving - Foto's zijn parcourskaarten en tekst is omschrijving</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Titel</td>
+                                                                    <td>Parcoursbeschrijving</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Tekst</td>
+                                                                    <td>{!! $arrangement->course !!}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">8. Video block</h4>
+                                                        <p>Titel is altijd: Warming up - textveld blijft leeg. Video voeg je toe door de URL te plakken</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Warming up</td>
+                                                                    <td>{{ $arrangement->warming_up }}</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div>
+                                                        <h4 class="h4">9. Contact block</h4>
+                                                        <p>Contact formulier met standaardteksten en gegevens van ons invullen. Zie template</p>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Contact formulier email</td>
+                                                                    <td>info@loopreizen.nl</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Contact formulier titel</td>
+                                                                    <td>Informatie ontvangen over dit evenement?</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Contact formulier subtitel</td>
+                                                                    <td>Vul het formulier in en wij reageren zo spoedig mogelijk</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Titel</td>
+                                                                    <td>Contactgegevens</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Subtitel</td>
+                                                                    <td></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Telefoon nummer</td>
+                                                                    <td>+31104971180</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Email adres</td>
+                                                                    <td>info@loopreizen.nl</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Straat 1</td>
+                                                                    <td>Escudostraat 2</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Straat 2</td>
+                                                                    <td></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Straat 3</td>
+                                                                    <td></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Stad</td>
+                                                                    <td>Barendrecht</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Provincie</td>
+                                                                    <td>Zuid-Holland</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Postcode</td>
+                                                                    <td>2991 XV</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Land</td>
+                                                                    <td>Nederland</td>
+                                                                </tr>                                                                
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </li>
                                             @endforeach

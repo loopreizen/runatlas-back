@@ -65,6 +65,20 @@ class Airport extends Model implements Searchable
 		return $query->whereNotNull('price')->min('price');
 	}
 
+	public function scopeSellable($query)
+	{
+		return $query->where('arrangement_airport.offline', false)->where('arrangement_airport.concept', false)->where('arrangement_airport.sold_out', false);
+	}
+
+	public function scopeLowest($query)
+	{
+		$data = $query->sellable()->orderBy('price')->get(['price']);
+		if($data->isNotEmpty())
+			return $query->where('price', $data->min('price'))->first(['price']);
+
+		return false;
+	}
+
    /**
     * Searchable 
     */
