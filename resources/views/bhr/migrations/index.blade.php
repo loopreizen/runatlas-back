@@ -405,8 +405,8 @@
                                                                                 <tr>
                                                                                     <td>{{ $airport->name }}</td>
                                                                                     <td>{{ $airport->package->organizer }} ({{ $airport->package->bas_supplier }})</td>
-                                                                                    <td>{!! $airport->package->transfer_included ? 'INCLUSIEF' : '&euro; ' . price($hotel->package->transfer_price, true) !!}</td>
-                                                                                    <td>&euro; {{ $hotel->package->price }},-</td>
+                                                                                    <td>{!! $airport->package->transfer_included ? 'INCLUSIEF' : '&euro; ' . price($airport->package->transfer_price, true) !!}</td>
+                                                                                    <td>&euro; {{ $airport->package->price }},-</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>{{ $airport->package->departure_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
