@@ -164,7 +164,7 @@
                                                 <a href="#" class="accordion-title">{{ $arrangement->name }}</a>
                                                 <div class="accordion-content" data-tab-content>
                                                     <div>
-                                                        <h4 class="h4">Evenment details</h4>
+                                                        <h4 class="h4">Evenement details</h4>
                                                         <p>Hoofd informatie waar ook de koppeling met de backend plaats vindt.</p>
                                                         <table>
                                                             <thead>
@@ -197,6 +197,18 @@
                                                                 <tr>
                                                                     <td>Vanaf prijs</td>
                                                                     <td>&euro; {{ $arrangement->cheapest() ?? "???" }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Start locatie</td>
+                                                                    <td>{{ $arrangement->start_address }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Finish locatie</td>
+                                                                    <td>{{ $arrangement->finish_address }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Expo locatie</td>
+                                                                    <td>{{ $arrangement->expo_address }}</td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
