@@ -422,14 +422,14 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>{{ $airport->package->departure_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
-                                                                                    <td>{{ $airport->package->base_haven }}: {{ $airport->package->departure_from_date }}</td>
-                                                                                    <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->departure_till_date }}</td>
+                                                                                    <td>{{ $airport->package->base_haven }}: {{ cpdate($airport->package->departure_from_date)->format('d/m/Y g:i a') }}</td>
+                                                                                    <td>{{ $airport->package->foreign_haven }}: {{ cpdate($airport->package->departure_till_date)->format('d/m/Y g:i a') }}</td>
                                                                                     <td>{{ cpdate($airport->package->departure_from_date)->diffInHours(cpdate($airport->package->departure_till_date)) }} uur</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>{{ $airport->package->homecoming_flight_number ?? "NO FLIGHTNUMBER GIVEN" }}</td>
-                                                                                    <td>{{ $airport->package->foreign_haven }}: {{ $airport->package->homecoming_from_date }}</td>
-                                                                                    <td>{{ $airport->package->base_haven }}: {{ $airport->package->homecoming_till_date }}</td>
+                                                                                    <td>{{ $airport->package->foreign_haven }}: {{ cpdate($airport->package->homecoming_from_date)->format('d/m/Y g:i a') }}</td>
+                                                                                    <td>{{ $airport->package->base_haven }}: {{ cpdate($airport->package->homecoming_till_date)->format('d/m/Y g:i a') }}</td>
                                                                                     <td>{{ cpdate($airport->package->homecoming_from_date)->diffInHours(cpdate($airport->package->homecoming_till_date)) }} uur</td>
                                                                                 </tr>
                                                                                 <tr>
