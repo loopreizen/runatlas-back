@@ -192,7 +192,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Boekbaar tot</td>
-                                                                    <td>{{ cpdate($arrangement->bookable_till_date)->format('d/m/Y') }}</td>
+                                                                    <td>{{ cpdate($arrangement->deadline)->format('d/m/Y') }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Vanaf prijs</td>
