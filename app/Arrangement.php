@@ -153,13 +153,13 @@ class Arrangement extends Model
 		{
 			if(!$airports->lowest()->transfer_included)
 			{
-				return price([$hotels->lowest()->profit, $hotels->lowest()->price, $airports->lowest()->price, $airports->lowest()->transfer_price], true);
+				return price([$hotels->lowestRaw()->profit, $hotels->lowestRaw()->price, $airports->lowest()->price, $airports->lowest()->transfer_price], true);
 			}
-			return price([$hotels->lowest()->profit, $hotels->lowest()->price, $airports->lowest()->price, true]);
+			return price([$hotels->lowestRaw()->profit, $hotels->lowestRaw()->price, $airports->lowest()->price, true]);
 		}
 
 		if($hotels->count() > 0)
-			return price([$hotels->lowest()->profit, $hotels->lowest()->price], true);
+			return price([$hotels->lowestRaw()->profit, $hotels->lowestRaw()->price], true);
 
 		return false;
 	}

@@ -100,6 +100,12 @@ class HomeController extends Controller
         ]);
     }
 
+    public function migrateToNewSystemAllArrangements()
+    {
+        $arrangements = Arrangement::where('webprofile_uuid', 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db')->has('hotels')->whereNotNull('name')->orderBy('name')->get();
+        return View::make('bhr.migrations.all-arrangements', compact("arrangements"));
+    }
+
     public function migrateToNewSystemShowDestinations(Destination $destination)
     {
         return View::make('bhr.migrations.show', compact('destination'));

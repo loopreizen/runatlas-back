@@ -100,6 +100,12 @@ class Hotel extends Model implements Searchable
 		return $query->where('price', $data->min('price'))->first(['price', 'single_room_fee', 'profit']);
 	}
 
+	public function scopeLowestRaw($query)
+	{
+		$data = $query->orderBy('price')->get(['price', 'single_room_fee', 'profit']);
+		return $query->where('price', $data->min('price'))->first(['price', 'single_room_fee', 'profit']);
+	}
+
 	/**
 	 * Searchable
 	 */
