@@ -323,10 +323,10 @@
                                                                             NO DAY BY DAY FOUND
                                                                         @else
                                                                         @foreach ($arrangement->day_by_day as $dbd)
-                                                                            &lt;strong&gt;{{ cpdate($dbd->date)->formatLocalized('%A %d %B %Y') }}&lt;/strong&gt;<br />
+                                                                            &lt;strong&gt;{{ ucfirst(cpdate($dbd->date)->formatLocalized('%A %d %B %Y')) }}&lt;/strong&gt;<br />
                                                                             &lt;br /&gt;<br />
                                                                             &lt;p&gt;{{ $dbd->description }}&lt;/p&gt;<br />
-                                                                            &lt;br /&gt;&lt;br /&gt;
+                                                                            &lt;br /&gt;
                                                                         @endforeach
                                                                         @endif
                                                                         </code>
