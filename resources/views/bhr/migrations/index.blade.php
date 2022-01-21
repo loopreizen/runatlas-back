@@ -35,6 +35,7 @@
             <div class="grid-x">
                 <div class="cell auto">
                     <h1 class="h4">Migratie RunAtlas - Loopreizen.nl naar GEMS</h1>
+                    <small>{{ $current_wp }}</small>
                     <p class="lead">
                         Om het overzetten van de gegevens binnen RunAtlas van Loopreizen.nl naar GEMS makkelijker te maken, is hier een document voor aangemaakt met daarin alle inhoud uit de database. <br />
                         Het kopieeren en plakken vanuit een word document zou in Wordpress goed moeten gaan. <br /><br />
