@@ -36,6 +36,7 @@ Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->gro
 	Route::put('/test/edit', 'HomeController@edit')->name('edit');
 	Route::get('/migrate-to-new-system/{host?}', 'HomeController@migrateToNewSystem')->name('migrate-index');
 	Route::get('/migrate-to-new-system-all-arrangements', 'HomeController@migrateToNewSystemAllArrangements')->name('migrate-all-arrangements');
+	Route::get('/data-for-admin-panel/{host?}', 'HomeController@dataForGEMSAdminPanel')->name('migrate-data-admin-panel');
 	Route::get('/migrate-to-new-system/{destination}', 'HomeController@migrateToNewSystemShowDestinations')->name('migrate-show-destination');
 	Route::get('/show-events', 'HomeController@migrateToNewSystemEvents')->name('migrate-events');
 
