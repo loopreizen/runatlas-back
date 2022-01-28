@@ -8,7 +8,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <style>
-        .is-active { background-color: #00ADEF; color: white; }
+        .is-active, .is-active:active, .is-active:focus { background-color: #00ADEF; color: white; }
     </style>
 </head>
 <body>
@@ -30,8 +30,8 @@
                         <div class="grid-x grid-padding-x">
 
                             <div class="cell auto">
-                                <div id="{{ $destination->cleanname }}" data-magellan-target="{{ $destination->cleanname }}">
-                                    <h4 class="type-sidelines soft"><span>{{ $destination->name }}</span></h4>
+                                <div id="{{ $destination->cleanname }}" data-magellan-target="{{ $destination->cleanname }}" style="padding: 50px 0px 100px 0px;">
+                                    <h1 class="type-sidelines soft"><span>{{ $destination->name }}</span></h1>
                                         @foreach ($events[$destination->name] as $event_date => $arrangement_collection)
                                             @foreach ($arrangement_collection as $arrangement)
                                             @if(is_null($arrangement))
@@ -41,8 +41,8 @@
                                                 @endphp
                                             @endif
                                                 <div id="{{ $arrangement->cleanname }}" data-magellan-target="{{ $arrangement->cleanname }}">
-                                                    <div>
-                                                        <h4 class="h4 text-primary">{{ $arrangement->name }}</h4>
+                                                    <div style="margin: 20px 0px 100px 0px;">
+                                                        <h4 class="type-sidelines soft"><span class="h4 text-primary">{{ $arrangement->name }}</span></h4>
                                                         <p>Hoofd informatie waar ook de koppeling met de backend plaats vindt. Deze gegevens worden ingevuld in "settings"</p>
                                                         <table>
                                                             <thead>
@@ -62,7 +62,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Boeking slug</td>
-                                                                    <td>{{ $arrangement->cleanname ?? \Str::kebab($arrangment->destination->name." ".$arrangement->distance->name) }}</td>
+                                                                    <td>{{ Str::kebab($arrangement->destination->name." ".$arrangement->distance->name) }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>SGR Fee</td>
@@ -87,7 +87,14 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    <div>
+                                                    <div style="margin: 20px 0px 100px 0px;">
+                                                        <h4 class="h5 text-prima">Merchants</h4>
+                                                        <div class="callout">
+                                                            Deze moeten gekoppeld worden aan het evenement. Dit kan je doen door naar merchants overzicht te gaan en te klikken op "existing merchants". <br>
+                                                            Daar vink je loopreizen.nl, .be en globalrunning.de en .com aan en vervolgens op connect knop te klikken.
+                                                        </div>
+                                                    </div>
+                                                    <div style="margin: 20px 0px 100px 0px;">
                                                         <h4 class="h5 text-primary">Bibs</h4>
                                                         <p>Gegevens voor het startbewijs van dit evenement</p>
                                                         <table>
@@ -135,7 +142,7 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    <div>
+                                                    <div style="margin: 20px 0px 100px 0px;">
                                                         <h4 class="h5 text-primary">Hotels</h4>
                                                         <p>De hotels die bij het evenemenet verkocht worden.</p>
                                                         @foreach ($arrangement->hotels as $hotel)
@@ -219,7 +226,7 @@
                                                         </table>
                                                         @endforeach
                                                     </div>
-                                                    <div>
+                                                    <div style="margin: 20px 0px 100px 0px;">
                                                         <h4 class="h4 text-primary">Extra's</h4>
                                                         <p>Extra zijn nu nog niet aanwezig. Maar hier kunnen we alvast een pasta party en t-shirt aan toevoegen.</p>
                                                         <h6 class="h6 text-primary">Pasta party</h6>
@@ -329,7 +336,7 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    <div>
+                                                    <div style="margin: 20px 0px 100px 0px;">
                                                         <h4 class="h4 text-primary">Verzekeringen</h4>
                                                         <p>Verzekeringen hoeven maar een keer ingevuld te worden.. Maar ter controle kan onderstaande tabel worden gebruikt.</p>
                                                         <h6 class="h6 text-primary">Reisverzekering</h6>
@@ -496,9 +503,9 @@
                                                             </tbody>
                                                         </table>
                                                     </div>
-                                                    <div>
-                                                        <h4 class="h4 text-primary">Vluchten</h4>
+                                                    <div style="margin: 20px 0px 100px 0px;">
                                                         @if (!$arrangement->airports->isEmpty())
+                                                        <h4 class="h4 text-primary">Vluchten</h4>
                                                         <table>
                                                             <thead>
                                                                 <tr>
@@ -587,7 +594,7 @@
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
-                                                                                <tr>
+                                                                                {{-- <tr>
                                                                                     <td>{{ $airport->name }}</td>
                                                                                     <td>{{ $airport->package->organizer }} ({{ $airport->package->bas_supplier }})</td>
                                                                                     <td>{!! $airport->package->transfer_included ? 'INCLUSIEF' : '&euro; ' . price($airport->package->transfer_price, true) !!}</td>
@@ -607,7 +614,7 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td colspan="4">{!! $airport->package->description ?? "NO DESCRIPTION GIVEN" !!}
-                                                                                </tr>
+                                                                                </tr> --}}
                                                                                 @endforeach
                                                                             </tbody>
                                                                         </table>    
@@ -617,21 +624,66 @@
                                                         </table>
                                                         @endif
                                                     </div>
-                                                    <div>
-                                                        
+                                                    @if (!$arrangement->airports->isEmpty())
+                                                    <div style="margin: 20px 0px 0px 0px;">
+                                                        <h4 class="h4 text-primary">Vlucht plan</h4>
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Veld naam</th>
+                                                                    <th>Inhoud</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>Vlucht retour</td>
+                                                                    <td>
+                                                                        <table>
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th>Veld naam</th>
+                                                                                    <th>Inhoud</th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                @foreach ($arrangement->airports as $airport)
+                                                                                <tr>
+                                                                                    <td>Plan name</td>
+                                                                                    <td>{{ $airport->package->base_haven }} - {{ $airport->package->foreign_haven }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Carrier</td>
+                                                                                    <td>{{ $airport->package->organizer }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Prijs</td>
+                                                                                    <td>&euro; {{ $airport->package->price }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Transfer</td>
+                                                                                    <td>{{ $airport->package->transfer_included ? "Inclusief" : "Optional" }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Transfer prijs</td>
+                                                                                    <td>&euro; {{ $airport->package->transfer_price }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Vluchten</td>
+                                                                                    <td><em>De net aangemaakte vluchten selecteren</em></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Bagage</td>
+                                                                                    <td><em>Nieuw onderdeel, over het algemeen handbagage 7kg en extra is per reis afhankelijk</em></td>
+                                                                                </tr>
+                                                                                @endforeach
+                                                                            </tbody>
+                                                                        </table>    
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
                                                     </div>
-                                                    <div>
-                                                        
-                                                    </div>
-                                                    <div>
-                                                        
-                                                    </div>
-                                                    <div>
-                                                        
-                                                    </div>
-                                                    <div>
-                                                        
-                                                    </div>
+                                                    @endif
                                                     <div>
                                                         
                                                     </div>
