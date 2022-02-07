@@ -155,10 +155,9 @@
                                                         <p>De hotels die bij het evenemenet verkocht worden.</p>
                                                         @foreach ($arrangement->hotels as $hotel)
                                                         <table>
-                                                            <summary>{{ $hotel->name }}</summary>
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Veld naam</th>
+                                                                    <th class="text-primary">{{ $hotel->name }}</th>
                                                                     <th>Inhoud</th>
                                                                 </tr>
                                                             </thead>
@@ -512,10 +511,11 @@
                                                     <div style="margin: 20px 0px 100px 0px;">
                                                         @if (!$arrangement->airports->isEmpty())
                                                         <h4 class="h4 text-primary">Vluchten</h4>
+                                                        @foreach ($arrangement->airports as $airport)
                                                         <table>
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Veld naam</th>
+                                                                    <th class="text-primary">{{ $airport->name }}</th>
                                                                     <th>Inhoud</th>
                                                                 </tr>
                                                             </thead>
@@ -526,17 +526,22 @@
                                                                         <table>
                                                                             <thead>
                                                                                 <tr>
-                                                                                    <th>Veld naam</th>
+                                                                                    <th class="text-primary">{{ $airport->package->base_haven }} &rarr; {{ $airport->package->foreign_haven }}</th>
                                                                                     <th>Inhoud</th>
                                                                                     <th></th>
                                                                                     <th></th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
-                                                                                @foreach ($arrangement->airports as $airport)
                                                                                 <tr>
                                                                                     <td>Vlucht nummer</td>
                                                                                     <td>{{ $airport->package->departure_flight_number ?? "geen vlucht nummer ingevoerd!!" }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Luchthaven</td>
+                                                                                    <td>{{ $airport->name }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
@@ -547,37 +552,37 @@
                                                                                     <td></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>Vertrek luchthaven</td>
+                                                                                    <td>Vertrek heen reis luchthaven</td>
                                                                                     <td>{{ $airport->package->base_haven }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>Vertrek datum</td>
+                                                                                    <td>Vertrek heen reis datum</td>
                                                                                     <td>{{ cpdate($airport->package->departure_from_date)->format('d-m-Y') }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>Vertrek tijd</td>
+                                                                                    <td>Vertrek heen reis tijd</td>
                                                                                     <td>{{ cpdate($airport->package->departure_from_date)->format('H:i') }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>Vertrek luchthaven</td>
+                                                                                    <td>Aankomst heen reis luchthaven</td>
                                                                                     <td>{{ $airport->package->foreign_haven }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>Vertrek datum</td>
+                                                                                    <td>Aankomst heen reis datum</td>
                                                                                     <td>{{ cpdate($airport->package->departure_till_date)->format('d-m-Y') }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td>Vertrek tijd</td>
+                                                                                    <td>Aankomst heen reis tijd</td>
                                                                                     <td>{{ cpdate($airport->package->departure_till_date)->format('H:i') }}</td>
                                                                                     <td></td>
                                                                                     <td></td>
@@ -586,7 +591,91 @@
                                                                                     <td>Economy stoelen</td>
                                                                                     <td>"aanvinken"</td>
                                                                                     <td><em>Aantal tickets.. Rene?</em></td>
-                                                                                    {{-- <td>&euro; {{ $airport->package->price }} (delen door 2) <em>Prijzen zijn eigenlijk alleen maar retour..</em></td> --}}
+                                                                                    <td>{{-- &euro; {{ $airport->package->price }} (delen door 2) <em>Prijzen zijn eigenlijk alleen maar retour..</em> --}}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Comfort stoelen</td>
+                                                                                    <td>"niet aanvinken, tenzij we ze hebben"</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Business stoelen</td>
+                                                                                    <td>"niet aanvinken, tenzij we ze hebben"</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                        <table>
+                                                                            <thead>
+                                                                                <tr>
+                                                                                    <th class="text-primary">{{ $airport->package->foreign_haven }} &rarr; {{ $airport->package->base_haven }}</th>
+                                                                                    <th>Inhoud</th>
+                                                                                    <th></th>
+                                                                                    <th></th>
+                                                                                </tr>
+                                                                            </thead>
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td>Vlucht nummer</td>
+                                                                                    <td>{{ $airport->package->homecoming_flight_number ?? "geen vlucht nummer ingevoerd!!" }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Luchthaven</td>
+                                                                                    <td>{{ $airport->name }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Carrier</td>
+                                                                                    <td>{{ $airport->package->organizer }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Vertrek terug reis luchthaven</td>
+                                                                                    <td>{{ $airport->package->foreign_haven }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Vertrek terug reis datum</td>
+                                                                                    <td>{{ cpdate($airport->package->homecoming_from_date)->format('d-m-Y') }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Vertrek terug reis tijd</td>
+                                                                                    <td>{{ cpdate($airport->package->homecoming_from_date)->format('H:i') }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Aankomst terug reis luchthaven</td>
+                                                                                    <td>{{ $airport->package->base_haven }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Aankomst terug reis datum</td>
+                                                                                    <td>{{ cpdate($airport->package->homecoming_till_date)->format('d-m-Y') }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Aankomst terug reis tijd</td>
+                                                                                    <td>{{ cpdate($airport->package->homecoming_till_date)->format('H:i') }}</td>
+                                                                                    <td></td>
+                                                                                    <td></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>Economy stoelen</td>
+                                                                                    <td>"aanvinken"</td>
+                                                                                    <td><em>Aantal tickets.. Rene?</em></td>
+                                                                                    <td>{{-- &euro; {{ $airport->package->price }} (delen door 2) <em>Prijzen zijn eigenlijk alleen maar retour..</em> --}}</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Comfort stoelen</td>
@@ -621,18 +710,20 @@
                                                                                 <tr>
                                                                                     <td colspan="4">{!! $airport->package->description ?? "NO DESCRIPTION GIVEN" !!}
                                                                                 </tr> --}}
-                                                                                @endforeach
+                                                                                
                                                                             </tbody>
-                                                                        </table>    
+                                                                        </table>
                                                                     </td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
+                                                        @endforeach
                                                         @endif
                                                     </div>
                                                     @if (!$arrangement->airports->isEmpty())
                                                     <div style="margin: 20px 0px 0px 0px;">
                                                         <h4 class="h4 text-primary">Vlucht plan</h4>
+                                                        @foreach ($arrangement->airports as $airport)
                                                         <table>
                                                             <thead>
                                                                 <tr>
@@ -647,12 +738,12 @@
                                                                         <table>
                                                                             <thead>
                                                                                 <tr>
-                                                                                    <th>Veld naam</th>
+                                                                                    <th class="text-primary">{{ $airport->package->base_haven }} - {{ $airport->package->foreign_haven }}</th>
                                                                                     <th>Inhoud</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
-                                                                                @foreach ($arrangement->airports as $airport)
+                                                                                
                                                                                 <tr>
                                                                                     <td>Plan name</td>
                                                                                     <td>{{ $airport->package->base_haven }} - {{ $airport->package->foreign_haven }}</td>
@@ -681,20 +772,17 @@
                                                                                     <td>Bagage</td>
                                                                                     <td><em>Nieuw onderdeel, over het algemeen handbagage 7kg en extra is per reis afhankelijk</em></td>
                                                                                 </tr>
-                                                                                @endforeach
+                                                                                
                                                                             </tbody>
                                                                         </table>    
                                                                     </td>
                                                                 </tr>
                                                             </tbody>
                                                         </table>
+                                                        @endforeach
                                                     </div>
                                                     @endif
-                                                    <div>
-                                                        
-                                                    </div>
                                                 </div>
-
                                         @endforeach
                                     </ul>
                                 </div>
