@@ -6,12 +6,13 @@ use App\Hotel;
 use App\Arrangement;
 use App\Destination;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Storage;
 use App\Repositories\Bhr\WebProfileRepository;
-use Illuminate\Support\Collection;
 
 class HomeController extends Controller
 {
@@ -40,16 +41,16 @@ class HomeController extends Controller
      */
     public function show()
     {
-    	$json = Storage::disk('lang')->get('nl.json');
+        $json = Storage::disk('lang')->get('nl.json');
         return view('bhr.home.test', compact('json'));
     }
 
     public function edit(Request $request)
     {
     	// dd(json_decode($request->data));
-    	Storage::disk('lang')->put('nl.json', $request->data);
+        Storage::disk('lang')->put('nl.json', $request->data);
 
-    	return redirect()->route('bhr-test')->with('success', "Aangepast!");
+        return redirect()->route('bhr-test')->with('success', "Aangepast!");
     }
 
     public function dump()
@@ -79,6 +80,7 @@ class HomeController extends Controller
         }
 
         $events_collection = [];
+
         $destinations = Destination::where('webprofile_uuid', $curr_webprofile_uuid)->whereHas('arrangements', function($query){
             $query->online();
         })->orderBy('name')->get();
@@ -86,17 +88,29 @@ class HomeController extends Controller
         //foreach desination
         foreach ($destinations as $destination) {
             $events_collection[$destination->name] = [];
-            // Get the available dates
-            $available_dates = Arrangement::with('hotels')
-                ->where('destination_uuid', $destination->uuid)->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
+
+            // Get the available dates that are not overlapping
+            $available_dates = Arrangement::with('hotels')->where('destination_uuid', $destination->uuid)
+            ->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
 
             // foreach available dates, get the events that take place
             foreach ($available_dates as $range) {
+
+                $begin = cpdate($range->departure_date)->subDays(2);
+                $end = cpdate($range->homecoming_date)->addDays(2);
+
+                $max_duration = Arrangement::where('destination_uuid', $destination->uuid)
+                    ->whereBetween('event_date', [$begin, $end])
+                    ->online()->take(1)->max('duration');
+
                 $events = Arrangement::where('destination_uuid', $destination->uuid)
-                    ->whereBetween('event_date', [cpdate($range->departure_date)->subDays(2), cpdate($range->homecoming_date)->addDays(2)])->online()->get();
-                // And place them in the collection
+                    ->whereBetween('event_date', [$begin, $end])
+                    ->where('duration', $max_duration)
+                    ->online()->get();
+
                 if ($events) {
-                    $events_collection[$destination->name][$range->departure_date] = $events;
+                // And place them in the collection
+                    $events_collection[$destination->name][$range->departure_date."_".$range->homecoming_date] = $events;
                 }
             }
         }

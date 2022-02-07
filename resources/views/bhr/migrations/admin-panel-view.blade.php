@@ -33,16 +33,17 @@
                                 <div id="{{ $destination->cleanname }}" data-magellan-target="{{ $destination->cleanname }}" style="padding: 50px 0px 100px 0px;">
                                     <h1 class="type-sidelines soft"><span>{{ $destination->name }}</span></h1>
                                         @foreach ($events[$destination->name] as $event_date => $arrangement_collection)
-                                            @foreach ($arrangement_collection as $arrangement)
+                                            @php
+                                                $arrangement = $arrangement_collection->first();
+                                            @endphp
                                             @if(is_null($arrangement))
-                                            @dd(NULL)
                                                 @php
                                                     continue;
                                                 @endphp
                                             @endif
-                                                <div id="{{ $arrangement->cleanname }}" data-magellan-target="{{ $arrangement->cleanname }}">
+                                                <div id="{{ $destination->cleanname.$event_date }}" data-magellan-target="{{ $destination->cleanname.$event_date }}">
                                                     <div style="margin: 20px 0px 100px 0px;">
-                                                        <h4 class="type-sidelines soft"><span class="h4 text-primary">{{ $arrangement->name }}</span></h4>
+                                                        <h4 class="type-sidelines soft"><span class="h4 text-primary">{!! $arrangement->departure_date . " &rarr; " . $arrangement->homecoming_date !!}</span></h4>
                                                         <p>Hoofd informatie waar ook de koppeling met de backend plaats vindt. Deze gegevens worden ingevuld in "settings"</p>
                                                         <table>
                                                             <thead>
@@ -62,7 +63,7 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Boeking slug</td>
-                                                                    <td>{{ Str::kebab($arrangement->destination->name." ".$arrangement->distance->name) }}</td>
+                                                                    <td>{{ Str::kebab($arrangement->destination->name." event") }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>SGR Fee</td>
@@ -97,10 +98,16 @@
                                                     <div style="margin: 20px 0px 100px 0px;">
                                                         <h4 class="h5 text-primary">Bibs</h4>
                                                         <p>Gegevens voor het startbewijs van dit evenement</p>
+                                                        @foreach ($arrangement_collection as $bib)
+                                                        @if(is_null($bib))
+                                                            @php
+                                                                continue;
+                                                            @endphp
+                                                        @endif
                                                         <table>
                                                             <thead>
                                                                 <tr>
-                                                                    <th>Veld naam</th>
+                                                                    <th class="text-primary">{{ $bib->name }}</th>
                                                                     <th>Inhoud</th>
                                                                 </tr>
                                                             </thead>
@@ -108,12 +115,12 @@
                                                                 <tr>
                                                                     <td>Evenement naam</td>
                                                                     <td>
-                                                                        {{ $arrangement->name }}
+                                                                        {{ $bib->name }}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Afstand</td>
-                                                                    <td>{{ $arrangement->distance->length }}</td>
+                                                                    <td>{{ $bib->distance->length }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Maximum afstand</td>
@@ -121,11 +128,11 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Startbewijs prijs</td>
-                                                                    <td>&euro; {{ $arrangement->price }}</td>
+                                                                    <td>&euro; {{ $bib->price }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Evenement datum</td>
-                                                                    <td>{{ cpdate($arrangement->event_date)->format('d-m-Y') }}</td>
+                                                                    <td>{{ cpdate($bib->event_date)->format('d-m-Y') }}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Interne notities</td>
@@ -141,6 +148,7 @@
                                                                 </tr>
                                                             </tbody>
                                                         </table>
+                                                        @endforeach
                                                     </div>
                                                     <div style="margin: 20px 0px 100px 0px;">
                                                         <h4 class="h5 text-primary">Hotels</h4>
@@ -204,19 +212,17 @@
                                                                             <thead>
                                                                                 <tr>
                                                                                     <th>Aantal kamers</th>
-                                                                                    <th>Prijs + Marge</th>
-                                                                                    <th>Prijs zonder marge</th>
-                                                                                    <th>Marge</th>
-                                                                                    <th>Éénpersoonskamer toeslag</th>
+                                                                                    <th>Prijs + Marge p.p.p.n.</th>
+                                                                                    {{-- <th>Prijs zonder marge</th>
+                                                                                    <th>Marge</th> --}}
+                                                                                    <th>Éénpersoonskamer toeslag p.p.p.n.</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
                                                                                 <tr>
                                                                                     <td><em>Geen idee.. Rene?</em></td>
-                                                                                    <td>&euro; {{ price([$hotel->package->price, $hotel->package->profit], true) }}</td>
-                                                                                    <td>&euro; {{ price([$hotel->package->price], true) }}</td>
-                                                                                    <td>&euro; {{ price([$hotel->package->profit], true) }}</td>
-                                                                                    <td>&euro; {{ price([$hotel->package->single_room_fee], true) }}</td>
+                                                                                    <td>&euro; {{ price([($hotel->package->price / $arrangement->duration), ($hotel->package->profit / $arrangement->duration)], true) }}</td>
+                                                                                    <td>&euro; {{ price([($hotel->package->single_room_fee / $arrangement->duration)], true) }}</td>
                                                                                 </tr>
                                                                             </tbody>
                                                                         </table>
@@ -580,7 +586,7 @@
                                                                                     <td>Economy stoelen</td>
                                                                                     <td>"aanvinken"</td>
                                                                                     <td><em>Aantal tickets.. Rene?</em></td>
-                                                                                    <td>&euro; {{ $airport->package->price }} (delen door 2) <em>Prijzen zijn eigenlijk alleen maar retour..</em></td>
+                                                                                    {{-- <td>&euro; {{ $airport->package->price }} (delen door 2) <em>Prijzen zijn eigenlijk alleen maar retour..</em></td> --}}
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Comfort stoelen</td>
@@ -657,7 +663,7 @@
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Prijs</td>
-                                                                                    <td>&euro; {{ $airport->package->price }}</td>
+                                                                                    <td>&euro; {{ $airport->package->price }} p.p.</td>
                                                                                 </tr>
                                                                                 <tr>
                                                                                     <td>Transfer</td>
@@ -688,7 +694,7 @@
                                                         
                                                     </div>
                                                 </div>
-                                            @endforeach
+
                                         @endforeach
                                     </ul>
                                 </div>
@@ -710,15 +716,7 @@
                             <a href="#{{ $des->cleanname }}">{{ $des->name }}</a>
                             <ul class="menu vertical nested" data-magellan>
                                 @foreach ($events[$des->name] as $event_date => $arr_collection)
-                                    @foreach ($arr_collection as $arr)
-                                    @if(is_null($arr))
-                                    @dd(NULL)
-                                        @php
-                                            continue;
-                                        @endphp
-                                    @endif
-                                    <li><a href="#{{ $arr->cleanname }}">{{ $arr->name }}</a></li>
-                                    @endforeach
+                                <li><a href="#{{ $des->cleanname.$event_date }}">{!! "$des->name event <br /> $event_date" !!}</a></li>
                                 @endforeach
                             </ul>
                         </li>
