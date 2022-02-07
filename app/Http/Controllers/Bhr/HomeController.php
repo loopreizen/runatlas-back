@@ -128,6 +128,69 @@ class HomeController extends Controller
 
     }
 
+    public function dataForGEMSAdminPanelCSV($host = NULL)
+    {
+        switch ($host) {
+            case "loopreizen.be":
+                $curr_webprofile_uuid = '7c53982d-724d-5a95-ad22-d167865ed640';
+                break;
+
+            case "globalrunning.de":
+                $curr_webprofile_uuid = 'e5e9f91a-1a7a-5c9c-ba1d-b09c9de3b8f7';
+                break;
+
+            case "globalrunning.com":
+                $curr_webprofile_uuid = '697b3570-7189-575c-ae0f-b11c555083a7';
+                break;
+
+            default:
+                $curr_webprofile_uuid = 'f7d9d379-31e2-542d-bbdb-5c55a9fb57db';
+                break;
+        }
+
+        $events_collection = [];
+
+        $destinations = Destination::where('webprofile_uuid', $curr_webprofile_uuid)->whereHas('arrangements', function($query){
+            $query->online();
+        })->orderBy('name')->get();
+
+        //foreach desination
+        foreach ($destinations as $destination) {
+            $events_collection[$destination->name] = [];
+
+            // Get the available dates that are not overlapping
+            $available_dates = Arrangement::with('hotels')->where('destination_uuid', $destination->uuid)
+            ->online()->whereNotNull('event_date')->get(['departure_date', 'homecoming_date']);
+
+            // foreach available dates, get the events that take place
+            foreach ($available_dates as $range) {
+
+                $begin = cpdate($range->departure_date)->subDays(2);
+                $end = cpdate($range->homecoming_date)->addDays(2);
+
+                $max_duration = Arrangement::where('destination_uuid', $destination->uuid)
+                    ->whereBetween('event_date', [$begin, $end])
+                    ->online()->take(1)->max('duration');
+
+                $events = Arrangement::where('destination_uuid', $destination->uuid)
+                    ->whereBetween('event_date', [$begin, $end])
+                    ->where('duration', $max_duration)
+                    ->online()->get();
+
+                if ($events) {
+                // And place them in the collection
+                    $events_collection[$destination->name][$range->departure_date."_".$range->homecoming_date] = $events;
+                }
+            }
+        }
+
+        return View::make('bhr.migrations.admin-panel-csv', [
+            'destinations' => $destinations,
+            'events' => $events_collection,
+        ]);
+
+    }
+
     public function migrateToNewSystem($host = NULL)
     {
         $curr_webprofile_uuid = "";
