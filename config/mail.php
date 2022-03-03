@@ -72,7 +72,7 @@ return [
     */
 
     'dev' => [
-        'address' => env('MAIL_DEV_ADDRESS', 'danny@loopreizen.nl')
+        'address' => env('MAIL_DEV_ADDRESS', 'loopreizen@m2-d2.com')
     ],
 
     /*
