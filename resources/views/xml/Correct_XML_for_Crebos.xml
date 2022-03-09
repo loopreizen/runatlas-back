@@ -145,7 +145,7 @@
             <AreaNumber/>
             <ClientNumber/>
           </TelMobile>
-          <Email>danny@loopreizen.nl</Email>
+          <Email>loopreizen@m2-d2.com</Email>
         </Contact>
       </PaxDetails>
       <PaxAssignments>
@@ -898,7 +898,7 @@
           <Country>NL</Country>
           <TelHome>010-4971180</TelHome>
           <TelMobile/>
-          <Email>danny@loopreizen.nl</Email>
+          <Email>loopreizen@m2-d2.com</Email>
         </Contact>
       </XRecapAdditions>
     </RecapResponse>
