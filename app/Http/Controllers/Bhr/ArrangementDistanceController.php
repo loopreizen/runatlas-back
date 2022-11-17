@@ -60,9 +60,9 @@ class ArrangementDistanceController extends Controller
     		'course' => $request->course,
             'weather' => $request->weather,
             'event_memory' => $request->event_memory,
-            'geo_expo' => $this->formatGeo($request->expo_address),
-            'geo_start' => $this->formatGeo($request->start_address),
-            'geo_finish' => $this->formatGeo($request->finish_address),
+            'geo_expo' => $this->formatGeo(urlencode($request->expo_address)),
+            'geo_start' => $this->formatGeo(urlencode($request->start_address)),
+            'geo_finish' => $this->formatGeo(urlencode($request->finish_address))
     	];
 
         $saved = $arrangement->distances()->attach($request->distance_uuid, $package);
@@ -112,9 +112,9 @@ class ArrangementDistanceController extends Controller
             'course' => $request->course,
             'weather' => $request->weather,
             'event_memory' => $request->event_memory,
-            'geo_expo' => $this->formatGeo($request->expo_address),
-            'geo_start' => $this->formatGeo($request->start_address),
-            'geo_finish' => $this->formatGeo($request->finish_address),
+            'geo_expo' => $this->formatGeo(urlencode($request->expo_address)),
+            'geo_start' => $this->formatGeo(urlencode($request->start_address)),
+            'geo_finish' => $this->formatGeo(urlencode($request->finish_address))
         ];
 
         $saved = $arrangement->distances()->updateExistingPivot($distance->uuid, $package);

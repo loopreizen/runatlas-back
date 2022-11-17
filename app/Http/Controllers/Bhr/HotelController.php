@@ -51,7 +51,7 @@ class HotelController extends Controller
         $h->offline = $request->offline === 'on' ? true : false ;
         $h->concept = $request->concept === 'on' ? true : false ;
         $h->allotment = $request->allotment === 'on' ? true : false ;
-        $h->geo = $this->formatGeo($request->address);
+        $h->geo = $this->formatGeo(urlencode($request->address));
         $h->description = $request->description;
         // $h->including = $request->including;
         // $h->excluding = $request->excluding;
@@ -101,7 +101,7 @@ class HotelController extends Controller
         $hotel->offline = $request->offline === 'on' ? true : false ;
         $hotel->concept = $request->concept === 'on' ? true : false ;
         $hotel->allotment = $request->allotment === 'on' ? true : false ;
-        $hotel->geo = $this->formatGeo($request->address);
+        $hotel->geo = $this->formatGeo(urlencode($request->address));
         $hotel->images = $request->images;
         $hotel->description = $request->description;
         // $hotel->including = $request->including;
