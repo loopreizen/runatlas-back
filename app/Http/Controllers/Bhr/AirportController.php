@@ -38,7 +38,7 @@ class AirportController extends Controller
 		$a->webprofile_uuid = $wp->uuid;
     	$a->name = $request->name;
     	$a->cleanname = Str::slug($request->name);
-    	$a->geo = $this->formatGeo($request->address);
+    	$a->geo = $this->formatGeo(urlencode($request->address));
         $a->concept = $request->concept === 'on' ? true : false ;
 		$a->offline = $request->offline === 'on' ? true : false ;
     	$a->description = $request->description;
@@ -60,7 +60,7 @@ class AirportController extends Controller
 		$airport->webprofile_uuid = $wp->uuid;
     	$airport->name = $request->name;
     	$airport->cleanname = Str::slug($request->name);
-    	$airport->geo = $this->formatGeo($request->address);
+    	$airport->geo = $this->formatGeo(urlencode($request->address));
         $airport->concept = $request->concept === 'on' ? true : false ;
 		$airport->offline = $request->offline === 'on' ? true : false ;
     	$airport->description = $request->description;
