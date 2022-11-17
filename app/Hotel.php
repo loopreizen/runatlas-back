@@ -84,9 +84,26 @@ class Hotel extends Model implements Searchable
 	 * Scopes
 	 */
 
+	public function scopeSellable($query)
+	{
+		return $query->where('offline', false)->where('sold_out', false)->whereNotNull('price');
+	}
+
 	public function scopeCheapest($query)
 	{
-		return $query->whereNotNull('price')->min('price');
+		return $query->sellable()->min('price');
+	}
+
+	public function scopeLowest($query)
+	{
+		$data = $query->sellable()->orderBy('price')->get(['price', 'single_room_fee', 'profit']);
+		return $query->where('price', $data->min('price'))->first(['price', 'single_room_fee', 'profit']);
+	}
+
+	public function scopeLowestRaw($query)
+	{
+		$data = $query->orderBy('price')->get(['price', 'single_room_fee', 'profit']);
+		return $query->where('price', $data->min('price'))->first(['price', 'single_room_fee', 'profit']);
 	}
 
 	/**

@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Blade;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use WhichBrowser\Parser as WhichBrowser;
 
@@ -77,6 +79,7 @@ class AppServiceProvider extends ServiceProvider
             return false;
         });
 
-        // setlocale(LC_TIME, 'nl_NL.utf8');
+        setlocale(LC_TIME, 'nl_NL.utf8');
+        Carbon::setLocale('nl_NL.utf8');
     }
 }

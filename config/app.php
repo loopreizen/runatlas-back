@@ -28,6 +28,8 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+    'ip_whitelist' => explode(',' , env('APP_IP_WHITELIST')),
+
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode

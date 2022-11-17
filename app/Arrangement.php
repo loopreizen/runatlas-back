@@ -133,6 +133,37 @@ class Arrangement extends Model
 					->orderBy('length', 'DESC');
 	}
 
+	public function cheapest_hotel_option()
+	{
+		return $this->belongsToMany('App\Hotel')
+			->using('App\ArrangementHotel')
+			->withPivot('id','price', 'sold_out', 'on_request', 'single_room_fee', 'profit', 'description')
+			->withTimestamps()
+			->where('arrangement_hotel.sold_out', false)
+			->where('hotels.concept', false)->where('hotel.offline', false)
+			->orderBy('price')->first(['price', 'profit']);
+	}
+
+	public function cheapest()
+	{
+		$hotels = $this->hotels();
+		$airports = $this->airports();
+
+		if($airports->exists() && $airports->lowest())
+		{
+			if(!$airports->lowest()->transfer_included)
+			{
+				return price([$hotels->lowestRaw()->profit, $hotels->lowestRaw()->price, $airports->lowest()->price, $airports->lowest()->transfer_price], true);
+			}
+			return price([$hotels->lowestRaw()->profit, $hotels->lowestRaw()->price, $airports->lowest()->price, true]);
+		}
+
+		if($hotels->count() > 0)
+			return price([$hotels->lowestRaw()->profit, $hotels->lowestRaw()->price], true);
+
+		return false;
+	}
+
 	/**
 	 * Mutators
 	 */
