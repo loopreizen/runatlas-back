@@ -449,7 +449,7 @@ class ArrangementController extends Controller
             $new_lib = Library::find($lib);
             $old_lib = Library::find($arrangement->library_uuid);
 
-            $this-> copyFilesBetweenLibraries($old_lib, $new_lib);
+            $this->copyFilesBetweenLibraries($old_lib, $new_lib);
 
         }
 
