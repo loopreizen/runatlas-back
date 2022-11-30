@@ -100,29 +100,34 @@ trait FileTrait
                 continue;
             }
             # Copy the file
-            Storage::disk('public')->copy($file->path, $new_location.'/'.$old_filename);
-            print "$new_location/$old_filename Copied!<br>";
-            # Save the file in database!
-            $nf = new File();
-            $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $file->original_name . $file->mime_type . $newLibrary->uuid)->toString();
-            $nf->library_uuid = $newLibrary->uuid;
-            $nf->name = $file->name;
-            $nf->cleanname = $file->cleanname;
-            $nf->category = $file->category;
-            $nf->optimized_for = $file->optimized_for;
-            $nf->path = "$new_location/$old_filename";
-            $nf->original_name = $file->original_name;
-            $nf->mime_type = $file->mime_type;
-            $nf->size = $file->size;
-            $nf->description = $file->description;
 
-            $saved = $nf->save();
-
-            if(!$saved){
-                return "ERROR! FILE COULD NOT BE SAVED";
+            $exists = Storage::disk('public')->exists($file->path); // Check
+            if ($exists) {
+                Storage::disk('public')->copy($file->path, $new_location.'/'.$old_filename);
+                print "$new_location/$old_filename Copied!<br>";
+                # Save the file in database!
+                $nf = new File();
+                $nf->uuid = Uuid::uuid5(Uuid::NAMESPACE_DNS, $file->original_name . $file->mime_type . $newLibrary->uuid)->toString();
+                $nf->library_uuid = $newLibrary->uuid;
+                $nf->name = $file->name;
+                $nf->cleanname = $file->cleanname;
+                $nf->category = $file->category;
+                $nf->optimized_for = $file->optimized_for;
+                $nf->path = "$new_location/$old_filename";
+                $nf->original_name = $file->original_name;
+                $nf->mime_type = $file->mime_type;
+                $nf->size = $file->size;
+                $nf->description = $file->description;
+    
+                $saved = $nf->save();
+    
+                if(!$saved){
+                    return "ERROR! FILE COULD NOT BE SAVED";
+                }
+    
+                print "Copied and saved!<br>";
             }
 
-            print "Copied and saved!<br>";
         }
     }
 
