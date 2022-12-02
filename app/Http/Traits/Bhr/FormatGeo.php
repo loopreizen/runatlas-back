@@ -56,23 +56,42 @@ trait FormatGeo
 	}
 
     private function getAlternativeGeoData($address) {
-		$baseUrl = 'http://nominatim.openstreetmap.org/search?format=json&q=' . urlencode( $address ) . '&limit=1';
+
+        // 3 parameters for OpenStreetMaps
+        $address_arr = explode(",", $address);
+        if (count($address_arr) > 3) {
+            $address_removed = array_shift($address_arr); // remove first item from $address_arr
+            $address_tmp = implode(",", $address_arr);
+        }
+
+		$baseUrl = 'http://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&extratags=1&q=' . urlencode($address) . '&limit=1';
 
 		// Create a stream
-		$opts = array('http'=>array('header'=>"User-Agent: StevesCleverAddressScript 3.7.6\r\n"));
+		$opts = array('http' => array('header'=>"User-Agent: StevesCleverAddressScript 3.7.6\r\n"));
 		$context = stream_context_create($opts);
 
 		// Open the file using the HTTP headers set above
 		$data = file_get_contents($baseUrl, false, $context);
 		$result = json_decode($data, true);
 
+        // $address = (isset($result[0]["address"]["neighbourhood"])) ? $result[0]["address"]["neighbourhood"] : $address_orig;
+        // $address = (isset($result[0]["address"]["display_name"])) ? $result[0]["address"]["display_name"] : $address;
+
+        $street_number = (isset($result[0]["address"]["emergency"])) ? $result[0]["address"]["emergency"] : '-';
+        $street_number = (isset($result[0]["address"]["house_number"])) ? $result[0]["address"]["house_number"] : $street_number;
+
+        $postal = (isset($result[0]["address"]["postcode"])) ? $result[0]["address"]["postcode"] : "";
+
+        $city = (isset($result[0]["address"]["town"])) ? $result[0]["address"]["town"] : '';
+        $city = (isset($result[0]["address"]["city"])) ? $result[0]["address"]["city"] : $city;
+
 		return array(
             'provided_by' => $result[0]["licence"],
-            'address' => $result[0]["display_name"],
+            'address' => $address,
             'street_name' => $result[0]["address"]["road"],
-            'street_number' => $result[0]["address"]["house_number"],
-            'city' => $result[0]["address"]["town"],
-            'postal' => $result[0]["address"]["postcode"],
+            'street_number' => $street_number,
+            'city' => $city,
+            'postal' => $postal,
             'country' => [
                 'name' => $result[0]["address"]["country"],
                 'code' => $result[0]["address"]["country_code"]
