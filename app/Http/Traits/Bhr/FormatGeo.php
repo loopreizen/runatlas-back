@@ -57,17 +57,14 @@ trait FormatGeo
 
     private function getAlternativeGeoData($address) {
 
-       // 3 parameters for OpenStreetMaps
-       $address_tmp = urldecode($address);
-       $address_arr = explode(",", $address_tmp);
-       if (count($address_arr) > 3) {
-            // error_log(json_encode($address_arr));
+        // 3 parameters for OpenStreetMaps
+        $address_arr = explode(",", $address);
+        if (count($address_arr) > 3) {
             $address_removed = array_shift($address_arr); // remove first item from $address_arr
             $address_tmp = implode(",", $address_arr);
-            $address = urlencode($address_tmp);
-       }
+        }
 
-		$baseUrl = 'http://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&extratags=1&q=' . $address . '&limit=1';
+		$baseUrl = 'http://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&extratags=1&q=' . urlencode($address) . '&limit=1';
 
 		// Create a stream
 		$opts = array('http' => array('header'=>"User-Agent: StevesCleverAddressScript 3.7.6\r\n"));
@@ -77,17 +74,16 @@ trait FormatGeo
 		$data = file_get_contents($baseUrl, false, $context);
 		$result = json_decode($data, true);
 
-        // error_log('[data] ' . json_encode($result));
-        $address = (isset($result[0]["address"]["neighbourhood"])) ? $result[0]["address"]["neighbourhood"] : '-';
-        $address = (isset($result[0]["address"]["display_name"])) ? $result[0]["address"]["display_name"] : $address;
+        // $address = (isset($result[0]["address"]["neighbourhood"])) ? $result[0]["address"]["neighbourhood"] : $address_orig;
+        // $address = (isset($result[0]["address"]["display_name"])) ? $result[0]["address"]["display_name"] : $address;
 
         $street_number = (isset($result[0]["address"]["emergency"])) ? $result[0]["address"]["emergency"] : '-';
         $street_number = (isset($result[0]["address"]["house_number"])) ? $result[0]["address"]["house_number"] : $street_number;
 
         $postal = (isset($result[0]["address"]["postcode"])) ? $result[0]["address"]["postcode"] : "";
 
-        $city = (isset($result[0]["address"]["city"])) ? $result[0]["address"]["city"] : '-';
-        $city = (isset($result[0]["address"]["town"])) ? $result[0]["address"]["town"] : $city;
+        $city = (isset($result[0]["address"]["town"])) ? $result[0]["address"]["town"] : '';
+        $city = (isset($result[0]["address"]["city"])) ? $result[0]["address"]["city"] : $city;
 
 		return array(
             'provided_by' => $result[0]["licence"],

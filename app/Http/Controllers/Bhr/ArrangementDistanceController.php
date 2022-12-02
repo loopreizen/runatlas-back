@@ -60,9 +60,9 @@ class ArrangementDistanceController extends Controller
     		'course' => $request->course,
             'weather' => $request->weather,
             'event_memory' => $request->event_memory,
-            'geo_expo' => $this->formatGeo(urlencode($request->expo_address)),
-            'geo_start' => $this->formatGeo(urlencode($request->start_address)),
-            'geo_finish' => $this->formatGeo(urlencode($request->finish_address))
+            'geo_expo' => $this->formatGeo($request->expo_address),
+            'geo_start' => $this->formatGeo($request->start_address),
+            'geo_finish' => $this->formatGeo($request->finish_address)
     	];
 
         $saved = $arrangement->distances()->attach($request->distance_uuid, $package);
@@ -90,9 +90,9 @@ class ArrangementDistanceController extends Controller
         $destination_name = $arrangement->destination->name;
         $url_slug = Str::slug($distance->cleanname.' '.$destination_name);
 
-        $geo_expo   = ($arrangement->geo_expo->address !== $request->expo_address) ? $this->formatGeo(urlencode($request->expo_address)) : $arrangement->geo_expo;
-        $geo_start  = ($arrangement->geo_start->address !== $request->start_address) ? $this->formatGeo(urlencode($request->start_address)) : $arrangement->geo_start;
-        $geo_finish = ($arrangement->geo_finish->address !== $request->finish_address) ? $this->formatGeo(urlencode($request->finish_address)) : $arrangement->geo_finish;
+        $geo_expo   = ($arrangement->geo_expo->address !== $request->expo_address) ? $this->formatGeo($request->expo_address) : $arrangement->geo_expo;
+        $geo_start  = ($arrangement->geo_start->address !== $request->start_address) ? $this->formatGeo($request->start_address) : $arrangement->geo_start;
+        $geo_finish = ($arrangement->geo_finish->address !== $request->finish_address) ? $this->formatGeo($request->finish_address) : $arrangement->geo_finish;
 
         $package = [
             'name' => $request->name,

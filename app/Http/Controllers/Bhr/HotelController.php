@@ -51,7 +51,7 @@ class HotelController extends Controller
         $h->offline = $request->offline === 'on' ? true : false ;
         $h->concept = $request->concept === 'on' ? true : false ;
         $h->allotment = $request->allotment === 'on' ? true : false ;
-        $h->geo = $this->formatGeo(urlencode($request->address));
+        $h->geo = $this->formatGeo($request->address);
         $h->description = $request->description;
         // $h->including = $request->including;
         // $h->excluding = $request->excluding;
@@ -94,7 +94,7 @@ class HotelController extends Controller
 
     public function update($d, Request $request, Hotel $hotel)
     {
-        $geo  = ($hotel->geo->address !== $request->address) ? $this->formatGeo(urlencode($request->address)) : $hotel->geo;
+        $geo  = ($hotel->geo->address !== $request->address) ? $this->formatGeo($request->address) : $hotel->geo;
 
         $hotel->name = $request->name;
         $hotel->cleanname = Str::slug($request->name);
