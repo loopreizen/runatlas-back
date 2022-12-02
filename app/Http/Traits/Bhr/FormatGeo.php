@@ -74,45 +74,81 @@ trait FormatGeo
 		$data = file_get_contents($baseUrl, false, $context);
 		$result = json_decode($data, true);
 
-        // $address = (isset($result[0]["address"]["neighbourhood"])) ? $result[0]["address"]["neighbourhood"] : $address_orig;
-        // $address = (isset($result[0]["address"]["display_name"])) ? $result[0]["address"]["display_name"] : $address;
+        try {
 
-        $street_number = (isset($result[0]["address"]["emergency"])) ? $result[0]["address"]["emergency"] : '-';
-        $street_number = (isset($result[0]["address"]["house_number"])) ? $result[0]["address"]["house_number"] : $street_number;
+            // $address = (isset($result[0]["address"]["neighbourhood"])) ? $result[0]["address"]["neighbourhood"] : $address_orig;
+            // $address = (isset($result[0]["address"]["display_name"])) ? $result[0]["address"]["display_name"] : $address;
 
-        $postal = (isset($result[0]["address"]["postcode"])) ? $result[0]["address"]["postcode"] : "";
+            $street_number = (isset($result[0]["address"]["emergency"])) ? $result[0]["address"]["emergency"] : '-';
+            $street_number = (isset($result[0]["address"]["house_number"])) ? $result[0]["address"]["house_number"] : $street_number;
 
-        $city = (isset($result[0]["address"]["town"])) ? $result[0]["address"]["town"] : '';
-        $city = (isset($result[0]["address"]["city"])) ? $result[0]["address"]["city"] : $city;
+            $postal = (isset($result[0]["address"]["postcode"])) ? $result[0]["address"]["postcode"] : "";
 
-		return array(
-            'provided_by' => $result[0]["licence"],
-            'address' => $address,
-            'street_name' => $result[0]["address"]["road"],
-            'street_number' => $street_number,
-            'city' => $city,
-            'postal' => $postal,
-            'country' => [
-                'name' => $result[0]["address"]["country"],
-                'code' => $result[0]["address"]["country_code"]
-            ],
-            'coordinates' => [
-                'lat' => $result[0]["lat"],
-                'lng' => $result[0]["lon"],
-                'latitude' => $result[0]["lat"],
-                'longitude' => $result[0]["lon"],
-            ],
-            'coords' => [
-                'lat' => $result[0]["lat"],
-                'lng' => $result[0]["lon"],
-            ],
-            'bounds' => [
-                'south' => $result[0]["boundingbox"][0],
-                'west'  => $result[0]["boundingbox"][2],
-                'north' => $result[0]["boundingbox"][1],
-                'east'  => $result[0]["boundingbox"][3]
-            ],
+            $city = (isset($result[0]["address"]["town"])) ? $result[0]["address"]["town"] : '';
+            $city = (isset($result[0]["address"]["city"])) ? $result[0]["address"]["city"] : $city;
 
-		);          
+            $geo_data = array(
+                'provided_by' => $result[0]["licence"],
+                'address' => $address,
+                'street_name' => $result[0]["address"]["road"],
+                'street_number' => $street_number,
+                'city' => $city,
+                'postal' => $postal,
+                'country' => [
+                    'name' => $result[0]["address"]["country"],
+                    'code' => $result[0]["address"]["country_code"]
+                ],
+                'coordinates' => [
+                    'lat' => $result[0]["lat"],
+                    'lng' => $result[0]["lon"],
+                    'latitude' => $result[0]["lat"],
+                    'longitude' => $result[0]["lon"],
+                ],
+                'coords' => [
+                    'lat' => $result[0]["lat"],
+                    'lng' => $result[0]["lon"],
+                ],
+                'bounds' => [
+                    'south' => $result[0]["boundingbox"][0],
+                    'west'  => $result[0]["boundingbox"][2],
+                    'north' => $result[0]["boundingbox"][1],
+                    'east'  => $result[0]["boundingbox"][3]
+                ],
+    
+            );            
+
+        } catch (Throwable $e) {
+
+            $geo_data = [
+                'provided_by' => '(unknown)',
+                'address' => $address,
+                'street_name' => '',
+                'street_number' => '',
+                'city' => '',
+                'postal' => '',
+                'country' => [
+                    'name' => '',
+                    'code' => '',
+                ],
+                'coordinates' => [
+                    'lat' => '',
+                    'lng' => '',
+                    'latitude' => '',
+                    'longitude' => '',
+                ],
+                'coords' => [
+                    'lat' => '',
+                    'lng' => '',
+                ],
+                'bounds' => [
+                    'south' => '',
+                    'west' => '',
+                    'north' => '',
+                    'east' => '',
+                ]
+            ];            
+
+        }
+		return $geo_data;      
     }
 }
