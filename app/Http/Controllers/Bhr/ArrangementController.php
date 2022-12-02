@@ -171,9 +171,9 @@ class ArrangementController extends Controller
         $arrangement->bibs_only_excluding = $request->bibs_only_excluding;
         $arrangement->bibs_only_description = $request->bibs_only_description;
 
-        $arrangement->geo_expo = $this->formatGeo(urlencode($request->expo_address));
-        $arrangement->geo_start = $this->formatGeo(urlencode($request->start_address));
-        $arrangement->geo_finish = $this->formatGeo(urlencode($request->finish_address));
+        $arrangement->geo_expo = $this->formatGeo($request->expo_address);
+        $arrangement->geo_start = $this->formatGeo($request->start_address);
+        $arrangement->geo_finish = $this->formatGeo($request->finish_address);
 
         $arrangement->images = $request->images;
         $arrangement->slides = $request->slides;
@@ -250,6 +250,7 @@ class ArrangementController extends Controller
 
     public function update($wp, Request $request, Arrangement $arrangement)
     {
+        
         /* Creating the URL slug */
         $distance = Distance::find($request->distance_uuid)->cleanname;
         $destination_name = Destination::find($request->destination_uuid)->cleanname;
@@ -306,9 +307,15 @@ class ArrangementController extends Controller
         $arrangement->bibs_only_excluding = $request->bibs_only_excluding;
         $arrangement->bibs_only_description = $request->bibs_only_description;
 
-        $arrangement->geo_expo = $this->formatGeo(urlencode($request->expo_address));
-        $arrangement->geo_start = $this->formatGeo(urlencode($request->start_address));
-        $arrangement->geo_finish = $this->formatGeo(urlencode($request->finish_address));
+        if ($arrangement->geo_expo->address !== $request->expo_address) {
+            $arrangement->geo_expo = $this->formatGeo($request->expo_address);
+        }
+        if ($arrangement->geo_start->address !== $request->start_address) {
+            $arrangement->geo_start = $this->formatGeo($request->start_address);
+        } 
+        if ($arrangement->geo_finish->address !== $request->finish_address) {
+            $arrangement->geo_finish = $this->formatGeo($request->finish_address);
+        }       
 
         $arrangement->images = $request->images;
         $arrangement->slides = $request->slides;
