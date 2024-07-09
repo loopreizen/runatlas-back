@@ -65,6 +65,7 @@ class Kernel extends HttpKernel
         /* Custom middleware */
         'backend' => \App\Http\Middleware\Backend::class,
         'development' => \App\Http\Middleware\Development::class,
+        // 'monitoring'=> \App\Http\Middleware\MonitoringMiddleware::class,
     ];
 
     /**

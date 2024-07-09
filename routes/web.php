@@ -29,7 +29,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('bhr')->middleware('backend')->namespace('Bhr')->name('bhr-')->group(function(){
+// Route::prefix('bhr')->middleware(['backend', 'monitoring'])->namespace('Bhr')->name('bhr-')->group(function(){
+Route::prefix('bhr')->middleware(['backend'])->namespace('Bhr')->name('bhr-')->group(function(){
 	Route::get('/', 'HomeController@index')->name('home');
 	Route::get('/dump', 'HomeController@dump')->name('dump');
 	Route::get('/test', 'HomeController@show')->name('test');
