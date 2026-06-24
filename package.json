@@ -14,7 +14,7 @@
     "@tailwindcss/postcss7-compat": "^2.0.3",
     "@types/tailwindcss": "^2.0.0",
     "autoprefixer": "^9.8.6",
-    "axios": "^0.21",
+    "axios": "^0.32",
     "cross-env": "^5.1",
     "font-awesome": "4.7.0",
     "foundation-sites": "6.5.3",
